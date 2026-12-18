@@ -1,0 +1,2671 @@
+{
+ "hydrolang:analyze.hydro.ETBlaneyCriddle": {
+  "inputs": {
+   "params": {
+    "latitude": 35,
+    "startMonth": 7
+   },
+   "data": {
+    "temperature": [
+     25
+    ],
+    "monthDays": [
+     31
+    ]
+   }
+  },
+  "returns": [
+   195.02030974094018
+  ],
+  "units": "mm/month"
+ },
+ "hydrolang:analyze.hydro.ETHargreaves": {
+  "inputs": {
+   "params": {
+    "latitude": -20
+   },
+   "data": {
+    "temperature": [
+     20
+    ],
+    "temperatureMax": [
+     25
+    ],
+    "temperatureMin": [
+     15
+    ],
+    "date": [
+     "2023-09-03"
+    ]
+   }
+  },
+  "returns": [
+   3.6112261201730558
+  ],
+  "units": "mm/day"
+ },
+ "hydrolang:analyze.hydro.ETPenmanMontheith": {
+  "inputs": {
+   "params": {
+    "psychrometricConstant": 0.0666
+   },
+   "data": {
+    "netRadiation": 13.28,
+    "temperature": 16.9,
+    "windSpeed": 2.078,
+    "saturationVaporPressure": 1.997,
+    "actualVaporPressure": 1.409,
+    "soilHeatFlux": 0.14
+   }
+  },
+  "returns": 3.8482688457665333,
+  "units": "mm/day"
+ },
+ "hydrolang:analyze.hydro.ETPriestelyTaylor": {
+  "inputs": {
+   "data": {
+    "netRadiation": 15,
+    "temperature": 25
+   }
+  },
+  "returns": 5.684695966181267,
+  "units": "mm/day"
+ },
+ "hydrolang:analyze.hydro.ETThornthwaite": {
+  "inputs": {
+   "params": {
+    "latitude": 40
+   },
+   "data": {
+    "temperature": [
+     -2,
+     0,
+     5,
+     11,
+     16,
+     21,
+     24,
+     23,
+     19,
+     12,
+     6,
+     0
+    ],
+    "monthDays": [
+     31,
+     28,
+     31,
+     30,
+     31,
+     30,
+     31,
+     31,
+     30,
+     31,
+     30,
+     31
+    ]
+   }
+  },
+  "returns": [
+   0,
+   0,
+   15.166134255640833,
+   46.32095569394605,
+   85.22157315462468,
+   123.0050100649135,
+   148.89353734141594,
+   131.16219906649943,
+   88.99292404940068,
+   44.74816671953336,
+   15.53021174662618,
+   0
+  ],
+  "units": "mm/month"
+ },
+ "hydrolang:analyze.hydro.InfGreenAmpt": {
+  "inputs": {
+   "params": {
+    "Ks": 0.65,
+    "psi": 16.7,
+    "theta_i": 0.146,
+    "theta_s": 0.486,
+    "t": 1
+   }
+  },
+  "returns": 1.8155752859573697
+ },
+ "hydrolang:analyze.hydro.InfHorton": {
+  "inputs": {
+   "params": {
+    "f0": 5,
+    "fc": 1,
+    "k": 2,
+    "t": 0.5
+   }
+  },
+  "returns": 2.4715177646857693
+ },
+ "hydrolang:analyze.hydro.InfKostiakov": {
+  "inputs": {
+   "params": {
+    "K": 2,
+    "C": 0.3,
+    "t": 3
+   }
+  },
+  "returns": 1.438446186649729
+ },
+ "hydrolang:analyze.hydro.InfPhilip": {
+  "inputs": {
+   "params": {
+    "Ks": 0.4,
+    "S": 5,
+    "t": 0.5
+   }
+  },
+  "returns": 3.9355339059327377
+ },
+ "hydrolang:analyze.hydro.InfSmithParlange": {
+  "inputs": {
+   "params": {
+    "Ks": 0.65,
+    "G": 16.7,
+    "theta_i": 0.146,
+    "theta_s": 0.486,
+    "t": 1
+   }
+  },
+  "returns": 1.6032934589266157
+ },
+ "hydrolang:analyze.hydro.analyzeCollectionofEvents": {
+  "inputs": {
+   "args": {
+    "eventStart": "2023-01-15",
+    "eventEnd": "2023-01-20",
+    "baseflowThreshold": 2.5
+   },
+   "data": [
+    [
+     [
+      "2023-01-15",
+      "2023-01-16",
+      "2023-01-17",
+      "2023-01-18",
+      "2023-01-19",
+      "2023-01-20"
+     ],
+     [
+      10,
+      25,
+      5,
+      0,
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      "2023-01-15",
+      "2023-01-16",
+      "2023-01-17",
+      "2023-01-18",
+      "2023-01-19",
+      "2023-01-20"
+     ],
+     [
+      3,
+      8,
+      20,
+      12,
+      6,
+      4
+     ]
+    ]
+   ]
+  },
+  "returns": {
+   "lagTimeDays": 1.125,
+   "runoffRatio": 0.95,
+   "recessionDurationDays": null,
+   "peakFlowDate": "2023-01-17T00:00:00.000Z",
+   "precipCenterMassDate": "2023-01-15T21:00:00.000Z"
+  },
+  "units": {
+   "lagTimeDays": "days",
+   "recessionDurationDays": "days"
+  }
+ },
+ "hydrolang:analyze.hydro.analyzeEvent": {
+  "inputs": {
+   "args": {
+    "bufferDays": 2
+   },
+   "data": [
+    [
+     {
+      "startIndex": 1,
+      "endIndex": 2,
+      "precip": [
+       12,
+       15
+      ]
+     }
+    ],
+    [
+     1,
+     1,
+     5,
+     9,
+     4,
+     2,
+     1,
+     6
+    ]
+   ]
+  },
+  "returns": {
+   "results": [
+    {
+     "lagTimeDays": 1.4444444444444444,
+     "runoffRatio": 0.5555555555555556,
+     "recessionDurationDays": 1,
+     "peakFlowDate": "2000-01-04T00:00:00.000Z",
+     "precipCenterMassDate": "2000-01-02T13:20:00.000Z",
+     "maxPrecip": 15
+    }
+   ],
+   "averages": {
+    "lagTimeDays": {
+     "avg": 1.4444444444444444,
+     "min": 1.4444444444444444,
+     "max": 1.4444444444444444
+    },
+    "runoffRatio": {
+     "avg": 0.5555555555555556,
+     "min": 0.5555555555555556,
+     "max": 0.5555555555555556
+    },
+    "recessionDurationDays": {
+     "avg": 1,
+     "min": 1,
+     "max": 1
+    },
+    "totalEvents": 1
+   }
+  },
+  "units": {}
+ },
+ "hydrolang:analyze.hydro.arithmetic": {
+  "inputs": {
+   "data": [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     3,
+     4,
+     5
+    ]
+   ]
+  },
+  "returns": [
+   2,
+   3,
+   4
+  ]
+ },
+ "hydrolang:analyze.hydro.bucketmodel": {
+  "inputs": {
+   "params": {
+    "infiltration": 0.3
+   },
+   "args": {
+    "grassland": 0.4,
+    "forest": 0.6
+   },
+   "data": {
+    "rainfall": [
+     12,
+     0,
+     30,
+     4,
+     0,
+     0,
+     18,
+     2,
+     0,
+     0
+    ]
+   }
+  },
+  "returns": [
+   24,
+   8.4,
+   21.6,
+   9.6,
+   6.72,
+   4.703999999999999,
+   8.797659999999997,
+   6.653501999999999,
+   4.657451399999999,
+   3.260215979999999
+  ],
+  "stored": true
+ },
+ "hydrolang:analyze.hydro.darcysLaw": {
+  "inputs": {
+   "params": {
+    "aquiferType": "confined",
+    "hydraulicConductivity": 10
+   },
+   "data": {
+    "hydraulicGradients": [
+     0.01,
+     0.02
+    ],
+    "aquiferThickness": [
+     20,
+     20
+    ]
+   }
+  },
+  "returns": [
+   2,
+   4
+  ]
+ },
+ "hydrolang:analyze.hydro.detectPrecipEvents": {
+  "inputs": {
+   "args": {
+    "threshold": 5,
+    "dryGap": 2
+   },
+   "data": [
+    0,
+    6,
+    9,
+    0,
+    7,
+    0,
+    0,
+    0,
+    12,
+    8
+   ]
+  },
+  "returns": [
+   {
+    "startIndex": 1,
+    "endIndex": 4,
+    "startDate": "day1",
+    "endDate": "day4",
+    "precip": [
+     6,
+     9,
+     0,
+     7
+    ]
+   },
+   {
+    "startIndex": 8,
+    "endIndex": 9,
+    "startDate": "day8",
+    "endDate": "day9",
+    "precip": [
+     12,
+     8
+    ]
+   }
+  ]
+ },
+ "hydrolang:analyze.hydro.dimunithydro": {
+  "inputs": {
+   "params": {
+    "type": "gamma",
+    "timestep": 0.5,
+    "numhours": 5
+   },
+   "args": {
+    "prf": 484
+   }
+  },
+  "returns": [
+   [
+    0,
+    0.5,
+    1,
+    1.5,
+    2,
+    2.5,
+    3,
+    3.5,
+    4,
+    4.5,
+    5
+   ],
+   [
+    0,
+    0.489,
+    1,
+    0.705,
+    0.321,
+    0.115,
+    0.036,
+    0.01,
+    0.003,
+    0.001,
+    0
+   ]
+  ]
+ },
+ "hydrolang:analyze.hydro.dynamicGround1D": {
+  "inputs": {
+   "params": {
+    "length": 100,
+    "nodes": 11,
+    "k": 1
+   },
+   "args": {
+    "dt": 1,
+    "T": 1000,
+    "h0": 20,
+    "hL": 10,
+    "Ss": 0.001
+   }
+  },
+  "returns": [
+   20,
+   19.000000000000004,
+   18.000000000000007,
+   17.000000000000004,
+   16,
+   14.999999999999998,
+   14,
+   13.000000000000002,
+   12.000000000000004,
+   11.000000000000002,
+   10
+  ]
+ },
+ "hydrolang:analyze.hydro.floodhydro": {
+  "inputs": {
+   "params": {
+    "type": "obs"
+   },
+   "data": [
+    [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    [
+     [
+      0,
+      1,
+      2,
+      3
+     ],
+     [
+      0,
+      2,
+      1,
+      0
+     ]
+    ]
+   ]
+  },
+  "returns": [
+   [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   [
+    0,
+    2,
+    5,
+    2,
+    0
+   ]
+  ]
+ },
+ "hydrolang:analyze.hydro.hyetogen": {
+  "inputs": {
+   "params": {
+    "duration": 24,
+    "timestep": 1,
+    "intensity": 20
+   }
+  },
+  "returns": {
+   "hyetograph": [
+    0.22217993076484613,
+    0.45588361767224694,
+    0.8787386724681484,
+    1.5911901743645538,
+    2.706705664732254,
+    4.325303336597745,
+    6.493049347166995,
+    9.156667235432286,
+    12.130613194252668,
+    15.096792039780148,
+    17.649938051691908,
+    19.384664689526883,
+    20,
+    19.384664689526883,
+    17.649938051691908,
+    15.096792039780148,
+    12.130613194252668,
+    9.156667235432286,
+    6.493049347166995,
+    4.325303336597745,
+    2.706705664732254,
+    1.5911901743645538,
+    0.8787386724681484,
+    0.45588361767224694
+   ],
+   "timestep": 1
+  },
+  "units": "mm/h"
+ },
+ "hydrolang:analyze.hydro.kinematicWaveRouting": {
+  "inputs": {
+   "params": {
+    "C": 1,
+    "L": 2,
+    "dt": 1
+   },
+   "data": {
+    "inflow": [
+     10,
+     20,
+     30,
+     20,
+     10,
+     10
+    ]
+   }
+  },
+  "returns": [
+   10,
+   10,
+   10,
+   20,
+   30,
+   20
+  ]
+ },
+ "hydrolang:analyze.hydro.lagAndRoute": {
+  "inputs": {
+   "params": {
+    "lagTime": 1,
+    "routingCoefficients": [
+     0.5,
+     0.5
+    ]
+   },
+   "data": {
+    "inflow": [
+     10,
+     20,
+     30,
+     0,
+     0
+    ]
+   }
+  },
+  "returns": [
+   0,
+   5,
+   15,
+   25,
+   15
+  ]
+ },
+ "hydrolang:analyze.hydro.muskingumCunge": {
+  "inputs": {
+   "params": {
+    "K": 2.3,
+    "X": 0.15,
+    "dt": 1
+   },
+   "data": {
+    "inflow": [
+     10,
+     20,
+     50,
+     60,
+     55,
+     45,
+     35,
+     27,
+     20,
+     15
+    ]
+   }
+  },
+  "returns": [
+   10,
+   10.631364562118126,
+   16.341603029687118,
+   30.68310892390825,
+   42.30913380215336,
+   46.84716483997276,
+   45.46339097440341,
+   40.69622560804764,
+   34.67535977992233,
+   28.38193420765254
+  ]
+ },
+ "hydrolang:analyze.hydro.rainaggr": {
+  "inputs": {
+   "params": {
+    "type": "aggr",
+    "interval": 60
+   },
+   "data": [
+    [
+     "2024-01-01T00:00:00Z",
+     "2024-01-01T00:30:00Z",
+     "2024-01-01T01:00:00Z",
+     "2024-01-01T01:30:00Z"
+    ],
+    [
+     1,
+     2,
+     3,
+     4
+    ]
+   ]
+  },
+  "returns": [
+   [
+    "2024-01-01T00:00:00.000Z",
+    "2024-01-01T01:00:00.000Z"
+   ],
+   [
+    3,
+    7
+   ]
+  ]
+ },
+ "hydrolang:analyze.hydro.rainfallErosivityIndex": {
+  "inputs": {
+   "data": {
+    "intensity": [
+     10,
+     40,
+     20
+    ],
+    "duration": [
+     0.5,
+     0.5,
+     1
+    ]
+   }
+  },
+  "returns": 434.4118046915173,
+  "units": "MJ·mm/(ha·h)"
+ },
+ "hydrolang:analyze.hydro.rainfallIntensityDurationFrequency": {
+  "inputs": {
+   "params": {
+    "timestep": 1,
+    "valuesPerYear": 6,
+    "durations": [
+     1,
+     2
+    ],
+    "returnPeriods": [
+     2,
+     10
+    ]
+   },
+   "data": {
+    "precipitationData": [
+     0,
+     5,
+     12,
+     3,
+     0,
+     0,
+     1,
+     8,
+     2,
+     0,
+     15,
+     4,
+     0,
+     0,
+     6,
+     9,
+     1,
+     0
+    ]
+   }
+  },
+  "returns": [
+   {
+    "duration": 1,
+    "returnPeriod": 2,
+    "frequency": 0.5,
+    "intensity": 11.50714723273151
+   },
+   {
+    "duration": 1,
+    "returnPeriod": 10,
+    "frequency": 0.1,
+    "intensity": 15.913652997485372
+   },
+   {
+    "duration": 2,
+    "returnPeriod": 2,
+    "frequency": 0.5,
+    "intensity": 8.335715744243837
+   },
+   {
+    "duration": 2,
+    "returnPeriod": 10,
+    "frequency": 0.1,
+    "intensity": 9.80455099916179
+   }
+  ],
+  "units": {
+   "duration": "h",
+   "returnPeriod": "years",
+   "frequency": "1/year",
+   "intensity": "the data's depth unit per h"
+  }
+ },
+ "hydrolang:analyze.hydro.rainfallInterceptionModel": {
+  "inputs": {
+   "params": {
+    "model": "gash-sparse",
+    "totalRainfall": [
+     2,
+     10,
+     25
+    ],
+    "canopyStorageCapacity": 1.2,
+    "canopyCover": 0.7,
+    "evaporationRatio": 0.1
+   }
+  },
+  "returns": [
+   1.277893569104524,
+   1.8378935691045237,
+   2.8878935691045236
+  ],
+  "units": "mm"
+ },
+ "hydrolang:analyze.hydro.rainfallThresholdAnalysis": {
+  "inputs": {
+   "params": {
+    "threshold": 5
+   },
+   "data": {
+    "rainfallData": [
+     0,
+     6,
+     7,
+     0,
+     9,
+     0,
+     6,
+     8,
+     0
+    ]
+   }
+  },
+  "returns": [
+   {
+    "duration": 1,
+    "count": 1,
+    "frequency": 0.3333333333333333
+   },
+   {
+    "duration": 2,
+    "count": 2,
+    "frequency": 0.6666666666666666
+   }
+  ]
+ },
+ "hydrolang:analyze.hydro.spiCompute": {
+  "inputs": {
+   "params": {
+    "scale": 3
+   },
+   "data": [
+    42,
+    55,
+    71,
+    90,
+    110,
+    95,
+    60,
+    38,
+    25,
+    30,
+    48,
+    66,
+    51,
+    40,
+    85,
+    102,
+    96,
+    120,
+    74,
+    33,
+    20,
+    41,
+    37,
+    59
+   ]
+  },
+  "returns": [
+   -0.17999971780959162,
+   0.47563807132733477,
+   1.1175109647979482,
+   1.3710429554394983,
+   1.0518782691531514,
+   0.1751077697120746,
+   -0.9223255587358313,
+   -1.5297964023003754,
+   -1.3137719236296046,
+   -0.5562038132952214,
+   -0.22494669845089327,
+   -0.3475679553882279,
+   -0.06272485071603896,
+   0.6119192956721476,
+   1.2460102336899161,
+   1.6018546486580214,
+   1.3193512388568507,
+   0.6119192956721476,
+   -0.8494433262673333,
+   -1.5074771667948954,
+   -1.4198416930772197,
+   -0.6739101809537942
+  ]
+ },
+ "hydrolang:analyze.hydro.stageDischarge": {
+  "inputs": {
+   "params": {
+    "type": "power"
+   },
+   "data": [
+    [
+     1.2,
+     10
+    ],
+    [
+     1.5,
+     25
+    ],
+    [
+     1.8,
+     45
+    ],
+    [
+     2.1,
+     70
+    ],
+    [
+     2.4,
+     100
+    ]
+   ]
+  },
+  "returns": {
+   "coefficients": {
+    "A": 6.004086961426895,
+    "B": 3.300986326115346
+   },
+   "r2": 0.9916174216559256,
+   "equation": "Q = 6.0041 * D^3.3010",
+   "curve": [
+    [
+     1.2,
+     1.2244897959183674,
+     1.2489795918367346,
+     1.273469387755102,
+     1.2979591836734694,
+     1.3224489795918366,
+     1.346938775510204,
+     1.3714285714285714,
+     1.3959183673469386,
+     1.420408163265306,
+     1.4448979591836735,
+     1.4693877551020407,
+     1.493877551020408,
+     1.5183673469387755,
+     1.5428571428571427,
+     1.5673469387755101,
+     1.5918367346938775,
+     1.6163265306122447,
+     1.6408163265306122,
+     1.6653061224489796,
+     1.6897959183673468,
+     1.7142857142857142,
+     1.7387755102040816,
+     1.7632653061224488,
+     1.7877551020408162,
+     1.8122448979591836,
+     1.8367346938775508,
+     1.8612244897959183,
+     1.8857142857142857,
+     1.9102040816326529,
+     1.9346938775510203,
+     1.9591836734693877,
+     1.983673469387755,
+     2.0081632653061225,
+     2.0326530612244897,
+     2.057142857142857,
+     2.0816326530612246,
+     2.1061224489795918,
+     2.130612244897959,
+     2.1551020408163266,
+     2.179591836734694,
+     2.204081632653061,
+     2.2285714285714286,
+     2.253061224489796,
+     2.277551020408163,
+     2.3020408163265307,
+     2.326530612244898,
+     2.351020408163265,
+     2.3755102040816327,
+     2.4
+    ],
+    [
+     10.96031874329528,
+     11.716173341313503,
+     12.507624596154377,
+     13.335601479479399,
+     14.20103846221258,
+     15.10487544038475,
+     16.048057663362687,
+     17.03153566434339,
+     18.056265193002144,
+     19.123207150190133,
+     20.233327524584247,
+     21.387597331198048,
+     22.58699255166848,
+     23.832494076238085,
+     25.12508764735771,
+     26.465763804838826,
+     27.855517832488832,
+     29.295349706166835,
+     30.786264043200596,
+     32.32927005310886,
+     33.9253814895764,
+     35.57561660363199,
+     37.28099809798189,
+     39.04255308245444,
+     40.861313030513394,
+     42.738313736799604,
+     44.674595275663215,
+     46.67120196065014,
+     48.72918230490805,
+     50.84958898247974,
+     53.03347879045212,
+     55.28191261193156,
+     57.59595537981701,
+     59.97667604134434,
+     62.42514752337542,
+     64.94244669840833,
+     67.52965435128444,
+     70.18785514656994,
+     72.91813759659134,
+     75.72159403010286,
+     78.5993205615672,
+     81.55241706103065,
+     84.58198712457413,
+     87.68913804532279,
+     90.87498078499861,
+     94.14062994599851,
+     97.48720374398361,
+     100.91582398096529,
+     104.42761601887271,
+     108.02370875358929
+    ]
+   ]
+  }
+ },
+ "hydrolang:analyze.hydro.staticGround1d": {
+  "inputs": {
+   "params": {
+    "length": 100,
+    "k": 1,
+    "nodes": 5
+   },
+   "args": {
+    "q0": 0.1,
+    "hL": 10
+   }
+  },
+  "returns": [
+   20,
+   17.5,
+   15,
+   12.5,
+   10
+  ]
+ },
+ "hydrolang:analyze.hydro.stochasticRainfallGeneration": {
+  "inputs": {
+   "params": {
+    "seed": 7
+   },
+   "data": [
+    0,
+    0,
+    5,
+    10,
+    0
+   ]
+  },
+  "returns": [
+   3.5678817512862264,
+   0,
+   0,
+   3.283537692465954,
+   2.357882676239724
+  ]
+ },
+ "hydrolang:analyze.hydro.syntheticalc": {
+  "inputs": {
+   "params": {
+    "type": "SCS",
+    "units": "si"
+   },
+   "args": {
+    "l": 5000,
+    "slope": 2,
+    "cn": 75
+   }
+  },
+  "returns": {
+   "MaxRetention": 3.333333333333334,
+   "TimeConc": 1.5759107665445844,
+   "TimePeak": 1.1031375365812088,
+   "LagTime": 0.9455464599267506
+  },
+  "units": {
+   "TimeConc": "h",
+   "TimePeak": "h",
+   "LagTime": "h",
+   "MaxRetention": "in"
+  }
+ },
+ "hydrolang:analyze.hydro.thiessen": {
+  "inputs": {
+   "params": {
+    "areas": [
+     20,
+     30
+    ]
+   },
+   "data": [
+    [
+     1,
+     2,
+     3
+    ],
+    [
+     3,
+     4,
+     5
+    ]
+   ]
+  },
+  "returns": [
+   2.2,
+   3.2,
+   4.2
+  ]
+ },
+ "hydrolang:analyze.hydro.timeAreaMethod": {
+  "inputs": {
+   "params": {
+    "intervals": [
+     1
+    ]
+   },
+   "data": {
+    "inflow": [
+     1,
+     2
+    ],
+    "areas": [
+     10,
+     20,
+     10
+    ]
+   }
+  },
+  "returns": [
+   10,
+   40,
+   50,
+   20
+  ]
+ },
+ "hydrolang:analyze.hydro.unithydrocons": {
+  "inputs": {
+   "params": {
+    "drainagearea": 10,
+    "type": "dim",
+    "units": "si"
+   },
+   "args": {
+    "peak": 484,
+    "tconcentration": 2
+   },
+   "data": [
+    [
+     0,
+     0.5,
+     1,
+     1.5,
+     2
+    ],
+    [
+     0,
+     0.47,
+     1,
+     0.68,
+     0.28
+    ]
+   ]
+  },
+  "returns": [
+   [
+    0,
+    0.666,
+    1.333,
+    1.999,
+    2.666
+   ],
+   [
+    0,
+    1706.527,
+    3630.908,
+    2469.017,
+    1016.654
+   ]
+  ],
+  "units": "times in h; flows in ft³/s per inch of runoff; totalvol in inches"
+ },
+ "hydrolang:analyze.stats.KS_computePValue": {
+  "inputs": {
+   "data": [
+    [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    [
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   ]
+  },
+  "returns": [
+   0.6974048779950349,
+   0.4
+  ]
+ },
+ "hydrolang:analyze.stats.MK": {
+  "inputs": {
+   "data": [
+    12,
+    15,
+    14,
+    18,
+    21,
+    19,
+    24,
+    26,
+    25,
+    30
+   ]
+  },
+  "returns": {
+   "S": 39,
+   "z": 3.3988233257996803,
+   "p": 0.000676764180120859,
+   "trend": "increasing",
+   "significant": true,
+   "slope": 2
+  }
+ },
+ "hydrolang:analyze.stats.andersonDarling": {
+  "inputs": {
+   "data": [
+    2.1,
+    2.9,
+    3.2,
+    3.6,
+    3.8,
+    4.1,
+    4.4,
+    4.9,
+    5.3,
+    6.2
+   ]
+  },
+  "returns": {
+   "A2": 0.09899264301047062,
+   "A2_adj": 0.10864442570399149,
+   "p": 0.9938328886431955,
+   "significant": false
+  }
+ },
+ "hydrolang:analyze.stats.anova": {
+  "inputs": {
+   "data": [
+    [
+     4.17,
+     5.58,
+     5.18,
+     6.11,
+     4.5
+    ],
+    [
+     4.81,
+     4.17,
+     4.41,
+     3.59,
+     5.87
+    ],
+    [
+     6.31,
+     5.12,
+     5.54,
+     5.5,
+     5.37
+    ]
+   ]
+  },
+  "returns": {
+   "F": 2.4259564152092996,
+   "dfBetween": 2,
+   "dfWithin": 12,
+   "p": 0.13037437885568928
+  }
+ },
+ "hydrolang:analyze.stats.autoCorrelation": {
+  "inputs": {
+   "params": {
+    "lag": [
+     1,
+     2,
+     3
+    ]
+   },
+   "data": [
+    12,
+    15,
+    14,
+    18,
+    21,
+    19,
+    24,
+    26,
+    25,
+    30
+   ]
+  },
+  "returns": [
+   0.5810704960835508,
+   0.42715404699738896,
+   0.1590078328981723
+  ]
+ },
+ "hydrolang:analyze.stats.basicstats": {
+  "inputs": {
+   "data": [
+    3,
+    4,
+    5,
+    2,
+    3,
+    4,
+    5,
+    6,
+    4,
+    7
+   ]
+  },
+  "returns": {
+   "count": 10,
+   "missing": 0,
+   "min": 2,
+   "max": 7,
+   "sum": 43,
+   "mean": 4.3,
+   "median": 4,
+   "sd": 1.4944341180973264,
+   "variance": 2.2333333333333334,
+   "skewness": 0.3595430714067974,
+   "kurtosis": -0.15179963720841627
+  }
+ },
+ "hydrolang:analyze.stats.bootstrap": {
+  "inputs": {
+   "params": {
+    "statistic": "median",
+    "iterations": 1000,
+    "seed": 1
+   },
+   "data": [
+    3,
+    7,
+    1,
+    9,
+    4,
+    6,
+    5,
+    8
+   ]
+  },
+  "returns": {
+   "originalStat": 5.5,
+   "meanResampled": 5.4885,
+   "bias": -0.011499999999999844,
+   "stdError": 1.2172096571048656,
+   "ci": [
+    3.5,
+    8
+   ]
+  }
+ },
+ "hydrolang:analyze.stats.breuschPaganTest": {
+  "inputs": {
+   "data": {
+    "errors": [
+     1,
+     -2,
+     3,
+     -4,
+     5,
+     -6,
+     7,
+     -8
+    ],
+    "regressors": [
+     [
+      1
+     ],
+     [
+      2
+     ],
+     [
+      3
+     ],
+     [
+      4
+     ],
+     [
+      5
+     ],
+     [
+      6
+     ],
+     [
+      7
+     ],
+     [
+      8
+     ]
+    ]
+   }
+  },
+  "returns": {
+   "testStatistic": 7.623529411764706,
+   "pValue": 0.005761162816017351,
+   "df": 1
+  }
+ },
+ "hydrolang:analyze.stats.correlation": {
+  "inputs": {
+   "data": {
+    "set1": [
+     10,
+     8,
+     13,
+     9,
+     11,
+     14,
+     6,
+     4,
+     12,
+     7,
+     5
+    ],
+    "set2": [
+     8.04,
+     6.95,
+     7.58,
+     8.81,
+     8.33,
+     9.96,
+     7.24,
+     4.26,
+     10.84,
+     4.82,
+     5.68
+    ]
+   }
+  },
+  "returns": 0.81642051634484
+ },
+ "hydrolang:analyze.stats.datagaps": {
+  "inputs": {
+   "data": [
+    1,
+    null,
+    3,
+    null
+   ]
+  },
+  "returns": 2
+ },
+ "hydrolang:analyze.stats.differencing": {
+  "inputs": {
+   "params": {
+    "lag": 1,
+    "order": 2
+   },
+   "data": [
+    1,
+    4,
+    9,
+    16,
+    25
+   ]
+  },
+  "returns": [
+   null,
+   null,
+   2,
+   2,
+   2
+  ]
+ },
+ "hydrolang:analyze.stats.efficiencies": {
+  "inputs": {
+   "data": [
+    [
+     10.5,
+     12.3,
+     15.8,
+     18.2,
+     14.1
+    ],
+    [
+     10.2,
+     12.1,
+     16.2,
+     17.8,
+     14.5
+    ]
+   ]
+  },
+  "returns": {
+   "NSE": 0.9829931972789115,
+   "R2": 0.9839431660734357,
+   "d": 0.9958258175239023,
+   "RMSE": 0.3492849839314593,
+   "MAE": 0.33999999999999986,
+   "MAPE": 2.409897263470405,
+   "bias": -0.019999999999997797,
+   "n": 5
+  }
+ },
+ "hydrolang:analyze.stats.exponentialMovingAverage": {
+  "inputs": {
+   "params": {
+    "alpha": 0.5
+   },
+   "data": [
+    10,
+    20,
+    30
+   ]
+  },
+  "returns": [
+   10,
+   15,
+   22.5
+  ]
+ },
+ "hydrolang:analyze.stats.fTest": {
+  "inputs": {
+   "data": {
+    "sample1": [
+     0.7,
+     -1.6,
+     -0.2,
+     -1.2,
+     -0.1,
+     3.4,
+     3.7,
+     0.8,
+     0,
+     2
+    ],
+    "sample2": [
+     1.9,
+     0.8,
+     1.1,
+     0.1,
+     -0.1,
+     4.4,
+     5.5,
+     1.6,
+     4.6,
+     3.4
+    ]
+   }
+  },
+  "returns": {
+   "F": 0.7983426179983927,
+   "df1": 9,
+   "df2": 9,
+   "p": 0.7427199317262154
+  }
+ },
+ "hydrolang:analyze.stats.fastFourier": {
+  "inputs": {
+   "data": [
+    1,
+    0,
+    -1,
+    0
+   ]
+  },
+  "returns": [
+   [
+    0,
+    0
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    2,
+    0
+   ]
+  ]
+ },
+ "hydrolang:analyze.stats.frequency": {
+  "inputs": {
+   "data": [
+    0,
+    5,
+    0,
+    0,
+    10,
+    5,
+    0,
+    15,
+    5
+   ]
+  },
+  "returns": {
+   "0": 4,
+   "5": 3,
+   "10": 1,
+   "15": 1
+  }
+ },
+ "hydrolang:analyze.stats.gapfiller": {
+  "inputs": {
+   "params": {
+    "timestep": 60
+   },
+   "data": [
+    [
+     "2024-01-01T00:00:00Z",
+     "2024-01-01T01:00:00Z",
+     "2024-01-01T03:00:00Z"
+    ],
+    [
+     1,
+     2,
+     4
+    ]
+   ]
+  },
+  "returns": [
+   [
+    "2024-01-01T00:00:00Z",
+    "2024-01-01T01:00:00Z",
+    "2024-01-01T02:00:00Z",
+    "2024-01-01T03:00:00Z"
+   ],
+   [
+    1,
+    2,
+    null,
+    4
+   ]
+  ]
+ },
+ "hydrolang:analyze.stats.gapremoval": {
+  "inputs": {
+   "args": {
+    "method": "forward"
+   },
+   "data": [
+    [
+     "2024-06-01",
+     0
+    ],
+    [
+     "2024-06-02",
+     12.5
+    ],
+    [
+     "2024-06-03",
+     null
+    ],
+    [
+     "2024-06-04",
+     3.2
+    ]
+   ]
+  },
+  "returns": [
+   [
+    "2024-06-01",
+    0
+   ],
+   [
+    "2024-06-02",
+    12.5
+   ],
+   [
+    "2024-06-03",
+    12.5
+   ],
+   [
+    "2024-06-04",
+    3.2
+   ]
+  ]
+ },
+ "hydrolang:analyze.stats.goldfeldQuandtTest": {
+  "inputs": {
+   "data": {
+    "residuals": [
+     0.1,
+     -0.1,
+     0.2,
+     -0.1,
+     0.1,
+     -0.2,
+     2,
+     -3,
+     4,
+     -5,
+     6,
+     -7
+    ],
+    "independentVar": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   }
+  },
+  "returns": {
+   "testStatistic": 1600,
+   "pValue": 0.0006246096189881322,
+   "df": 2
+  }
+ },
+ "hydrolang:analyze.stats.interoutliers": {
+  "inputs": {
+   "data": [
+    410,
+    395,
+    402,
+    398,
+    40500,
+    405,
+    399,
+    401
+   ]
+  },
+  "returns": [
+   410,
+   395,
+   402,
+   398,
+   429.58351478481353,
+   405,
+   399,
+   401
+  ]
+ },
+ "hydrolang:analyze.stats.kurtosis": {
+  "inputs": {
+   "data": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    9
+   ]
+  },
+  "returns": 1.6687499999999966
+ },
+ "hydrolang:analyze.stats.mannWhitney": {
+  "inputs": {
+   "data": {
+    "sample1": [
+     0.8,
+     0.83,
+     1.89,
+     1.04,
+     1.45,
+     1.38,
+     1.91,
+     1.64,
+     0.73,
+     1.46
+    ],
+    "sample2": [
+     1.15,
+     0.88,
+     0.9,
+     0.74,
+     1.21
+    ]
+   }
+  },
+  "returns": {
+   "U": 15,
+   "p": 0.2544122544122544,
+   "method": "exact"
+  }
+ },
+ "hydrolang:analyze.stats.max": {
+  "inputs": {
+   "data": [
+    22,
+    18,
+    25,
+    20,
+    19
+   ]
+  },
+  "returns": 25
+ },
+ "hydrolang:analyze.stats.mean": {
+  "inputs": {
+   "data": [
+    22.5,
+    23.1,
+    21.8,
+    24.2,
+    23.5
+   ]
+  },
+  "returns": 23.020000000000003
+ },
+ "hydrolang:analyze.stats.median": {
+  "inputs": {
+   "data": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  "returns": 3
+ },
+ "hydrolang:analyze.stats.min": {
+  "inputs": {
+   "data": [
+    22,
+    18,
+    25,
+    20,
+    19
+   ]
+  },
+  "returns": 18
+ },
+ "hydrolang:analyze.stats.multinomialDistribution": {
+  "inputs": {
+   "params": {
+    "probabilities": [
+     0.2,
+     0.3,
+     0.5
+    ],
+    "n": 4,
+    "trials": 10,
+    "seed": 7
+   }
+  },
+  "returns": {
+   "samples": [
+    [
+     2,
+     3,
+     5
+    ],
+    [
+     2,
+     4,
+     4
+    ],
+    [
+     4,
+     2,
+     4
+    ],
+    [
+     2,
+     1,
+     7
+    ]
+   ],
+   "frequencies": [
+    10,
+    10,
+    20
+   ]
+  }
+ },
+ "hydrolang:analyze.stats.multiregression": {
+  "inputs": {
+   "data": {
+    "X": [
+     [
+      1
+     ],
+     [
+      2
+     ],
+     [
+      3
+     ],
+     [
+      4
+     ]
+    ],
+    "Y": [
+     [
+      3,
+      5,
+      7,
+      9
+     ],
+     [
+      2,
+      4,
+      5,
+      9
+     ]
+    ]
+   }
+  },
+  "returns": [
+   [
+    1,
+    2
+   ],
+   [
+    -0.5000000000000029,
+    2.200000000000001
+   ]
+  ]
+ },
+ "hydrolang:analyze.stats.outremove": {
+  "inputs": {
+   "params": {
+    "thresholds": [
+     0,
+     null
+    ]
+   },
+   "data": [
+    [
+     "2024-06-01",
+     12.5
+    ],
+    [
+     "2024-06-02",
+     -3
+    ],
+    [
+     "2024-06-03",
+     8.1
+    ]
+   ]
+  },
+  "returns": [
+   [
+    "2024-06-01",
+    12.5
+   ],
+   [
+    "2024-06-02",
+    null
+   ],
+   [
+    "2024-06-03",
+    8.1
+   ]
+  ]
+ },
+ "hydrolang:analyze.stats.partialAutoCorrelation": {
+  "inputs": {
+   "params": {
+    "lag": [
+     1,
+     2
+    ]
+   },
+   "data": [
+    12,
+    15,
+    14,
+    18,
+    21,
+    19,
+    24,
+    26,
+    25,
+    30
+   ]
+  },
+  "returns": [
+   0.5810704960835508,
+   0.13514028682284188
+  ]
+ },
+ "hydrolang:analyze.stats.poissonProcess": {
+  "inputs": {
+   "params": {
+    "lambda": 0.5,
+    "timeFrame": 20,
+    "type": "count",
+    "seed": 3
+   }
+  },
+  "returns": [
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0
+  ]
+ },
+ "hydrolang:analyze.stats.quantile": {
+  "inputs": {
+   "params": {
+    "q": [
+     0.1,
+     0.5,
+     0.9
+    ]
+   },
+   "data": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "returns": [
+   1.9,
+   5.5,
+   9.1
+  ]
+ },
+ "hydrolang:analyze.stats.regression": {
+  "inputs": {
+   "data": {
+    "X": [
+     [
+      1
+     ],
+     [
+      2
+     ],
+     [
+      3
+     ],
+     [
+      4
+     ]
+    ],
+    "y": [
+     3,
+     5,
+     7,
+     9
+    ]
+   }
+  },
+  "returns": [
+   1,
+   2
+  ]
+ },
+ "hydrolang:analyze.stats.runMarkovChainMonteCarlo": {
+  "inputs": {
+   "params": {
+    "iterations": 10,
+    "seed": 1
+   },
+   "data": {
+    "initialState": 0,
+    "transitionMatrix": [
+     [
+      0.7,
+      0.3
+     ],
+     [
+      0.4,
+      0.6
+     ]
+    ]
+   }
+  },
+  "returns": [
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   1
+  ]
+ },
+ "hydrolang:analyze.stats.seasonalDecompose": {
+  "inputs": {
+   "params": {
+    "period": 4
+   },
+   "data": [
+    1,
+    2,
+    3,
+    4,
+    2,
+    3,
+    4,
+    5,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  "returns": [
+   [
+    1,
+    2,
+    3,
+    4,
+    2,
+    3,
+    4,
+    5,
+    3,
+    4,
+    5,
+    6
+   ],
+   [
+    null,
+    null,
+    2.625,
+    2.875,
+    3.125,
+    3.375,
+    3.625,
+    3.875,
+    4.125,
+    4.375,
+    null,
+    null
+   ],
+   [
+    -1.125,
+    -0.375,
+    0.375,
+    1.125,
+    -1.125,
+    -0.375,
+    0.375,
+    1.125,
+    -1.125,
+    -0.375,
+    0.375,
+    1.125
+   ],
+   [
+    null,
+    null,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    null,
+    null
+   ]
+  ]
+ },
+ "hydrolang:analyze.stats.simpleMovingAverage": {
+  "inputs": {
+   "params": {
+    "windowSize": 3
+   },
+   "data": [
+    4,
+    6,
+    8,
+    10,
+    12
+   ]
+  },
+  "returns": [
+   null,
+   null,
+   6,
+   8,
+   10
+  ]
+ },
+ "hydrolang:analyze.stats.standardize": {
+  "inputs": {
+   "data": [
+    2,
+    4,
+    4,
+    4,
+    5,
+    5,
+    7,
+    9
+   ]
+  },
+  "returns": [
+   -1.403121520040228,
+   -0.46770717334674267,
+   -0.46770717334674267,
+   -0.46770717334674267,
+   0,
+   0,
+   0.9354143466934853,
+   1.8708286933869707
+  ]
+ },
+ "hydrolang:analyze.stats.stddev": {
+  "inputs": {
+   "data": [
+    20,
+    22,
+    19,
+    23,
+    21,
+    20,
+    22
+   ]
+  },
+  "returns": 1.4142135623730951
+ },
+ "hydrolang:analyze.stats.sum": {
+  "inputs": {
+   "data": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "returns": 10
+ },
+ "hydrolang:analyze.stats.tTest": {
+  "inputs": {
+   "params": {
+    "type": "paired"
+   },
+   "data": {
+    "sample1": [
+     0.7,
+     -1.6,
+     -0.2,
+     -1.2,
+     -0.1,
+     3.4,
+     3.7,
+     0.8,
+     0,
+     2
+    ],
+    "sample2": [
+     1.9,
+     0.8,
+     1.1,
+     0.1,
+     -0.1,
+     4.4,
+     5.5,
+     1.6,
+     4.6,
+     3.4
+    ]
+   }
+  },
+  "returns": {
+   "t": -4.062127683382037,
+   "df": 9,
+   "p": 0.002832890197384138
+  }
+ },
+ "hydrolang:analyze.stats.timegaps": {
+  "inputs": {
+   "params": {
+    "timestep": 1440
+   },
+   "data": [
+    [
+     "2024-01-01",
+     1
+    ],
+    [
+     "2024-01-02",
+     2
+    ],
+    [
+     "2024-01-04",
+     3
+    ]
+   ]
+  },
+  "returns": [
+   {
+    "after": "2024-01-02",
+    "before": "2024-01-04",
+    "minutes": 2880,
+    "missing": 1
+   }
+  ],
+  "units": {
+   "minutes": "min"
+  }
+ },
+ "hydrolang:analyze.stats.variance": {
+  "inputs": {
+   "data": [
+    10,
+    15,
+    12,
+    18,
+    14
+   ]
+  },
+  "returns": 9.2
+ },
+ "hydrolang:analyze.stats.whitesTest": {
+  "inputs": {
+   "data": {
+    "errors": [
+     1,
+     -2,
+     3,
+     -4,
+     5,
+     -6,
+     7,
+     -8
+    ],
+    "regressors": [
+     [
+      1
+     ],
+     [
+      2
+     ],
+     [
+      3
+     ],
+     [
+      4
+     ],
+     [
+      5
+     ],
+     [
+      6
+     ],
+     [
+      7
+     ],
+     [
+      8
+     ]
+    ]
+   }
+  },
+  "returns": {
+   "testStatistic": 8,
+   "pValue": 0.01831563888873422,
+   "df": 2
+  }
+ },
+ "hydrolang:analyze.stats.wilcoxonSignedRank": {
+  "inputs": {
+   "data": {
+    "sample1": [
+     1.83,
+     0.5,
+     1.62,
+     2.48,
+     1.68,
+     1.88,
+     1.55,
+     3.06,
+     1.3
+    ],
+    "sample2": [
+     0.878,
+     0.647,
+     0.598,
+     2.05,
+     1.06,
+     1.29,
+     1.06,
+     3.14,
+     1.29
+    ]
+   }
+  },
+  "returns": {
+   "W": 5,
+   "n": 9,
+   "p": 0.0390625,
+   "method": "exact"
+  }
+ },
+ "hydromcp:distribution.evaluate": {
+  "inputs": {
+   "params": {
+    "distribution": "normal",
+    "parameters": {
+     "mean": 0,
+     "sd": 1
+    },
+    "what": "cdf"
+   },
+   "data": [
+    0,
+    1.96
+   ]
+  },
+  "returns": [
+   0.5,
+   0.9750021048517798
+  ]
+ },
+ "hydromcp:distribution.sample": {
+  "inputs": {
+   "params": {
+    "distribution": "gamma",
+    "parameters": {
+     "shape": 2,
+     "scale": 5
+    },
+    "n": 5,
+    "seed": 42
+   }
+  },
+  "returns": [
+   10.132206997337828,
+   7.591647758489406,
+   16.96958050718535,
+   11.512763707798443,
+   3.7705261181056975
+  ]
+ },
+ "hydromcp:frequency.analysis": {
+  "inputs": {
+   "params": {
+    "distribution": "gumbel",
+    "returnPeriods": [
+     2,
+     10,
+     100
+    ]
+   },
+   "data": [
+    612,
+    840,
+    1050,
+    760,
+    930,
+    1120,
+    680,
+    990,
+    870,
+    1210,
+    720,
+    800
+   ]
+  },
+  "returns": {
+   "fit": {
+    "distribution": "gumbel",
+    "method": "method of moments",
+    "n": 12,
+    "mean": 881.8333333,
+    "sd": 183.3733565,
+    "location": 799.3055661,
+    "scale": 142.9756195
+   },
+   "quantiles": [
+    {
+     "returnPeriod": 2,
+     "exceedanceProb": 0.5,
+     "estimate": 851.7079779,
+     "empirical": 855
+    },
+    {
+     "returnPeriod": 10,
+     "exceedanceProb": 0.1,
+     "estimate": 1121.053229,
+     "empirical": 1113
+    },
+    {
+     "returnPeriod": 100,
+     "exceedanceProb": 0.01,
+     "estimate": 1457.014752,
+     "empirical": 1200.1
+    }
+   ],
+   "extreme": "max"
+  }
+ },
+ "hydromcp:series.annualExtrema": {
+  "inputs": {
+   "params": {
+    "stat": "max"
+   },
+   "data": [
+    [
+     "2021-03-01",
+     410
+    ],
+    [
+     "2021-06-15",
+     980
+    ],
+    [
+     "2022-04-02",
+     650
+    ],
+    [
+     "2022-09-30",
+     300
+    ]
+   ]
+  },
+  "returns": [
+   [
+    "2021",
+    980
+   ],
+   [
+    "2022",
+    650
+   ]
+  ]
+ },
+ "hydromcp:series.join": {
+  "inputs": {
+   "data": [
+    [
+     [
+      "2024-06-01",
+      1.2
+     ],
+     [
+      "2024-06-02",
+      0.4
+     ]
+    ],
+    [
+     [
+      "2024-06-03",
+      2.5
+     ],
+     [
+      "2024-06-04",
+      0
+     ]
+    ]
+   ]
+  },
+  "returns": [
+   [
+    "2024-06-01T00:00:00Z",
+    1.2
+   ],
+   [
+    "2024-06-02T00:00:00Z",
+    0.4
+   ],
+   [
+    "2024-06-03T00:00:00Z",
+    2.5
+   ],
+   [
+    "2024-06-04T00:00:00Z",
+    0
+   ]
+  ]
+ },
+ "hydromcp:series.resample": {
+  "inputs": {
+   "params": {
+    "step": "P1D",
+    "how": "sum"
+   },
+   "data": [
+    [
+     "2024-06-01T00:00:00Z",
+     0.2
+    ],
+    [
+     "2024-06-01T12:00:00Z",
+     1.4
+    ],
+    [
+     "2024-06-02T00:00:00Z",
+     0
+    ],
+    [
+     "2024-06-02T12:00:00Z",
+     3.1
+    ]
+   ]
+  },
+  "returns": [
+   [
+    "2024-06-01T00:00:00Z",
+    1.5999999999999999
+   ],
+   [
+    "2024-06-02T00:00:00Z",
+    3.1
+   ]
+  ]
+ }
+}

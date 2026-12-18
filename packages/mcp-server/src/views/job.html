@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Job progress</title>
+<!--
+  check_job's view: each job as an inline card, a bar with the time run and the
+  time left, kept current by calling check_job every 2 s while a job runs. Colours and type are
+  the host's (its style variables), with the system's as the fallback.
+-->
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans, system-ui, sans-serif);
+    font-size: var(--font-text-md-size, 14px);
+    line-height: var(--font-text-md-line-height, 1.45);
+    color: var(--color-text-primary, CanvasText);
+    background: transparent;
+  }
+  .job { padding: 12px 14px; display: grid; gap: 8px; }
+  .job + .job { border-top: var(--border-width-regular, 1px) solid var(--color-border-tertiary, color-mix(in srgb, CanvasText 12%, transparent)); }
+  .head { display: flex; align-items: baseline; gap: 8px; justify-content: space-between; }
+  .title { font-weight: var(--font-weight-semibold, 600); overflow-wrap: anywhere; }
+  .fn { color: var(--color-text-secondary, GrayText); font-size: var(--font-text-sm-size, 12px); font-family: var(--font-mono, ui-monospace, monospace); }
+  .chip {
+    flex: none; font-size: var(--font-text-xs-size, 11px); font-weight: var(--font-weight-medium, 500);
+    padding: 1px 8px; border-radius: var(--border-radius-full, 999px);
+    background: var(--color-background-secondary, color-mix(in srgb, CanvasText 8%, transparent));
+    color: var(--color-text-secondary, GrayText);
+  }
+  .chip.running { background: var(--color-background-info, color-mix(in srgb, #2f6fdb 15%, transparent)); color: var(--color-text-info, #2f6fdb); }
+  .chip.done { background: var(--color-background-success, color-mix(in srgb, #1f8a4c 15%, transparent)); color: var(--color-text-success, #1f8a4c); }
+  .chip.stopping { background: var(--color-background-warning, color-mix(in srgb, #b26a00 15%, transparent)); color: var(--color-text-warning, #b26a00); }
+  .chip.failed, .chip.lost { background: var(--color-background-danger, color-mix(in srgb, #c62828 15%, transparent)); color: var(--color-text-danger, #c62828); }
+  .bar {
+    height: 8px; border-radius: var(--border-radius-full, 999px); overflow: hidden;
+    background: var(--color-background-tertiary, color-mix(in srgb, CanvasText 10%, transparent));
+  }
+  .fill { height: 100%; width: 0; border-radius: inherit; transition: width 400ms ease; background: var(--color-text-info, #2f6fdb); }
+  /* A run that does not count its steps: a band that moves, no length. */
+  .bar.uncounted .fill { width: 30%; animation: sweep 1.6s ease-in-out infinite; }
+  @keyframes sweep { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
+  @media (prefers-reduced-motion: reduce) { .bar.uncounted .fill { animation: none; width: 100%; opacity: 0.35; } }
+  /* A run that does not count its steps, filled by its time against an estimate from earlier runs. */
+  .bar.estimated .fill { opacity: 0.55; }
+  .done .fill { background: var(--color-text-success, #1f8a4c); }
+  .failed .fill, .cancelled .fill, .lost .fill { background: var(--color-text-tertiary, GrayText); }
+  /* The bar with its figure at its right end: the per cent, or the time so far for a run that counts nothing. */
+  .barrow { display: flex; align-items: center; gap: 10px; }
+  .barrow .bar { flex: 1; }
+  .pct { min-width: 4.5em; text-align: right; color: var(--color-text-secondary, GrayText); font-size: var(--font-text-sm-size, 13px); font-variant-numeric: tabular-nums; }
+  /* check_job without a job: one card, a row for each job, its bar and no figures, one ETA above
+     them. The columns are the same in every row (the chip's is kept, empty while a job runs), so
+     the bars line up. */
+  .job.list { gap: 4px; }
+  .job.list > .head .title { font-size: var(--font-text-md-size, 14px); }
+  .rows { display: grid; gap: 0; }
+  .jobrow {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(80px, 42%) 4.75rem; align-items: center; gap: 12px;
+    padding: 5px 0; cursor: pointer; border: none; border-radius: var(--border-radius-sm, 4px);
+    background: none; font: inherit; color: inherit; text-align: left; width: 100%;
+  }
+  .jobrow:hover { background: var(--color-background-secondary, color-mix(in srgb, CanvasText 5%, transparent)); }
+  .jobrow .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--font-text-sm-size, 13px); }
+  .jobrow .bar { height: 6px; }
+  .jobrow .slot { justify-self: end; }
+  .inner { border-left: 2px solid var(--color-border-tertiary, color-mix(in srgb, CanvasText 12%, transparent)); margin: 2px 0 8px 2px; }
+  .inner .job { padding: 6px 10px; }
+  .detail { color: var(--color-text-secondary, GrayText); font-size: var(--font-text-sm-size, 13px); font-variant-numeric: tabular-nums; }
+  .handle { font-family: var(--font-mono, ui-monospace, monospace); font-size: var(--font-text-sm-size, 13px); user-select: all; }
+  .stopping { color: var(--color-text-secondary, GrayText); font-size: var(--font-text-sm-size, 13px); }
+  .figures { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--color-text-secondary, GrayText); font-size: var(--font-text-sm-size, 13px); font-variant-numeric: tabular-nums; }
+  .figures b { color: var(--color-text-primary, CanvasText); font-weight: var(--font-weight-medium, 500); }
+  .message { font-size: var(--font-text-sm-size, 13px); overflow-wrap: anywhere; }
+  .message.error { color: var(--color-text-danger, #c62828); }
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .note { color: var(--color-text-tertiary, GrayText); font-size: var(--font-text-xs-size, 12px); }
+  button {
+    font: inherit; font-size: var(--font-text-sm-size, 13px); cursor: pointer;
+    padding: 4px 12px; border-radius: var(--border-radius-md, 6px);
+    border: var(--border-width-regular, 1px) solid var(--color-border-secondary, color-mix(in srgb, CanvasText 25%, transparent));
+    background: var(--color-background-primary, Canvas); color: var(--color-text-primary, CanvasText);
+  }
+  button.confirm { border-color: var(--color-border-danger, #c62828); color: var(--color-text-danger, #c62828); }
+  button:disabled { cursor: default; opacity: 0.6; }
+  .empty { padding: 12px 14px; color: var(--color-text-secondary, GrayText); }
+  /* A job folded to one line: by its × (the run goes on), or because a newer card follows it. */
+  .line { padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--color-text-secondary, GrayText); font-size: var(--font-text-sm-size, 13px); font-variant-numeric: tabular-nums; }
+  .line + .line, .job + .line, .line + .job { border-top: var(--border-width-regular, 1px) solid var(--color-border-tertiary, color-mix(in srgb, CanvasText 12%, transparent)); }
+  .line span { overflow-wrap: anywhere; }
+  button.fold { border: none; background: transparent; padding: 0 4px; font-size: 16px; line-height: 1; color: var(--color-text-secondary, GrayText); }
+  button.small { padding: 2px 10px; }
+</style>
+</head>
+<body>
+<div id="jobs"><div class="empty">Waiting for the job…</div></div>
+<!-- The MCP Apps client, written in when the page is served. A script of its own: its top-level
+     names (el, among others) would clash with this page's in one module. -->
+<script type="module">
+/*__EXT_APPS_BUNDLE__*/
+</script>
+<script type="module">
+const { App, applyDocumentTheme, applyHostStyleVariables, applyHostFonts } = globalThis.ExtApps;
+
+const POLL_MS = 2000;
+const root = document.getElementById("jobs");
+
+/** The jobs shown, by id: the last state check_job gave and when it gave it. */
+const shown = new Map();
+/** The job this view follows, or null for a list (check_job was called without one). */
+let following = null;
+/** A list's status (running, ended or all), and how many older jobs it does not show. */
+let listStatus = undefined;
+let listMore = 0;
+/** The card is a list: check_job was called without a job. */
+let listMode = false;
+/** Jobs whose end the model has been told of. */
+const told = new Set();
+/** This card's number for each job, as check_job drew it: a job of which a newer card is drawn
+ *  (a later call of the model's) folds here to one line, and this card stops asking after it. */
+const mine = new Map();
+const superseded = new Set();
+/** Jobs folded by the user's ×: one line, the run going on, kept current. */
+const folded = new Set();
+let timer = null;
+let reachError = null;
+
+const app = new App({ name: "HydroMCP job", version: "0.1.0" }, {}, { autoResize: true });
+
+function applyHost(ctx) {
+  if (!ctx) return;
+  if (ctx.theme) applyDocumentTheme(ctx.theme);
+  if (ctx.styles?.variables) applyHostStyleVariables(ctx.styles.variables);
+  if (ctx.styles?.css?.fonts) applyHostFonts(ctx.styles.css.fonts);
+}
+
+const clock = (s) => {
+  s = Math.max(0, Math.round(s));
+  if (s < 60) return `${s} s`;
+  const m = Math.floor(s / 60);
+  return m < 60 ? `${m} min ${s % 60} s` : `${Math.floor(m / 60)} h ${m % 60} min`;
+};
+const STATE = { waiting: "Waiting", running: "Running", done: "Done", failed: "Failed", cancelled: "Stopped", lost: "Lost" };
+/** A job whose run is not over: the view keeps asking after it. */
+const live = (job) => job.state === "running" || job.state === "waiting";
+const one = (unit) => unit.replace(/s$/, "");
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+const title = (job) => job.label.charAt(0).toUpperCase() + job.label.slice(1);
+/** Jobs the user has asked to stop, until they end: Stopping, then Stopped. */
+const stopping = new Set();
+const isStopping = (job) => live(job) && (job.cancelling || stopping.has(job.job));
+const stateOf = (job) => (isStopping(job) ? "Stopping" : STATE[job.state] ?? job.state);
+const chipOf = (job) => el("span", `chip ${isStopping(job) ? "stopping" : job.state}`, stateOf(job));
+const percent = (job) => Math.floor((100 * job.done) / job.total);
+
+/** The bar of a job: filled by its steps, by its time against an estimate, or a band that moves. */
+function barOf(job, since) {
+  const counted = job.total > 0;
+  // No count, but an estimate from earlier runs: the bar fills by time, and says it is an estimate.
+  const byTime = live(job) && !counted && job.estimate && job.secondsLeft !== null;
+  const bar = el("div", live(job) && !counted ? (byTime ? "bar estimated" : "bar uncounted") : "bar");
+  const fill = el("div", "fill");
+  if (counted) fill.style.width = `${(100 * job.done) / job.total}%`;
+  else if (byTime) fill.style.width = `${Math.min(95, Math.max(0, 100 * (1 - (job.secondsLeft - since) / job.estimate.seconds)))}%`;
+  else if (!live(job)) fill.style.width = job.state === "done" ? "100%" : "0%";
+  bar.append(fill);
+  bar.setAttribute("role", "progressbar");
+  bar.setAttribute("aria-label", title(job));
+  // Without a count the bar has no value: an indeterminate progress bar.
+  if (counted) {
+    bar.setAttribute("aria-valuemin", "0");
+    bar.setAttribute("aria-valuemax", String(job.total));
+    bar.setAttribute("aria-valuenow", String(job.done));
+  }
+  return bar;
+}
+
+/** The figure at the bar's end: its per cent; for a run that counts nothing, its time so far;
+ *  once ended, how long it took. */
+function figureOf(job, since) {
+  if (!live(job)) return clock(job.seconds);
+  if (job.total > 0) return `${percent(job)}%`;
+  return clock(job.seconds + since);
+}
+
+/** The one line under the bar: the time left, or what the run waits for. */
+function leftOf(job, since) {
+  if (job.state === "waiting") return job.ahead ? `waiting: ${job.ahead} run(s) ahead of it` : "waiting for its turn";
+  if (job.state !== "running" || isStopping(job)) return "";
+  if (job.secondsLeft !== null) {
+    const from = job.total > 0 ? (job.estimated ? ", from earlier runs" : "") : `, estimated from ${job.estimate?.runs ?? "earlier"} earlier run(s)`;
+    return `about ${clock(job.secondsLeft - since)} left${from}`;
+  }
+  if (job.total > 0) return job.unit === "%" ? "time left known once it has started" : `time left known after the first ${one(job.unit)}`;
+  return "";
+}
+
+/** A job on one line: where it is, in a few words. */
+function line(job, since) {
+  const left = leftOf(job, since);
+  const where = !live(job) || isStopping(job)
+    ? stateOf(job)
+    : job.total > 0
+      ? `${percent(job)}%${left ? ` · ${left}` : ""}`
+      : `${stateOf(job)} · ${clock(job.seconds + since)} so far`;
+  return `${title(job)} · ${where}`;
+}
+
+/** A job as a card, its clock moved on by the time since check_job gave it. `inner`: inside the
+ *  list's card, with no fold of its own. */
+function card(job, at, inner = false) {
+  const since = live(job) ? (Date.now() - at) / 1000 : 0;
+  if (!inner && superseded.has(job.job)) {
+    const row = el("div", "line");
+    row.append(el("span", "", `${title(job)} · followed in a newer card below`));
+    return row;
+  }
+  if (!inner && folded.has(job.job)) {
+    const row = el("div", "line");
+    const show = el("button", "small", "Show");
+    show.addEventListener("click", () => { folded.delete(job.job); render(); });
+    row.append(el("span", "", line(job, since)), show);
+    return row;
+  }
+  const box = el("div", `job ${job.state}`);
+
+  if (!inner) {
+    const head = el("div", "head");
+    const titles = el("div");
+    titles.append(el("div", "title", title(job)), el("div", "fn", job.function));
+    const side = el("div");
+    side.style.display = "flex";
+    side.style.alignItems = "center";
+    side.style.gap = "6px";
+    const fold = el("button", "fold", "×");
+    fold.title = "Fold this card to one line: the run goes on";
+    fold.setAttribute("aria-label", "Fold this card to one line; the run goes on");
+    fold.addEventListener("click", () => { folded.add(job.job); render(); });
+    side.append(chipOf(job), fold);
+    head.append(titles, side);
+    box.append(head);
+  }
+
+  const barrow = el("div", "barrow");
+  barrow.append(barOf(job, since), el("span", "pct", figureOf(job, since)));
+  box.append(barrow);
+  const left = leftOf(job, since);
+  if (left) box.append(el("div", "figures", left));
+  if (live(job) && job.detail) box.append(el("div", "detail", job.detail));
+  if (job.result?.text) box.append(el("div", "message", job.result.text));
+  if (job.state === "failed" || job.state === "lost" || (job.state === "cancelled" && !job.result && job.error)) box.append(el("div", "message error", job.error ?? "It failed."));
+
+  const foot = el("div", "foot");
+  foot.append(el("span", job.result?.handle ? "handle" : "note", job.result?.handle ?? job.job));
+  if (live(job) && job.stoppable !== false) {
+    foot.append(isStopping(job) ? el("span", "stopping", job.total > 0 && job.unit !== "%" ? `Stopping after this ${one(job.unit)}…` : "Stopping…") : stopButton(job.job));
+  }
+  box.append(foot);
+  return box;
+}
+
+/** Rows of the list's card that the user has opened to the job's own card. */
+const opened = new Set();
+
+/** check_job without a job: one card, a row for each job with its bar and no figures, and above
+ *  them one time left, the longest, which is when all are done. */
+function listCard() {
+  const box = el("div", "job list");
+  const jobs = [...shown.values()];
+  const now = Date.now();
+  const runningJobs = jobs.filter(({ job }) => live(job));
+  const lefts = runningJobs.filter(({ job }) => job.secondsLeft !== null && !isStopping(job)).map(({ job, at }) => job.secondsLeft - (now - at) / 1000);
+  const unknown = runningJobs.length - lefts.length;
+  const parts = [];
+  if (runningJobs.length) {
+    parts.push(`${runningJobs.length} running`);
+    if (lefts.length) parts.push(`ETA ${clock(Math.max(...lefts))}`);
+    if (unknown) parts.push(`no ETA for ${unknown}`);
+  }
+  const ended = jobs.length - runningJobs.length;
+  if (ended) parts.push(`${ended} ended`);
+  if (listMore) parts.push(`${listMore} older not listed`);
+  const head = el("div", "head");
+  head.append(el("div", "title", parts.join(" · ") || "No jobs."));
+  box.append(head);
+  const rows = el("div", "rows");
+  for (const { job, at } of jobs) {
+    const since = live(job) ? (now - at) / 1000 : 0;
+    const row = el("button", "jobrow");
+    row.setAttribute("aria-expanded", String(opened.has(job.job)));
+    row.title = opened.has(job.job) ? "Close" : "Open this job";
+    const slot = el("span", "slot");
+    if (!live(job) || isStopping(job)) slot.append(chipOf(job));
+    row.append(el("span", "name", title(job)), barOf(job, since), slot);
+    row.addEventListener("click", () => { opened.has(job.job) ? opened.delete(job.job) : opened.add(job.job); render(); });
+    rows.append(row);
+    if (opened.has(job.job)) {
+      const inner = el("div", "inner");
+      inner.append(card(job, at, true));
+      rows.append(inner);
+    }
+  }
+  box.append(rows);
+  return box;
+}
+
+/** Stop asks first: the first click arms it for 4 s, the second stops the job. */
+function stopButton(id) {
+  const b = el("button", "", "Stop");
+  let armed = null;
+  b.addEventListener("click", async () => {
+    if (!armed) {
+      b.textContent = "Stop this job?";
+      b.classList.add("confirm");
+      armed = setTimeout(() => { armed = null; b.textContent = "Stop"; b.classList.remove("confirm"); }, 4000);
+      return;
+    }
+    clearTimeout(armed);
+    b.disabled = true;
+    stopping.add(id);
+    render();
+    try {
+      const r = await app.callServerTool({ name: "check_job", arguments: { job: id, cancel: true, poll: true } });
+      take(r);
+    } catch (e) {
+      reachError = `Could not stop it: ${e?.message ?? e}`;
+      render();
+    }
+  });
+  return b;
+}
+
+function render() {
+  root.replaceChildren();
+  if (!shown.size) root.append(el("div", "empty", reachError ?? (listMode ? "No job is running." : "No jobs have been started.")));
+  else if (listMode) root.append(listCard());
+  else for (const { job, at } of shown.values()) root.append(card(job, at));
+  if (reachError && shown.size) root.append(el("div", "empty", reachError));
+}
+
+/** A check_job reply: the jobs it gives, and the model told of any this view saw end. `drawn`:
+ *  the reply this card was drawn for, whose numbers are this card's. */
+function take(result, drawn = false) {
+  if (result?.isError) {
+    reachError = result.content?.find((c) => c.type === "text")?.text ?? "check_job failed.";
+    render();
+    return;
+  }
+  reachError = null;
+  const jobs = result?.structuredContent?.jobs ?? [];
+  // The reply it was drawn for says what the card is: a list has a status, a job's own card none
+  // (a host may not pass the call's arguments to the card).
+  if (drawn) {
+    listMode = typeof result?.structuredContent?.status === "string";
+    if (listMode) following = null;
+    else following ??= jobs[0]?.job ?? null;
+  }
+  if (listMode) listMore = result?.structuredContent?.more ?? 0;
+  const now = Date.now();
+  for (const job of jobs) {
+    if (drawn) mine.set(job.job, job.views ?? 0);
+    else if ((job.views ?? 0) > (mine.get(job.job) ?? 0)) superseded.add(job.job);
+    const before = shown.get(job.job)?.job;
+    shown.set(job.job, { job, at: now });
+    if (!live(job)) stopping.delete(job.job);
+    // The newest card of a job tells the model how it ended, and no other.
+    if (before && live(before) && !live(job) && !told.has(job.job) && !superseded.has(job.job)) {
+      told.add(job.job);
+      const text = job.state === "done"
+        ? `Job ${job.job} (${job.function}) is done, in ${clock(job.seconds)}. ${job.result?.text ?? ""}`
+        : job.state === "failed" || job.state === "lost"
+          ? `Job ${job.job} (${job.function}) ${job.state === "lost" ? "was lost" : "failed"}: ${job.error}`
+          : `Job ${job.job} (${job.function}) was stopped by the user after ${job.done} of ${job.total} ${job.unit}. ${job.result?.text ?? ""}`;
+      app.updateModelContext({ content: [{ type: "text", text: text.trim() }] }).catch(() => {});
+    }
+  }
+  render();
+  schedule();
+}
+
+const running = () => [...shown.values()].some(({ job }) => live(job) && !superseded.has(job.job));
+
+function schedule() {
+  clearTimeout(timer);
+  timer = null;
+  if (!running() || document.hidden) return;
+  timer = setTimeout(poll, POLL_MS);
+}
+
+async function poll() {
+  timer = null;
+  try {
+    // `poll`: this card's own asking, not a card more.
+    // A list asks again for its status, and names the jobs it shows, so one that has ended since
+    // comes back ended.
+    const args = !listMode && following
+      ? { job: following, poll: true }
+      : { ...(listStatus ? { status: listStatus } : {}), include: [...shown.values()].filter(({ job }) => live(job)).map(({ job }) => job.job), poll: true };
+    take(await app.callServerTool({ name: "check_job", arguments: args }));
+  } catch (e) {
+    reachError = `Could not reach the server: ${e?.message ?? e}. Trying again.`;
+    render();
+    schedule();
+  }
+}
+
+// The clock and the time left move every second between checks.
+setInterval(() => { if (running() && !document.hidden) render(); }, 1000);
+document.addEventListener("visibilitychange", () => (document.hidden ? clearTimeout(timer) : poll()));
+
+app.ontoolinput = ({ arguments: args }) => {
+  const id = args?.job ?? args?.id ?? args?.jobId ?? args?.job_id ?? args?.handle;
+  following = typeof id === "string" ? id : null;
+  listStatus = typeof args?.status === "string" ? args.status : undefined;
+};
+app.ontoolresult = (result) => take(result, true);
+app.onhostcontextchanged = applyHost;
+app.onteardown = async () => { clearTimeout(timer); return {}; };
+
+app.connect().then(() => applyHost(app.getHostContext()));
+</script>
+</body>
+</html>

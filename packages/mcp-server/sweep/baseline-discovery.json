@@ -1,0 +1,654 @@
+{
+  "air quality | Finland | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "fmi"
+    ]
+  },
+  "air temperature | US | P1D": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "prism",
+      "noaa",
+      "nldas",
+      "aorc",
+      "hrrr"
+    ]
+  },
+  "climate projections |  | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "worldbank",
+      "ecmwf"
+    ]
+  },
+  "cloud cover |  | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "nasapower",
+      "openmeteo",
+      "ecmwf"
+    ]
+  },
+  "dew point |  | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "meteoit",
+      "nasapower",
+      "openmeteo",
+      "ecmwf",
+      "prism"
+    ]
+  },
+  "dew point | Italy | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "meteoit",
+      "ecmwf",
+      "nasapower",
+      "openmeteo"
+    ]
+  },
+  "disaster declarations | US | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "fema"
+    ]
+  },
+  "discharge | Sweden | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "smhi",
+      "waterOneFlow",
+      "openmeteo"
+    ]
+  },
+  "dissolved oxygen | US | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "wqp",
+      "usgs"
+    ]
+  },
+  "drainage area | US | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "wbd",
+      "nldi",
+      "nhdplus",
+      "fao"
+    ]
+  },
+  "drought index | Argentina | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "sissa"
+    ]
+  },
+  "drought | US | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "drought",
+      "chirps"
+    ]
+  },
+  "earthquake | Indonesia | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "bmkg",
+      "tmd"
+    ]
+  },
+  "earthquake | Japan | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "jma"
+    ]
+  },
+  "electricity usage |  | ": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "elevation | US | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "threedep",
+      "usgs"
+    ]
+  },
+  "evapotranspiration | Australia | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "silo",
+      "openmeteo",
+      "ecmwf"
+    ]
+  },
+  "evapotranspiration | US | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "epa",
+      "nwm",
+      "openmeteo",
+      "ecmwf"
+    ]
+  },
+  "fishing areas |  | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "fao"
+    ]
+  },
+  "flood damage | Iowa | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "flooddamage_dt",
+      "mitigation_dt"
+    ]
+  },
+  "flood forecast |  | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "nws_prediction",
+      "nwm",
+      "openmeteo"
+    ]
+  },
+  "flood warnings | UK | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "eauk",
+      "meteofrance",
+      "hydro_geospatial",
+      "openmeteo"
+    ]
+  },
+  "gage height | US | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "usgs",
+      "ifis",
+      "nws_prediction",
+      "waterOneFlow"
+    ]
+  },
+  "gdp |  | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "worldbank"
+    ]
+  },
+  "groundwater level | US | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "usgs",
+      "waterOneFlow"
+    ]
+  },
+  "nitrate | US | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "wqp",
+      "usgs"
+    ]
+  },
+  "precipitation forcing | US | PT1H": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "aorc",
+      "nldas"
+    ]
+  },
+  "precipitation radar | Germany | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "dwd",
+      "meteofrance"
+    ]
+  },
+  "precipitation | Colombia | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "ideam",
+      "chirps",
+      "sissa",
+      "smn_argentina",
+      "dwd"
+    ]
+  },
+  "precipitation | US | P1D": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "epa",
+      "prism",
+      "noaa",
+      "usgs",
+      "nldas"
+    ]
+  },
+  "precipitation | US | PT15M": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "noaa",
+      "usgs",
+      "mrms",
+      "waterOneFlow",
+      "dwd"
+    ]
+  },
+  "precipitation | US | PT1H": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "nldas",
+      "noaa",
+      "aorc",
+      "hrrr",
+      "nws"
+    ]
+  },
+  "radar precipitation | US | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "mrms",
+      "hrrr",
+      "dwd"
+    ]
+  },
+  "rainfall | Africa | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "tamsat",
+      "chirps",
+      "openmeteo",
+      "dwd",
+      "metno"
+    ]
+  },
+  "rainfall | Australia | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "silo",
+      "chirps",
+      "openmeteo",
+      "dwd",
+      "metno"
+    ]
+  },
+  "rainfall | India | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "imd",
+      "chirps",
+      "openmeteo",
+      "dwd",
+      "metno"
+    ]
+  },
+  "reanalysis |  | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "ecmwf",
+      "openmeteo"
+    ]
+  },
+  "relative humidity |  | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "nasapower",
+      "openmeteo",
+      "meteostat",
+      "bmkg",
+      "fmi"
+    ]
+  },
+  "reservoir storage | US | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "usgs"
+    ]
+  },
+  "river discharge |  | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "openmeteo",
+      "waterOneFlow",
+      "eauk",
+      "smhi",
+      "usgs"
+    ]
+  },
+  "river stage forecast | US | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "nws_prediction"
+    ]
+  },
+  "sea level | Sweden | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "smhi"
+    ]
+  },
+  "seasonal forecast |  | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "ecmwf"
+    ]
+  },
+  "snow depth |  | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "noaa",
+      "meteostat",
+      "openmeteo",
+      "ecmwf"
+    ]
+  },
+  "snow water equivalent | US | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "nwm",
+      "openmeteo",
+      "ecmwf"
+    ]
+  },
+  "snowfall | US | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "noaa",
+      "nws",
+      "openmeteo",
+      "ecmwf"
+    ]
+  },
+  "soil moisture |  | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "nwm",
+      "openmeteo",
+      "nasapower",
+      "ecmwf"
+    ]
+  },
+  "soil organic carbon |  | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "isric"
+    ]
+  },
+  "soil texture |  | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "isric"
+    ]
+  },
+  "solar radiation |  | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "silo",
+      "nasapower",
+      "fmi",
+      "openmeteo",
+      "ecmwf"
+    ]
+  },
+  "stream network | US | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "nhdplus",
+      "nldi",
+      "wbd"
+    ]
+  },
+  "streamflow data | US | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "waterOneFlow",
+      "nwm",
+      "usgs",
+      "nws_prediction",
+      "openmeteo"
+    ]
+  },
+  "streamflow forecast | US | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "nwm",
+      "nws_prediction",
+      "openmeteo"
+    ]
+  },
+  "streamflow | Midwest | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "waterOneFlow",
+      "nwm",
+      "usgs",
+      "nws_prediction",
+      "openmeteo"
+    ]
+  },
+  "streamflow | US | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "waterOneFlow",
+      "nwm",
+      "usgs",
+      "nws_prediction",
+      "openmeteo"
+    ]
+  },
+  "surface water extent |  | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "hydro_geospatial"
+    ]
+  },
+  "temperature | Finland | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "fmi",
+      "meteofrance",
+      "metno",
+      "smhi",
+      "meteostat"
+    ]
+  },
+  "temperature | Japan | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "jma",
+      "cma",
+      "kma",
+      "nasapower",
+      "openmeteo"
+    ]
+  },
+  "tropical cyclone | India | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "imd"
+    ]
+  },
+  "turbidity | US | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "usgs",
+      "wqp"
+    ]
+  },
+  "typhoon | Korea | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "kma"
+    ]
+  },
+  "upstream basin | US | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "nldi"
+    ]
+  },
+  "vapor pressure deficit | US | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "prism",
+      "openmeteo"
+    ]
+  },
+  "water level | England | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "eauk",
+      "smhi",
+      "waterOneFlow"
+    ]
+  },
+  "water quality samples | Iowa | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "wqp",
+      "waterOneFlow",
+      "usgs"
+    ]
+  },
+  "water temperature | Sweden | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "smhi",
+      "waterOneFlow"
+    ]
+  },
+  "water temperature | US | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "usgs",
+      "wqp",
+      "waterOneFlow"
+    ]
+  },
+  "watershed boundary | US | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "wbd",
+      "nldi"
+    ]
+  },
+  "wave height |  | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "cptec",
+      "metno"
+    ]
+  },
+  "weather forecast | France | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "meteofrance",
+      "dwd",
+      "metno",
+      "ecmwf",
+      "fmi"
+    ]
+  },
+  "weather forecast | Norway | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "metno",
+      "dwd",
+      "ecmwf",
+      "meteofrance",
+      "fmi"
+    ]
+  },
+  "weather forecast | US | PT1H": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "hrrr",
+      "nws",
+      "dwd",
+      "ecmwf",
+      "openmeteo"
+    ]
+  },
+  "wind gust |  | ": {
+    "recall": 1,
+    "violations": [],
+    "top": [
+      "openmeteo",
+      "ecmwf"
+    ]
+  }
+}

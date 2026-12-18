@@ -1,0 +1,19 @@
+{
+  "name": "hydromcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "HydroMCP monorepo: an MCP server that gives an AI client the tools to solve hydrological problems, on HydroLang. See docs/.",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "test:geo": "docker build -q --target geo-test -t hydromcp:geo-test . && docker run --rm hydromcp:geo-test",
+    "sweep": "npm run sweep -w @hydromcp/mcp-server"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

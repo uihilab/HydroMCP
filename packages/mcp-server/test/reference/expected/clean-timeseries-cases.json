@@ -1,0 +1,35 @@
+{
+  "reference": {
+    "kind": "A",
+    "source": "By definition: forward fill replaces a missing value (null or NaN) with the last real value before it. Zero is a real value: a dry day, an ephemeral stream."
+  },
+  "cases": [
+    {
+      "id": "zeros-are-values",
+      "desc": "daily precipitation (mm): zeros stay zeros; only the gap is filled, from the zero before it",
+      "args": { "method": "forward" },
+      "units": "mm",
+      "standard_name": "precipitation_amount",
+      "series": [["2024-06-01", 0], ["2024-06-02", 12.5], ["2024-06-03", 0], ["2024-06-04", null], ["2024-06-05", 0], ["2024-06-06", 3.2]],
+      "expected": [["2024-06-01", 0], ["2024-06-02", 12.5], ["2024-06-03", 0], ["2024-06-04", 0], ["2024-06-05", 0], ["2024-06-06", 3.2]]
+    },
+    {
+      "id": "gap-filled-from-prior-value",
+      "desc": "discharge (ft3/s) with two consecutive gaps: both take the last real value",
+      "args": { "method": "forward" },
+      "units": "ft3/s",
+      "standard_name": "discharge",
+      "series": [["2024-06-01", 410], ["2024-06-02", 395], ["2024-06-03", null], ["2024-06-04", null], ["2024-06-05", 380]],
+      "expected": [["2024-06-01", 410], ["2024-06-02", 395], ["2024-06-03", 395], ["2024-06-04", 395], ["2024-06-05", 380]]
+    },
+    {
+      "id": "nothing-missing-nothing-changes",
+      "desc": "a complete series comes back unchanged",
+      "args": { "method": "forward" },
+      "units": "ft3/s",
+      "standard_name": "discharge",
+      "series": [["2024-06-01", 410], ["2024-06-02", 0.5], ["2024-06-03", 380]],
+      "expected": [["2024-06-01", 410], ["2024-06-02", 0.5], ["2024-06-03", 380]]
+    }
+  ]
+}

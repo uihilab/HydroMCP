@@ -1,0 +1,76 @@
+# HydroMCP in Docker: the app (MCP server + geo-transform service, one image) and Postgres.
+#
+#   docker compose up -d --build
+#
+# The MCP client starts one server process per connection inside the running app container:
+#   docker exec -i hydromcp node packages/mcp-server/src/server.ts
+# (docs/guides/connecting-clients.md has the client configs). The catalog is seeded each time the container starts.
+
+services:
+  hydromcp:
+    # HYDRO_TORCH, in the .env beside this file: which PyTorch the image holds for the
+    # neural-network functions. `cpu` (the default), `gpu`, which also needs
+    # docker-compose.gpu.yml for the container to be given the GPU, or `none`, which leaves it
+    # out (docs/guides/configuration.md).
+    build:
+      context: .
+      args:
+        TORCH: ${HYDRO_TORCH:-cpu}
+    image: hydromcp:dev
+    # Fixed name: the MCP client config addresses the container by it.
+    container_name: hydromcp
+    depends_on:
+      postgres:
+        condition: service_healthy
+    # API keys (HYDRO_KEY_*) and server settings from the .env beside this file, when there is
+    # one. The values below win over it, so a host-side DATABASE_URL or blob root in .env can't
+    # point the container away.
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@postgres:5432/hydromcp
+      HYDRO_BLOB_ROOT: /data/blobs
+      GEO_CONTAINER_URL: http://localhost:8808
+    ports:
+      # Published for a server run on the host (npm run smoke / sweep, geo-smoke), which
+      # reaches the geo service here and shares the blob folder below. Loopback only: the
+      # service has no sign-in, and runs what it is sent, so no other machine may reach it.
+      - "127.0.0.1:8808:8808"
+    volumes:
+      - ./packages/mcp-server/_blobs:/data/blobs
+    # The most memory the app may use: the geo ops, GDAL's runs and the MCP sessions together.
+    # Set HYDRO_MEMORY_LIMIT in the .env beside this file to suit the machine (e.g. 16g). The geo
+    # service reads the limit it gets, or Docker's own when that is lower, and refuses a raster
+    # too large for it instead of being killed mid-op (`docker exec hydromcp node -e
+    # "fetch('http://localhost:8808/health').then(r=>r.json()).then(j=>console.log(j.limits))"`).
+    mem_limit: ${HYDRO_MEMORY_LIMIT:-8g}
+    healthcheck:
+      # No curl in node:24-bookworm-slim; Node's fetch does the same job. The seed runs
+      # before the service starts, hence the start period.
+      test: ["CMD", "node", "-e", "fetch('http://localhost:8808/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: hydromcp
+    ports:
+      # Loopback only, and not 5432, so it never shadows a Postgres already on the host.
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "hydromcp"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  pgdata:

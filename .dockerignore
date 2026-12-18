@@ -1,0 +1,15 @@
+# Build context for the root Dockerfile. Only what the image copies matters; the rest is
+# kept out so the context stays small and nothing secret or host-built gets in.
+.git
+.claude
+**/node_modules
+**/.env
+**/.env.*
+!**/.env.example
+**/_blobs
+**/_test_blobs
+docs
+test
+packages/*/test
+packages/mcp-server/sweep/reports
+*.log

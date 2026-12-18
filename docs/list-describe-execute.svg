@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1420 500" width="1420" height="500" role="img"><title>List, describe, execute</title><style>:root{--bg:#fbfaf7;--tx:#1f1e1b;--mu:#5f5e5a;--ln:#555;--pane:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#17171a;--tx:#ecebe6;--mu:#a5a49d;--ln:#b8b7b0;--pane:#1d1d21}}
+text{font-family:Inter,Segoe UI,Helvetica,Arial,sans-serif;fill:var(--tx)}
+.t{font-size:15px;font-weight:600}.s{font-size:12.5px;fill:var(--mu)}.h{font-size:20px;font-weight:700}.lb{font-size:12px;fill:var(--mu)}
+.m{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:13px;font-weight:600}
+.n{font-size:13px;font-weight:700;fill:var(--bg)}.dot{fill:var(--tx)}
+.ar{stroke:var(--ln);stroke-width:1.6;fill:none}.da{stroke:var(--ln);stroke-width:1.4;fill:none;stroke-dasharray:5 4}
+.pane{fill:var(--pane);stroke:var(--mu);stroke-width:1.2}
+.gray rect{fill:#f1efe8;stroke:#888780}.teal rect{fill:#e1f5ee;stroke:#1d9e75}.amber rect{fill:#faeeda;stroke:#ba7517}.purple rect{fill:#eeedfe;stroke:#7f77dd}
+@media (prefers-color-scheme:dark){.gray rect{fill:#262522;stroke:#9a998f}.teal rect{fill:#0d2e24;stroke:#3cc79b}.amber rect{fill:#33240b;stroke:#e0a040}.purple rect{fill:#221f45;stroke:#a39cf0}}</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ln)"/></marker></defs>
+<rect width="1420" height="500" style="fill:var(--bg)"/>
+
+<text class="h" x="40" y="44">List, describe, execute</text>
+<text class="s" x="290" y="44">Three tools per family, used in order. A task takes up to three calls.</text>
+
+<!-- AI client -->
+<g class="gray"><rect x="30" y="230" width="140" height="110" rx="10"/></g>
+<text class="t" x="100" y="279" text-anchor="middle">AI client</text>
+<text class="s" x="100" y="298" text-anchor="middle">loads 9 definitions</text>
+<path class="ar" d="M170 285 H220" marker-end="url(#ah)"/>
+
+<!-- MCP server pane -->
+<rect class="pane" x="220" y="80" width="1020" height="400" rx="14"/>
+<text class="h" x="244" y="116">MCP server</text>
+<text class="s" x="372" y="116">256 entries behind 9 tools</text>
+
+<!-- Column headers -->
+<circle class="dot" cx="461" cy="155" r="11"/><text class="n" x="461" y="160" text-anchor="middle">1</text>
+<text class="t" x="480" y="160">List</text>
+<text class="s" x="450" y="182">search by keyword, short matches</text>
+<circle class="dot" cx="721" cy="155" r="11"/><text class="n" x="721" y="160" text-anchor="middle">2</text>
+<text class="t" x="740" y="160">Describe</text>
+<text class="s" x="710" y="182">parameters, accepted values, pitfalls</text>
+<circle class="dot" cx="981" cy="155" r="11"/><text class="n" x="981" y="160" text-anchor="middle">3</text>
+<text class="t" x="1000" y="160">Execute</text>
+<text class="s" x="970" y="182">entry id and parameters</text>
+
+<!-- Row: data sources -->
+<g class="teal"><rect x="244" y="200" width="170" height="52" rx="10"/><rect x="450" y="200" width="220" height="52" rx="10"/><rect x="710" y="200" width="220" height="52" rx="10"/><rect x="970" y="200" width="220" height="52" rx="10"/></g>
+<text class="t" x="329" y="222" text-anchor="middle">Data sources</text>
+<text class="lb" x="329" y="240" text-anchor="middle">54 entries · 5.6 KB</text>
+<text class="m" x="560" y="231" text-anchor="middle">find_datasource</text>
+<text class="m" x="820" y="231" text-anchor="middle">describe_datasource</text>
+<text class="m" x="1080" y="231" text-anchor="middle">retrieve_data</text>
+
+<!-- Row: geo ops -->
+<g class="amber"><rect x="244" y="270" width="170" height="52" rx="10"/><rect x="450" y="270" width="220" height="52" rx="10"/><rect x="710" y="270" width="220" height="52" rx="10"/><rect x="970" y="270" width="220" height="52" rx="10"/></g>
+<text class="t" x="329" y="292" text-anchor="middle">Geo ops</text>
+<text class="lb" x="329" y="310" text-anchor="middle">112 entries · 2.6 KB</text>
+<text class="m" x="560" y="301" text-anchor="middle">list_geo_ops</text>
+<text class="m" x="820" y="301" text-anchor="middle">describe_geo_op</text>
+<text class="m" x="1080" y="301" text-anchor="middle">run_geo_op</text>
+
+<!-- Row: analysis functions -->
+<g class="purple"><rect x="244" y="340" width="170" height="52" rx="10"/><rect x="450" y="340" width="220" height="52" rx="10"/><rect x="710" y="340" width="220" height="52" rx="10"/><rect x="970" y="340" width="220" height="52" rx="10"/></g>
+<text class="t" x="329" y="362" text-anchor="middle">Analysis functions</text>
+<text class="lb" x="329" y="380" text-anchor="middle">90 entries · 2.8 KB</text>
+<text class="m" x="560" y="371" text-anchor="middle">list_analysis_functions</text>
+<text class="m" x="820" y="371" text-anchor="middle">describe_analysis_function</text>
+<text class="m" x="1080" y="371" text-anchor="middle">invoke_analysis_function</text>
+
+<!-- Arrows along each row -->
+<path class="ar" d="M414 226 H448" marker-end="url(#ah)"/><path class="ar" d="M670 226 H708" marker-end="url(#ah)"/><path class="ar" d="M930 226 H968" marker-end="url(#ah)"/>
+<path class="ar" d="M414 296 H448" marker-end="url(#ah)"/><path class="ar" d="M670 296 H708" marker-end="url(#ah)"/><path class="ar" d="M930 296 H968" marker-end="url(#ah)"/>
+<path class="ar" d="M414 366 H448" marker-end="url(#ah)"/><path class="ar" d="M670 366 H708" marker-end="url(#ah)"/><path class="ar" d="M930 366 H968" marker-end="url(#ah)"/>
+
+<!-- Refused call loop: execute back to describe -->
+<path class="da" d="M1080 392 V418 Q1080 426 1072 426 H828 Q820 426 820 418 V394" marker-end="url(#ah)"/>
+<text class="lb" x="950" y="446" text-anchor="middle">a refused call names the failing parameter, the expected form and the next call</text>
+
+<text class="s" x="244" y="466">One tool per entry would need 256 definitions. These 9 take 11 KB.</text>
+
+<!-- Stored result: the three rows join one arrow -->
+<path class="ar" d="M1190 226 H1202 Q1212 226 1212 236 V285"/>
+<path class="ar" d="M1190 366 H1202 Q1212 366 1212 356 V285"/>
+<path class="ar" d="M1190 296 H1202 Q1212 296 1212 286"/>
+<path class="ar" d="M1212 285 H1268" marker-end="url(#ah)"/>
+<g class="gray"><rect x="1268" y="230" width="130" height="110" rx="10"/></g>
+<text class="t" x="1333" y="279" text-anchor="middle">Stored result</text>
+<text class="s" x="1333" y="298" text-anchor="middle">handle and summary</text>
+</svg>

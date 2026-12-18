@@ -1,0 +1,23 @@
+# Gives the app container the machine's NVIDIA GPUs. Use it with HYDRO_TORCH=gpu, on a machine
+# whose Docker has the NVIDIA runtime (`docker info` lists it); without that runtime the
+# container does not start.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d --build
+#
+# or name both files once in the .env beside them, and keep the usual command:
+#
+#   COMPOSE_FILE=docker-compose.yml;docker-compose.gpu.yml     (Windows)
+#   COMPOSE_FILE=docker-compose.yml:docker-compose.gpu.yml     (Linux, macOS)
+#
+# A GPU is given to a container when it starts, so this cannot be in the Dockerfile, and the
+# MCP client's `docker exec` into the running container needs no change.
+
+services:
+  hydromcp:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

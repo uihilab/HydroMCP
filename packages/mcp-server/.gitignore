@@ -1,0 +1,7 @@
+# Local secrets — never commit. See .env.example for the template.
+.env
+.env.local
+
+# Build / deps
+node_modules/
+_blobs/

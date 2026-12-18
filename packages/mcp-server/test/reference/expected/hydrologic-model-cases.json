@@ -1,0 +1,36 @@
+{
+  "model": "bucketmodel",
+  "reference": {
+    "kind": "C",
+    "source": "Water balance of a bucket model (HydroLang analyze.hydro.bucketmodel; its JSDoc cites the bucket model at https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.544.5085&rep=rep1&type=pdf): each land use's soil starts at its field capacity (agriculture 25, bare rock 5, grassland 25, forest 50, urban 5 mm), so over a run long enough to drain, runoff out = rain in + starting soil water - water actually evaporated, area-weighted by land-use fraction. Evaporation can't take more water than the soil holds."
+  },
+  "cases": [
+    {
+      "id": "balance-one-landuse",
+      "desc": "grassland only, no evaporation: rain 35 mm + 25 mm starting soil water all drain out",
+      "args": { "infiltration": 0.3, "baseflow": 0, "landuse": { "grassland": 1 } },
+      "rainfall": { "pulses": { "0": 20, "2": 10, "3": 5 }, "length": 204 },
+      "evaporation": { "pulses": {}, "length": 204 },
+      "expectedTotalRunoff": 60,
+      "tolerance": 1e-6
+    },
+    {
+      "id": "balance-mixed-landuse",
+      "desc": "half grassland, half forest, no evaporation: 35 + 0.5 * 25 + 0.5 * 50 = 72.5 mm",
+      "args": { "infiltration": 0.3, "baseflow": 0, "landuse": { "grassland": 0.5, "forest": 0.5 } },
+      "rainfall": { "pulses": { "0": 20, "2": 10, "3": 5 }, "length": 204 },
+      "evaporation": { "pulses": {}, "length": 204 },
+      "expectedTotalRunoff": 72.5,
+      "tolerance": 1e-6
+    },
+    {
+      "id": "evaporation-limited-by-soil-water",
+      "desc": "100 mm of evaporation empties the 25 mm of soil water (it can't take more), then 40 mm of rain drains out",
+      "args": { "infiltration": 0.3, "baseflow": 0, "landuse": { "grassland": 1 } },
+      "rainfall": { "pulses": { "5": 40 }, "length": 206 },
+      "evaporation": { "pulses": { "0": 100 }, "length": 206 },
+      "expectedTotalRunoff": 40,
+      "tolerance": 1e-6
+    }
+  ]
+}

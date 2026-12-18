@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Data</title>
+<!--
+  The data card: what a tool stored or gave back, folded to one row; opened, a preview,
+  its keys and what can be done with it. Every word on it comes from the server (describe_handle
+  with `part`) or from the tool's result; the page lays them out. A job is followed here until it
+  ends, then shown as its result.
+-->
+<style>/*__BASE_CSS__*/</style>
+<style>
+  .card { padding: 2px 0; }
+  .row {
+    display: grid; grid-template-columns: 4.25rem minmax(0, 1fr) auto 1rem; align-items: center; gap: 10px;
+    width: 100%; padding: 8px 12px; border: none; border-radius: 0; background: none; text-align: left;
+    font-size: var(--font-text-md-size, 14px); color: inherit; cursor: default;
+  }
+  .row.opens { cursor: pointer; }
+  .row.opens:hover { background: var(--color-background-secondary, color-mix(in srgb, CanvasText 5%, transparent)); }
+  .row .kind { color: var(--color-text-secondary, GrayText); font-size: var(--font-text-xs-size, 12px); }
+  .row .name { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+  .row .title { font-weight: var(--font-weight-semibold, 600); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: none; max-width: 70%; }
+  .row .from { color: var(--color-text-secondary, GrayText); font-size: var(--font-text-sm-size, 13px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .fig { color: var(--color-text-secondary, GrayText); font-size: var(--font-text-sm-size, 13px); font-variant-numeric: tabular-nums; white-space: nowrap; display: flex; align-items: center; gap: 8px; }
+  .row .fig .bar { width: 120px; }
+  .row .chev { color: var(--color-text-secondary, GrayText); transition: transform 150ms ease; text-align: center; }
+  .row[aria-expanded="true"] .chev { transform: rotate(180deg); }
+  .body { display: grid; gap: 12px; padding: 4px 12px 12px; }
+  .body[hidden] { display: none; }
+  .spark { width: 100%; height: 56px; display: block; color: var(--color-text-info, #2f6fdb); }
+  .picture { display: grid; gap: 6px; justify-items: start; }
+  .picture img, .picture svg { max-width: 100%; max-height: 220px; border-radius: var(--border-radius-sm, 4px); border: var(--border-width-regular, 1px) solid var(--color-border-tertiary, color-mix(in srgb, CanvasText 12%, transparent)); }
+  .picture img { image-rendering: pixelated; }
+  .outline { color: var(--color-text-info, #2f6fdb); background: var(--color-background-secondary, color-mix(in srgb, CanvasText 4%, transparent)); }
+  .legend { display: flex; align-items: center; gap: 8px; font-size: var(--font-text-xs-size, 12px); color: var(--color-text-secondary, GrayText); font-variant-numeric: tabular-nums; flex-wrap: wrap; }
+  .legend .ramp { width: 140px; height: 8px; border-radius: 2px; }
+  .legend .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; border: 1px solid color-mix(in srgb, CanvasText 20%, transparent); }
+  table.tbl { border-collapse: collapse; font-size: var(--font-text-sm-size, 13px); font-variant-numeric: tabular-nums; display: block; overflow-x: auto; max-width: 100%; }
+  .tbl th { text-align: left; font-weight: var(--font-weight-medium, 500); color: var(--color-text-secondary, GrayText); }
+  .tbl th, .tbl td { padding: 3px 12px 3px 0; white-space: nowrap; border-bottom: var(--border-width-regular, 1px) solid var(--color-border-tertiary, color-mix(in srgb, CanvasText 10%, transparent)); }
+  .about dd.mono { user-select: all; }
+  .actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .actions .said { color: var(--color-text-secondary, GrayText); font-size: var(--font-text-sm-size, 13px); }
+  .loading { color: var(--color-text-secondary, GrayText); font-size: var(--font-text-sm-size, 13px); }
+</style>
+</head>
+<body>
+<div id="card" class="card"></div>
+<!-- The MCP Apps client, written in when the page is served: a script of its own. -->
+<script type="module">
+/*__EXT_APPS_BUNDLE__*/
+</script>
+<script type="module">
+const { App, applyDocumentTheme, applyHostStyleVariables, applyHostFonts } = globalThis.ExtApps;
+
+const POLL_MS = 2000;
+const root = document.getElementById("card");
+const app = new App({ name: "HydroMCP data", version: "0.1.0" }, {}, { autoResize: true });
+
+/** The tool's arguments, for naming a result that has no card of its own (a value, a failure). */
+let input = {};
+/** What the card shows: a stored result, a value given inline, a job, a failure. */
+let shown = null;
+let open = false;
+let timer = null;
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+const svgEl = (tag, attrs = {}) => {
+  const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v));
+  return e;
+};
+const caps = () => app.getHostCapabilities?.() ?? {};
+const ask = (args) => app.callServerTool({ name: "describe_handle", arguments: args });
+
+function applyHost(ctx) {
+  if (!ctx) return;
+  if (ctx.theme) applyDocumentTheme(ctx.theme);
+  if (ctx.styles?.variables) applyHostStyleVariables(ctx.styles.variables);
+  if (ctx.styles?.css?.fonts) applyHostFonts(ctx.styles.css.fonts);
+}
+
+/** What the call was, in its own terms: the op or function, the source and datatype, the handle. */
+function callName() {
+  if (typeof input.id === "string") return input.id;
+  if (typeof input.source === "string") return [input.source, input.datatype].filter(Boolean).join(" ");
+  if (typeof input.handle === "string") return input.handle;
+  return "Result";
+}
+
+const figure = (v) => {
+  if (typeof v !== "number" || !Number.isFinite(v)) return String(v);
+  if (v !== 0 && (Math.abs(v) >= 1e6 || Math.abs(v) < 1e-3)) return v.toExponential(2);
+  return String(Number(v.toPrecision(4)));
+};
+
+function keyList(pairs, cls = "keys") {
+  const dl = el("dl", cls);
+  for (const [k, v] of pairs) {
+    const item = el("div");
+    item.append(el("dt", "", k), el("dd", k === "Handle" || k === "From" ? "mono" : "", v));
+    dl.append(item);
+  }
+  return dl;
+}
+
+// ── the folded row ────────────────────────────────────────────────────────────
+
+function row({ kind, title, from, fig, chip, bar, opens }) {
+  const r = el(opens ? "button" : "div", `row${opens ? " opens" : ""}`);
+  r.append(el("span", "kind", kind ?? ""));
+  const name = el("span", "name");
+  name.append(el("span", "title", title));
+  if (from) name.append(el("span", "from", from));
+  if (title) name.firstChild.title = title;
+  r.append(name);
+  const f = el("span", "fig");
+  if (bar) f.append(bar);
+  if (fig) f.append(el("span", "", fig));
+  if (chip) f.append(chip);
+  r.append(f, el("span", "chev", opens ? "⌄" : ""));
+  if (opens) {
+    r.setAttribute("aria-expanded", String(open));
+    r.addEventListener("click", () => { open = !open; render(); if (open) loadPreview(); });
+  }
+  return r;
+}
+
+// ── a stored result ───────────────────────────────────────────────────────────
+
+const previews = new Map();
+
+async function loadCard(handle) {
+  shown = { type: "card", handle, card: null };
+  render();
+  try {
+    const r = await ask({ handle, part: "card" });
+    if (r?.isError) throw new Error(r.content?.[0]?.text ?? "");
+    shown = { type: "card", handle, card: r.structuredContent.card };
+  } catch {
+    shown = { type: "card", handle, card: null, failed: true };
+  }
+  render();
+}
+
+async function loadPreview() {
+  if (shown?.type !== "card" || !shown.card?.preview || previews.has(shown.handle)) return;
+  const handle = shown.handle;
+  previews.set(handle, { loading: true });
+  render();
+  try {
+    const r = await ask({ handle, part: "preview" });
+    previews.set(handle, r?.isError ? { none: true } : r.structuredContent.preview);
+  } catch {
+    previews.set(handle, { none: true });
+  }
+  render();
+}
+
+function sparkline(p) {
+  const W = 600, H = 56, PAD = 3;
+  const t0 = p.points[0][0], t1 = p.points[p.points.length - 1][0];
+  const x = (t) => (t1 === t0 ? W / 2 : ((t - t0) / (t1 - t0)) * W);
+  const y = (v) => (p.max === p.min ? H / 2 : PAD + (1 - (v - p.min) / (p.max - p.min)) * (H - 2 * PAD));
+  let d = "";
+  let pen = false;
+  for (const [t, v] of p.points) {
+    if (v === null) { pen = false; continue; }
+    d += `${pen ? "L" : "M"}${x(t).toFixed(1)},${y(v).toFixed(1)}`;
+    pen = true;
+  }
+  const svg = svgEl("svg", { class: "spark", viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: "none", role: "img", "aria-label": "Sparkline of the series" });
+  svg.append(svgEl("path", { d, fill: "none", stroke: "currentColor", "stroke-width": 1.5, "vector-effect": "non-scaling-stroke" }));
+  return svg;
+}
+
+function legend(l) {
+  const box = el("div", "legend");
+  if (l.classes) {
+    for (const c of l.classes.slice(0, 12)) {
+      const item = el("span");
+      const sw = el("span", "sw");
+      sw.style.background = `rgb(${c.color.join(",")})`;
+      item.append(sw, c.label);
+      box.append(item);
+    }
+    if (l.classes.length > 12) box.append(el("span", "", `+${l.classes.length - 12}`));
+  } else if (l.colours?.length) {
+    const ramp = el("span", "ramp");
+    ramp.style.background = `linear-gradient(to right, ${l.colours.map((c) => `rgb(${c.join(",")})`).join(", ")})`;
+    box.append(el("span", "", l.vmin), ramp, el("span", "", l.vmax));
+  }
+  return box;
+}
+
+function previewOf(p) {
+  if (!p || p.none || p.type === "none") return null;
+  if (p.loading) return el("div", "loading", "Loading…");
+  if (p.type === "series") return sparkline(p);
+  if (p.type === "raster") {
+    const box = el("div", "picture");
+    const img = el("img");
+    img.src = `data:image/png;base64,${p.png}`;
+    img.alt = "The raster";
+    img.width = p.width;
+    img.height = p.height;
+    img.style.width = "auto";
+    img.style.height = "auto";
+    box.append(img, legend(p.legend));
+    return box;
+  }
+  if (p.type === "vector") {
+    const box = el("div", "picture");
+    const svg = svgEl("svg", { class: "outline", viewBox: `-4 -4 ${p.width + 8} ${p.height + 8}`, width: p.width + 8, height: p.height + 8, role: "img", "aria-label": "The shapes" });
+    for (const s of p.paths) svg.append(svgEl("path", { d: s.d, fill: s.area ? "currentColor" : "none", "fill-opacity": s.area ? 0.15 : 0, "fill-rule": "evenodd", stroke: "currentColor", "stroke-width": 1.2, "vector-effect": "non-scaling-stroke" }));
+    for (const [px, py] of p.points) svg.append(svgEl("circle", { cx: px, cy: py, r: 2.5, fill: "currentColor" }));
+    box.append(svg);
+    return box;
+  }
+  if (p.type === "table") {
+    const t = el("table", "tbl");
+    if (p.columns.length) {
+      const head = el("tr");
+      for (const c of p.columns) head.append(el("th", "", c));
+      t.append(head);
+    }
+    for (const r of p.rows) {
+      const tr = el("tr");
+      for (const c of r) tr.append(el("td", "", c));
+      t.append(tr);
+    }
+    return t;
+  }
+  return null;
+}
+
+function actionsOf(card) {
+  const c = caps();
+  const box = el("div", "actions");
+  const said = el("span", "said");
+  if (c.downloadFile && c.serverTools) {
+    const b = el("button", "", "Download");
+    b.addEventListener("click", async () => {
+      b.disabled = true;
+      said.textContent = "";
+      try {
+        const r = await ask({ handle: card.handle, part: "file" });
+        if (r?.isError) throw new Error("");
+        const file = r.structuredContent.file;
+        const embedded = r.content?.find((x) => x.type === "resource");
+        const contents = embedded ? [embedded] : [{ type: "resource_link", uri: file.uri, name: file.name, mimeType: file.mimeType }];
+        const out = await app.downloadFile({ contents });
+        if (out?.isError) said.textContent = "Not downloaded";
+      } catch {
+        said.textContent = "Not downloaded";
+      }
+      b.disabled = false;
+    });
+    box.append(b);
+  }
+  if (c.message) {
+    const say = (label, text) => {
+      const b = el("button", "", label);
+      b.addEventListener("click", () => app.sendMessage({ role: "user", content: [{ type: "text", text }] }).catch(() => {}));
+      box.append(b);
+    };
+    if (card.map) say("Map", `Show ${card.handle} on a map.`);
+    if (card.chart) say("Chart", `Chart ${card.handle}.`);
+  }
+  const copy = el("button", "", "Copy handle");
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(card.handle);
+      copy.textContent = "Copied";
+    } catch {
+      const dd = [...document.querySelectorAll(".about dd.mono")].find((d) => d.textContent === card.handle);
+      if (dd) getSelection().selectAllChildren(dd);
+      copy.textContent = "Selected";
+    }
+    setTimeout(() => { copy.textContent = "Copy handle"; }, 1500);
+  });
+  box.append(copy, said);
+  return box;
+}
+
+function cardView() {
+  const { card, handle, failed } = shown;
+  if (!card) return row({ kind: "", title: handle, fig: failed ? undefined : "…", chip: failed ? el("span", "chip failed", "Not found") : undefined });
+  const frag = document.createDocumentFragment();
+  frag.append(row({ kind: card.kindName, title: card.title, from: card.from, fig: card.figure, opens: true }));
+  const body = el("div", "body");
+  body.hidden = !open;
+  if (open) {
+    const p = previews.get(handle);
+    const pic = previewOf(p);
+    if (pic) body.append(pic);
+    body.append(keyList(p?.keys ?? card.keys), el("hr", "rule"), keyList(card.about, "keys about"), actionsOf(card));
+  }
+  frag.append(body);
+  return frag;
+}
+
+// ── a value given inline ──────────────────────────────────────────────────────
+
+const valueText = (v) =>
+  v === null || v === undefined ? undefined
+  : typeof v === "number" ? figure(v)
+  : typeof v === "boolean" ? (v ? "Yes" : "No")
+  : Array.isArray(v) ? `${v.length} ${v.length === 1 ? "item" : "items"}`
+  : typeof v === "object" ? `${Object.keys(v).length} fields`
+  : String(v);
+
+function inlineView() {
+  const v = shown.value;
+  const title = callName();
+  if (typeof v !== "object" || v === null) return row({ kind: "Result", title, fig: valueText(v) });
+  const frag = document.createDocumentFragment();
+  const records = Array.isArray(v) && v.length && v.every((r) => r && typeof r === "object" && !Array.isArray(r));
+  frag.append(row({ kind: "Result", title, fig: valueText(v), opens: true }));
+  const body = el("div", "body");
+  body.hidden = !open;
+  if (open) {
+    if (records) {
+      const columns = [...new Set(v.slice(0, 50).flatMap((r) => Object.keys(r)))].slice(0, 6);
+      body.append(previewOf({ type: "table", columns, rows: v.slice(0, 5).map((r) => columns.map((c) => valueText(r[c]) ?? "")) }));
+    } else if (Array.isArray(v)) {
+      body.append(previewOf({ type: "table", columns: [], rows: v.slice(0, 5).map((x) => [valueText(x) ?? ""]) }));
+    } else {
+      body.append(keyList(Object.entries(v).map(([k, x]) => [k, valueText(x)]).filter(([, x]) => x !== undefined && x !== "").slice(0, 8)));
+    }
+  }
+  frag.append(body);
+  return frag;
+}
+
+// ── a job ─────────────────────────────────────────────────────────────────────
+
+const STATE = { waiting: "Waiting", running: "Running", done: "Done", failed: "Failed", cancelled: "Stopped", lost: "Lost" };
+const live = (j) => j.state === "running" || j.state === "waiting";
+
+function jobView() {
+  const j = shown.job;
+  const label = j.label.charAt(0).toUpperCase() + j.label.slice(1);
+  if (!live(j)) return row({ kind: "Job", title: label, chip: el("span", `chip ${j.state}`, STATE[j.state] ?? j.state) });
+  const counted = j.total > 0;
+  const bar = el("div", counted ? "bar" : "bar uncounted");
+  const fill = el("div", "fill");
+  if (counted) fill.style.width = `${(100 * j.done) / j.total}%`;
+  bar.append(fill);
+  bar.setAttribute("role", "progressbar");
+  bar.setAttribute("aria-label", label);
+  return row({ kind: "Job", title: label, bar, fig: counted ? `${Math.floor((100 * j.done) / j.total)}%` : undefined });
+}
+
+/** The job's state, every 2 s until it ends; then its result. */
+async function follow() {
+  timer = null;
+  if (shown?.type !== "job" || !caps().serverTools) return;
+  try {
+    const r = await app.callServerTool({ name: "check_job", arguments: { job: shown.job.job, poll: true } });
+    const j = r?.structuredContent?.jobs?.[0];
+    if (j) shown = { type: "job", job: j };
+  } catch {}
+  const j = shown.job;
+  if (live(j)) {
+    render();
+    if (!document.hidden) timer = setTimeout(follow, POLL_MS);
+    return;
+  }
+  // Ended: its result, as the card of a result.
+  if (j.state === "done" && j.result?.handle) return loadCard(j.result.handle);
+  const value = j.result?.structured?.kind === "inline" ? j.result.structured.value : undefined;
+  if (j.state === "done" && value !== undefined) shown = { type: "inline", value };
+  render();
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden && shown?.type === "job" && !timer) follow(); });
+
+// ── the tool's result ─────────────────────────────────────────────────────────
+
+function render() {
+  root.replaceChildren();
+  if (!shown) return;
+  if (shown.type === "card") root.append(cardView());
+  else if (shown.type === "inline") root.append(inlineView());
+  else if (shown.type === "job") root.append(jobView());
+  else if (shown.type === "failed") root.append(row({ kind: "", title: callName(), chip: el("span", "chip failed", "Failed") }));
+  else if (shown.type === "dry") root.append(row({ kind: "", title: callName(), chip: el("span", "chip", "Dry run") }));
+}
+
+function take(result) {
+  const sc = result?.structuredContent ?? {};
+  if (result?.isError) shown = { type: "failed" };
+  else if (sc.job && typeof sc.job === "object" && typeof sc.job.job === "string") {
+    shown = { type: "job", job: sc.job };
+    clearTimeout(timer);
+    timer = setTimeout(follow, POLL_MS);
+  } else if (sc.kind === "inline") shown = { type: "inline", value: sc.value };
+  else if (typeof sc.descriptor?.handle === "string") return loadCard(sc.descriptor.handle);
+  else if (sc.dryRun) shown = { type: "dry" };
+  else shown = null;
+  render();
+}
+
+app.ontoolinput = ({ arguments: args }) => { input = args ?? {}; };
+app.ontoolresult = take;
+app.onhostcontextchanged = applyHost;
+app.onteardown = async () => { clearTimeout(timer); return {}; };
+app.connect().then(() => applyHost(app.getHostContext()));
+</script>
+</body>
+</html>

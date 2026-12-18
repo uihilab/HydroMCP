@@ -1,0 +1,23 @@
+{
+  "name": "@hydromcp/workspace-store",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Workspace store implementing the HydroMCP handle contract (Milestone 2): filesystem blobs + PostgreSQL metadata & provenance.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "migrate": "node scripts/migrate.ts",
+    "test": "node --import ./scripts/use-test-db.ts --test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "pg": "^8.13.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.11.0",
+    "typescript": "^5.8.0"
+  }
+}

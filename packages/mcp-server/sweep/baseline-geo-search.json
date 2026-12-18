@@ -1,0 +1,2682 @@
+{
+  "gdal held-out: DEM CRS, resolution and nodata value": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.info"
+    ]
+  },
+  "gdal held-out: IDW rainfall": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.vector.grid.invdist",
+      "raster.zonalStats",
+      "gdal.vector.grid.invdistnn"
+    ]
+  },
+  "gdal held-out: append several shapefiles into one layer": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.vector.concat",
+      "gdal.raster.stack"
+    ]
+  },
+  "gdal held-out: area visible from fire tower": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.raster.viewshed"
+    ]
+  },
+  "gdal held-out: average precipitation per subbasin polygon": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.zonalStats",
+      "gdal.raster.zonal-stats",
+      "raster.aggregateGrid",
+      "vector.dissolve"
+    ]
+  },
+  "gdal held-out: baseflow separation of hydrograph": {
+    "found": 1,
+    "top": []
+  },
+  "gdal held-out: buffer streams by 100 m": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "vector.buffer",
+      "gdal.vector.buffer",
+      "raster.streamExtract"
+    ]
+  },
+  "gdal held-out: burn stream network into a raster": {
+    "found": 1,
+    "first": 0.5,
+    "top": [
+      "raster.streamExtract",
+      "gdal.vector.rasterize",
+      "gdal.raster.proximity"
+    ]
+  },
+  "gdal held-out: check subbasins for gaps and overlaps": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.vector.check-coverage",
+      "gdal.vector.clean-coverage",
+      "vector.dissolve",
+      "gdal.vector.simplify-coverage"
+    ]
+  },
+  "gdal held-out: clip DEM to watershed boundary": {
+    "found": 1,
+    "first": 0.5,
+    "top": [
+      "raster.watershed",
+      "raster.clipToPolygon",
+      "gdal.raster.polygonize",
+      "vector.clip-to-polygon",
+      "gdal.raster.clip"
+    ]
+  },
+  "gdal held-out: clip rivers to study area polygon": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "vector.clip-to-polygon",
+      "gdal.vector.clip",
+      "gdal.vector.sql",
+      "raster.streamExtract"
+    ]
+  },
+  "gdal held-out: coarsen raster to half the pixels": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.raster.resize",
+      "raster.reproject",
+      "raster.clipToPolygon",
+      "gdal.raster.clip",
+      "gdal.raster.pixel-info"
+    ]
+  },
+  "gdal held-out: colorize DEM into RGB GeoTIFF": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.raster.color-map"
+    ]
+  },
+  "gdal held-out: contuor lines from dem": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.raster.contour"
+    ]
+  },
+  "gdal held-out: convert packed integers using scale and offset": {
+    "found": 1,
+    "first": 0.5,
+    "top": [
+      "gdal.raster.set-type",
+      "gdal.raster.unscale",
+      "raster.bandMath"
+    ]
+  },
+  "gdal held-out: count wells per grid cell": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.vector.grid.count",
+      "gdal.vector.grid.average-distance",
+      "raster.reproject"
+    ]
+  },
+  "gdal held-out: distance from each cell to nearest river": {
+    "found": 1,
+    "first": 0.333,
+    "top": [
+      "raster.streamExtract",
+      "vector.buffer",
+      "gdal.raster.proximity",
+      "gdal.vector.grid.invdistnn",
+      "gdal.raster.fill-nodata"
+    ]
+  },
+  "gdal held-out: download USGS discharge for a gauge": {
+    "found": 1,
+    "top": []
+  },
+  "gdal held-out: elevation change between two DEM surveys": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.algebra",
+      "gdal.raster.calc"
+    ]
+  },
+  "gdal held-out: fill holes in DEM no-data": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.raster.fill-nodata"
+    ]
+  },
+  "gdal held-out: find self-intersecting geometries in shapefile": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.vector.check-geometry",
+      "gdal.vector.layer-algebra"
+    ]
+  },
+  "gdal held-out: fit flood frequency curve to annual peaks": {
+    "found": 1,
+    "top": []
+  },
+  "gdal held-out: fix slivers between neighbouring catchments": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.vector.clean-coverage",
+      "raster.watershed"
+    ]
+  },
+  "gdal held-out: flood extent mask to polygons": {
+    "found": 1,
+    "first": 0.5,
+    "top": [
+      "raster.clipToPolygon",
+      "gdal.raster.polygonize",
+      "raster.mask",
+      "gdal.raster.footprint",
+      "table.to-vector"
+    ]
+  },
+  "gdal held-out: generalize river centerline": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.vector.simplify",
+      "raster.streamExtract"
+    ]
+  },
+  "gdal held-out: hillshade for terrain basemap": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.raster.hillshade"
+    ]
+  },
+  "gdal held-out: interploate rain gauge totals onto a grid": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.vector.grid.invdist",
+      "gdal.vector.grid.nearest"
+    ]
+  },
+  "gdal held-out: intersect soils and land use layers": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.vector.layer-algebra",
+      "vector.clip-to-polygon"
+    ]
+  },
+  "gdal held-out: inundation depth for 100-year flood": {
+    "found": 1,
+    "top": []
+  },
+  "gdal held-out: keep streams with order greater than 3": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "vector.attribute-filter",
+      "table.filter",
+      "gdal.vector.filter",
+      "raster.streamExtract"
+    ]
+  },
+  "gdal held-out: make points from latitude longitude columns": {
+    "found": 1,
+    "first": 0.5,
+    "top": [
+      "table.to-vector",
+      "gdal.vector.make-point",
+      "vector.clip-to-bbox"
+    ]
+  },
+  "gdal held-out: merge daily NetCDF files along time": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.mdim.mosaic",
+      "gdal.mdim.convert",
+      "raster.info",
+      "raster.trim",
+      "raster.extractPoint"
+    ]
+  },
+  "gdal held-out: mosiac SRTM tiles into one DEM": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.raster.mosaic"
+    ]
+  },
+  "gdal held-out: outline of valid data in satellite scene": {
+    "found": 1,
+    "first": 0.5,
+    "top": [
+      "gdal.raster.polygonize",
+      "gdal.raster.footprint"
+    ]
+  },
+  "gdal held-out: query shapefile with SQL": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.vector.sql"
+    ]
+  },
+  "gdal held-out: reclasify NLCD land cover codes": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.raster.reclassify",
+      "raster.mask"
+    ]
+  },
+  "gdal held-out: remove speckle from classified raster": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.raster.sieve",
+      "gdal.raster.reclassify",
+      "gdal.raster.polygonize",
+      "raster.mask"
+    ]
+  },
+  "gdal held-out: repair invalid catchment polygons": {
+    "found": 1,
+    "first": 0.5,
+    "top": [
+      "raster.watershed",
+      "gdal.vector.make-valid",
+      "gdal.vector.clean-coverage",
+      "raster.clipToPolygon",
+      "raster.zonalStats"
+    ]
+  },
+  "gdal held-out: reproject DEM to UTM": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.reproject",
+      "vector.reproject",
+      "gdal.raster.reproject"
+    ]
+  },
+  "gdal held-out: route inflow hydrograph through reservoir": {
+    "found": 1,
+    "top": []
+  },
+  "gdal held-out: simplify HUC boundaries keeping shared edges": {
+    "found": 1,
+    "first": 0.5,
+    "top": [
+      "gdal.vector.simplify",
+      "gdal.vector.simplify-coverage"
+    ]
+  },
+  "gdal held-out: simulate streamflow from rainfall": {
+    "found": 1,
+    "top": []
+  },
+  "gdal held-out: slope map in percent": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.raster.slope",
+      "gdal.raster.reclassify",
+      "raster.render"
+    ]
+  },
+  "gdal held-out: smooth DEM with moving window mean": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.raster.neighbors"
+    ]
+  },
+  "gdal held-out: split multipolygons into single parts": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.vector.explode-collections",
+      "gdal.vector.set-geom-type"
+    ]
+  },
+  "gdal held-out: stack monthly ET rasters into one multiband file": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.raster.stack"
+    ]
+  },
+  "gdal held-out: terrain ruggedness index": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.raster.tri"
+    ]
+  },
+  "gdal held-out: topographic position index for valleys and ridges": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.raster.tpi"
+    ]
+  },
+  "gdal held-out: transform gauge layer to EPSG:4326": {
+    "found": 1,
+    "first": 0.5,
+    "top": [
+      "raster.reproject",
+      "vector.reproject",
+      "gdal.raster.reproject",
+      "gdal.vector.reproject",
+      "gdal.raster.pixel-info"
+    ]
+  },
+  "gdal held-out: which way do hillslopes face": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.aspect"
+    ]
+  },
+  "held-out 3: 100 m riparian corridor on both sides of the creek centerlines": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "vector.buffer",
+      "gdal.vector.buffer"
+    ]
+  },
+  "held-out 3: Did reprocessing change anything, i.e. are these two DEM tifs identical?": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 3: Euclidean Distance tool: how far each cell is from the nearest stream cell": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.raster.proximity",
+      "raster.streamExtract",
+      "vector.buffer"
+    ]
+  },
+  "held-out 3: How many observation wells are within 10 km of each grid node?": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 3: IDW interpolaton of rain gauge totals to a surface": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.vector.grid.invdist"
+    ]
+  },
+  "held-out 3: Kelvin to Celcius on a land surface temperature raster": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.bandMath"
+    ]
+  },
+  "held-out 3: Mann-Kendall trend test on annual precipitation totals": {
+    "found": 1,
+    "top": []
+  },
+  "held-out 3: Pits in my DEM are breaking the flow routing, how do I get rid of them?": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 3: Select By Attributes: NHD reaches with stream order 3 or higher": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "vector.attribute-filter",
+      "raster.streamExtract"
+    ]
+  },
+  "held-out 3: Strahler order for every reach of the extracted network": {
+    "found": 1,
+    "top": []
+  },
+  "held-out 3: What is the 100-year flood at my gauge from the annual peak series?": {
+    "found": 1,
+    "top": []
+  },
+  "held-out 3: What variables and forecast hours are inside this HRRR grib2?": {
+    "found": 0,
+    "first": 0,
+    "top": [
+      "raster.extractGrid"
+    ]
+  },
+  "held-out 3: What's the elevation at 41.66, -91.53 in my DEM tif?": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 3: Which county is each monitoring well in?": {
+    "found": 0,
+    "first": 0,
+    "top": [
+      "gdal.vector.grid.count"
+    ]
+  },
+  "held-out 3: Zonal Statistics as Table: mean SWE with one row per HUC12": {
+    "found": 1,
+    "first": 0.5,
+    "top": [
+      "raster.zonalStats",
+      "gdal.raster.zonal-stats"
+    ]
+  },
+  "held-out 3: add up hourly MRMS rainfall grids over the three days of the flood": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 3: areal mean rainfall over the Cedar River watershed from a PRISM tif": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.zonalStats",
+      "raster.streamExtract",
+      "raster.watershed"
+    ]
+  },
+  "held-out 3: attach station name and drainage area to each flow record by site number": {
+    "found": 0,
+    "first": 0,
+    "top": [
+      "raster.watershed"
+    ]
+  },
+  "held-out 3: baseflow separation with the Lyne-Hollick filter": {
+    "found": 1,
+    "top": []
+  },
+  "held-out 3: blank out everything in the DEM below 1500 m": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 3: calibrate a SWAT model for the Raccoon River": {
+    "found": 0,
+    "top": [
+      "raster.streamExtract"
+    ]
+  },
+  "held-out 3: coarsen a 30 m grid to 90 m cells": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.reproject"
+    ]
+  },
+  "held-out 3: convert a discharge column from cfs to m3/s": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 3: crop the cropland data layer to my county shapfile": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.clipToPolygon",
+      "gdal.vector.concat",
+      "gdal.raster.clip"
+    ]
+  },
+  "held-out 3: deliniate the catchment upstream of my USGS gauge": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.watershed"
+    ]
+  },
+  "held-out 3: df.groupby('site_no')['flow'].mean()": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "table.groupby-aggregate"
+    ]
+  },
+  "held-out 3: download daily streamflow for USGS site 05454500": {
+    "found": 1,
+    "top": []
+  },
+  "held-out 3: ds.sel(time='2019-03-14') precip slice saved as a geotiff": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 3: elevation isolines": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.raster.contour",
+      "raster.mask",
+      "raster.algebra",
+      "raster.zonalStats",
+      "gdal.raster.calc"
+    ]
+  },
+  "held-out 3: flow duration curve from 30 years of daily discharge": {
+    "found": 1,
+    "top": []
+  },
+  "held-out 3: georeference a scanned floodplain map using ground control points": {
+    "found": 1,
+    "top": []
+  },
+  "held-out 3: give every cell the reading of its closest rain gauge": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.vector.grid.nearest",
+      "gdal.raster.pixel-info"
+    ]
+  },
+  "held-out 3: hilshade for a basemap": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.raster.hillshade"
+    ]
+  },
+  "held-out 3: join one-file-per-year Daymet netcdfs end to end along the time axis": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.mdim.mosaic",
+      "table.join",
+      "raster.extractGrid"
+    ]
+  },
+  "held-out 3: lat and lon are flipped, my gauges plot off the coast of Antarctica": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 3: let me look at the flow accumulation result as an image": {
+    "found": 0,
+    "first": 0,
+    "top": [
+      "raster.flowAccumulation"
+    ]
+  },
+  "held-out 3: longest flow path and time of concentration for the basin": {
+    "found": 1,
+    "top": []
+  },
+  "held-out 3: melt my wide gauge table into tidy format": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "table.unpivot"
+    ]
+  },
+  "held-out 3: merge all the HUC12 polygons that share a HUC8 code": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "vector.dissolve"
+    ]
+  },
+  "held-out 3: netcdf to zarr": {
+    "found": 1,
+    "first": 0.5,
+    "top": [
+      "raster.extractGrid",
+      "gdal.mdim.convert",
+      "raster.extractPoint",
+      "raster.trim",
+      "raster.info"
+    ]
+  },
+  "held-out 3: north-facing versus south-facing hillslopes for a snowmelt study": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.aspect",
+      "gdal.raster.aspect"
+    ]
+  },
+  "held-out 3: only the wells that fall inside the aquifer boundary": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 3: ordinary kriging of groundwater levels with a fitted variogram": {
+    "found": 1,
+    "top": []
+  },
+  "held-out 3: overlay soils and land use polygons to get HRUs, the intersection of both layers": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.vector.layer-algebra",
+      "vector.spatial-join",
+      "vector.clip-to-polygon"
+    ]
+  },
+  "held-out 3: patch the voids in an SRTM tile": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 3: points layer from a csv of station latitude and longitude": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "table.to-vector",
+      "vector.clip-to-bbox"
+    ]
+  },
+  "held-out 3: polygon to raster for the lake polygons so they line up with my DEM grid": {
+    "found": 1,
+    "first": 0.5,
+    "top": [
+      "gdal.raster.polygonize",
+      "gdal.vector.rasterize"
+    ]
+  },
+  "held-out 3: pull the river channels out of a 10 m elevation model": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.streamExtract"
+    ]
+  },
+  "held-out 3: put a state plane DEM into UTM zone 15N": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.reproject",
+      "vector.reproject",
+      "gdal.raster.reproject"
+    ]
+  },
+  "held-out 3: soil moisture at my station's lat/lon for every hour in an ERA5-Land netcdf": {
+    "found": 0,
+    "first": 0,
+    "top": [
+      "raster.extractGrid"
+    ]
+  },
+  "held-out 3: st_transform a NAD83 shapefile to WGS84": {
+    "found": 1,
+    "first": 0.5,
+    "top": [
+      "raster.reproject",
+      "vector.reproject",
+      "gdal.raster.reproject",
+      "gdal.vector.reproject"
+    ]
+  },
+  "held-out 3: steepness of every lidar DEM cell in percent rise": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.raster.slope"
+    ]
+  },
+  "held-out 3: stitch four adjacent 3DEP tiles into one seamless DEM": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.raster.mosaic"
+    ]
+  },
+  "held-out 3: surface area in km2 of every lake polygon": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.vector.sql"
+    ]
+  },
+  "held-out 3: terrain rugedness": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.raster.tri",
+      "gdal.raster.slope",
+      "gdal.raster.hillshade",
+      "gdal.raster.roughness"
+    ]
+  },
+  "held-out 3: the zarr store is enormous and I only need 2 m temperature for March": {
+    "found": 0,
+    "first": 0,
+    "top": [
+      "raster.extractGrid"
+    ]
+  },
+  "held-out 3: triangulate surveyed bathymetry soundings into a lake-bed raster": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 3: turn the inundation extent grid into a shapefile outline": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.raster.polygonize"
+    ]
+  },
+  "held-out 3: upstream contributing area grid": {
+    "found": 1,
+    "first": 0.5,
+    "top": [
+      "raster.watershed",
+      "raster.flowAccumulation",
+      "raster.reproject",
+      "gdal.vector.grid.average-distance"
+    ]
+  },
+  "held-out 3: which of its eight neighbours does each DEM cell drain into": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.flowDirection"
+    ]
+  },
+  "held-out 4: 100 ft riparian setback zone along every creek": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "vector.buffer"
+    ]
+  },
+  "held-out 4: Are the hillslopes in my basin mostly north-facing or south-facing?": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.aspect",
+      "gdal.raster.aspect"
+    ]
+  },
+  "held-out 4: Can I just see what this raster looks like?": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 4: Erase the lake polygons from my subbasin layer": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.vector.layer-algebra"
+    ]
+  },
+  "held-out 4: How do I fit a Log-Pearson Type III curve to annual peak flows?": {
+    "found": 1,
+    "top": []
+  },
+  "held-out 4: Mann-Kendall trend test on annual precipitation totals": {
+    "found": 1,
+    "top": []
+  },
+  "held-out 4: SetNull everything under 0 m in a coastal DEM": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 4: Strahler stream order": {
+    "found": 0,
+    "top": [
+      "raster.streamExtract"
+    ]
+  },
+  "held-out 4: What is the average imperviousness inside the city limits?": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 4: Where are my weather stations too far apart to trust the rainfall map?": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 4: Where would the creeks run if all I have is an elevation model?": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 4: Which aquifer does each monitoring well sit in?": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 4: add each well's depth from the site list onto my water level readings, matching on well id": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 4: average of daily tmax across all of July from a gridMET netcdf, as one map": {
+    "found": 0,
+    "first": 0,
+    "top": [
+      "raster.extractGrid"
+    ]
+  },
+  "held-out 4: baseflow separation with a digital filter": {
+    "found": 1,
+    "top": []
+  },
+  "held-out 4: bin curve numbers into low, medium and high runoff potential": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 4: catchement upstream of a stream gage from elevation data": {
+    "found": 1,
+    "first": 0.5,
+    "top": [
+      "raster.streamExtract",
+      "raster.watershed"
+    ]
+  },
+  "held-out 4: clp PRISM normals to the basin boundry shapefile": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 4: convert SSURGO polygons to 30 m cells carrying the hydrologic soil group": {
+    "found": 0,
+    "first": 0,
+    "top": [
+      "table.groupby-aggregate"
+    ]
+  },
+  "held-out 4: cut the road network down to the floodplain polygon": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 4: d8 pointer grid": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.flowDirection"
+    ]
+  },
+  "held-out 4: decimate a big netcdf along lat and lon, taking one grid point in four": {
+    "found": 0,
+    "first": 0,
+    "top": [
+      "raster.extractGrid"
+    ]
+  },
+  "held-out 4: divide the actual ET raster by the potential ET raster": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 4: download USGS daily discharge for gauge 05454500": {
+    "found": 1,
+    "top": []
+  },
+  "held-out 4: extract values to points: ksat raster at my soil sampling sites": {
+    "found": 1,
+    "first": 0.5,
+    "top": [
+      "raster.extractPoint",
+      "gdal.raster.pixel-info"
+    ]
+  },
+  "held-out 4: fill gaps in a daily flow record using a neighbouring gauge": {
+    "found": 0,
+    "top": [
+      "gdal.raster.fill-nodata"
+    ]
+  },
+  "held-out 4: georeference a scanned paper floodplain map using ground control points": {
+    "found": 1,
+    "top": []
+  },
+  "held-out 4: glue 40 yearly Daymet .nc files into a single continuous file": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 4: go from 10 m cells to 30 m cells": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 4: groundwater levels measured at scattered wells, need a continuous surface": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 4: height above nearest drainage raster for flood mapping": {
+    "found": 1,
+    "top": []
+  },
+  "held-out 4: hourly soil moisture at my field site's lat/lon out of an ERA5-Land zarr store": {
+    "found": 0,
+    "first": 0,
+    "top": [
+      "raster.extractGrid"
+    ]
+  },
+  "held-out 4: in my lab results spreadsheet, keep only the samples with turbidity above 50 NTU": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 4: lake bed surface from sonar soundings using Delaunay triangles": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 4: make the topography look three-dimensional behind my study area map": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 4: median nitrate for each sampling site": {
+    "found": 1,
+    "first": 0.5,
+    "top": [
+      "table.to-vector",
+      "table.groupby-aggregate"
+    ]
+  },
+  "held-out 4: mosiac four 3DEP quads into one seamless grid": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.raster.mosaic"
+    ]
+  },
+  "held-out 4: my station points plot in the wrong place, looks like lat and long got switched round": {
+    "found": 0,
+    "first": 0,
+    "top": [
+      "table.to-vector"
+    ]
+  },
+  "held-out 4: my subbasin polygons don't quite meet along their shared borders": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 4: ncdump -h equivalent for a CMIP6 file": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.mdim.info"
+    ]
+  },
+  "held-out 4: only the dams taller than 15 m": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 4: ordinary kriging of rainfall with a fitted variogram": {
+    "found": 1,
+    "top": []
+  },
+  "held-out 4: patch the blank pixels left after masking out clouds": {
+    "found": 0,
+    "first": 0,
+    "top": [
+      "raster.mask"
+    ]
+  },
+  "held-out 4: pd.melt a spreadsheet with one column per month": {
+    "found": 1,
+    "first": 0.5,
+    "top": [
+      "table.pivot",
+      "table.unpivot"
+    ]
+  },
+  "held-out 4: percent rise of the ground surface from a 10 m elevation grid": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 4: pit removal": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.fillSinks"
+    ]
+  },
+  "held-out 4: rainfall grid is in inches, need millimetres": {
+    "found": 0,
+    "first": 0,
+    "top": [
+      "gdal.vector.grid.invdist"
+    ]
+  },
+  "held-out 4: reporject shapefile from state plane feet to WGS84": {
+    "found": 1,
+    "first": 0.5,
+    "top": [
+      "raster.reproject",
+      "vector.reproject",
+      "gdal.raster.reproject",
+      "gdal.vector.reproject"
+    ]
+  },
+  "held-out 4: roll HUC12 units up to HUC8 using their HUC8 attribute": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 4: salt-and-pepper noise in my flood extent classification": {
+    "found": 0,
+    "first": 0,
+    "top": [
+      "gdal.raster.reclassify"
+    ]
+  },
+  "held-out 4: save forecast hour 18 of 2 m temperature from a GFS grib as a tif": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.extractGrid"
+    ]
+  },
+  "held-out 4: simulate the runoff hydrograph for a 100-year 24-hour design storm": {
+    "found": 1,
+    "top": []
+  },
+  "held-out 4: spreadsheet of rain gauges with latitude and longitude columns, put them on the map": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "table.to-vector"
+    ]
+  },
+  "held-out 4: terrain rugedness": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.raster.tri",
+      "gdal.raster.slope",
+      "gdal.raster.hillshade",
+      "gdal.raster.roughness"
+    ]
+  },
+  "held-out 4: this HRRR file is enormous and I only need two fields for the first six hours": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 4: tool keeps rejecting my basin layer because of bow-tie polygons": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 4: topo lines every 5 m from a bare-earth DTM": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 4: upslope area grid to build a topographic wetness index": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.flowAccumulation"
+    ]
+  },
+  "held-out 4: vectorize wetland pixels": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.raster.polygonize"
+    ]
+  },
+  "held-out 4: voroni map of precip stations": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.vector.grid.nearest"
+    ]
+  },
+  "held-out 5: 100 m riparian corridor either side of the creek lines": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "vector.buffer",
+      "gdal.vector.buffer"
+    ]
+  },
+  "held-out 5: Can you fetch the 3DEP 10 m DEM for Johnson County, Iowa?": {
+    "found": 1,
+    "top": []
+  },
+  "held-out 5: Extract Values to Points: soil moisture GeoTIFF at my sensor sites": {
+    "found": 0,
+    "first": 0,
+    "top": [
+      "raster.extractPoint"
+    ]
+  },
+  "held-out 5: How steep is the ground across my field site, as percent rise?": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.raster.slope"
+    ]
+  },
+  "held-out 5: I have a spreadsheet of borehole eastings and northings and want them on the map as points": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 5: Log-Pearson III flood frequency curve from annual peak flows": {
+    "found": 1,
+    "top": []
+  },
+  "held-out 5: MODIS LST comes as integers with a scale_factor and add_offset, I want the real temperatures": {
+    "found": 0,
+    "first": 0,
+    "top": [
+      "gdal.raster.set-type"
+    ]
+  },
+  "held-out 5: Strahler stream order for each reach of the network": {
+    "found": 0,
+    "top": [
+      "raster.streamExtract"
+    ]
+  },
+  "held-out 5: What ground can a camera on a 10 m mast see from the dam crest?": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 5: Where are my observation wells too sparse to trust the map?": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 5: Which county is each monitoring well in?": {
+    "found": 0,
+    "first": 0,
+    "top": [
+      "gdal.vector.grid.count"
+    ]
+  },
+  "held-out 5: Which way does water run off each pixel of my elevation model?": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 5: add up 72 hourly rain fields into one event accumulation map": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 5: attach the lab results to the field sample sheet by sample ID": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 5: average impervious percent for every subcatchment polygon": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 5: baseflow separation of a daily streamflow record": {
+    "found": 1,
+    "top": []
+  },
+  "held-out 5: blank out every cell lower than 2 m elevation": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 5: count how many samples each lab analysed and their median turbidity": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 5: cut the Landsat scene down to the reservoir shoreline polygon": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 5: delinate the catchment above my stream gage at 41.66, -91.54": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.watershed",
+      "raster.streamExtract"
+    ]
+  },
+  "held-out 5: derive the drainage network from a lidar elevation model": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.streamExtract"
+    ]
+  },
+  "held-out 5: disolve HUC12s into HUC8s": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "vector.dissolve",
+      "gdal.vector.dissolve"
+    ]
+  },
+  "held-out 5: geocode the street addresses of well permit holders": {
+    "found": 1,
+    "top": []
+  },
+  "held-out 5: georeference a scanned 1950s paper soil map using control points": {
+    "found": 1,
+    "top": []
+  },
+  "held-out 5: heat map of septic systems per neighbourhood from their point locations": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 5: hilshade of the upper basin": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.raster.hillshade"
+    ]
+  },
+  "held-out 5: how far is every pixel from open water": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 5: how much sediment did the reservoir gain: subtract the 1998 bathymetry grid from the 2022 one": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 5: interpolte water table depth measured at 40 wells into a continuous surface": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 5: keep just the dams taller than 15 m from the national inventory layer": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 5: landform position from elevation: hilltops versus hollows": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 5: lidar tile has missing pixels over the pond, interpolate across them": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 5: lines of equal groundwater head from a potentiometric surface grid": {
+    "found": 0,
+    "first": 0,
+    "top": [
+      "table.head"
+    ]
+  },
+  "held-out 5: longest flow path and time of concentration for the basin": {
+    "found": 1,
+    "top": []
+  },
+  "held-out 5: low-pass filter a noisy bathymetry grid": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.raster.neighbors"
+    ]
+  },
+  "held-out 5: lump NLCD 41, 42 and 43 into a single forest value": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 5: multipart to singlepart on the lakes layer": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.vector.explode-collections"
+    ]
+  },
+  "held-out 5: my precip raster is in inches and I need millimetres": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.bandMath"
+    ]
+  },
+  "held-out 5: my stations plot off the coast of Antarctica, I think lat and long got flipped": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 5: ncdump -h": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.mdim.info"
+    ]
+  },
+  "held-out 5: ncrcat my yearly Daymet files into one continuous record": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 5: only the road segments that fall inside the 100-year floodplain polygon": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 5: ordinary krigging of groundwater levels with a fitted variogram": {
+    "found": 1,
+    "top": []
+  },
+  "held-out 5: outline of my delineated catchment grid as a shapefile": {
+    "found": 1,
+    "first": 0.5,
+    "top": [
+      "raster.watershed",
+      "gdal.raster.polygonize"
+    ]
+  },
+  "held-out 5: pd.melt the spreadsheet where each gauge has its own column": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "table.unpivot"
+    ]
+  },
+  "held-out 5: pit removal before flow routing": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 5: pull the 06Z rainfall field out of a GRIB2 forecast as a GeoTIFF over Iowa": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.extractGrid"
+    ]
+  },
+  "held-out 5: rainfall map with no blending between stations, each spot just takes whichever station is nearest": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 5: reporject my DEM from geographic coordinates into UTM zone 15N": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.reproject",
+      "vector.reproject",
+      "gdal.raster.reproject"
+    ]
+  },
+  "held-out 5: salt-and-pepper pixels in my classified flood map": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 5: separate north-facing from south-facing hillsides for a snowmelt study": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.aspect",
+      "gdal.raster.aspect"
+    ]
+  },
+  "held-out 5: shapefile throws a TopologyException every time I overlay it": {
+    "found": 0,
+    "first": 0,
+    "top": [
+      "vector.spatial-join",
+      "gdal.vector.layer-algebra"
+    ]
+  },
+  "held-out 5: simulate flood depths for the 100-year discharge with a 2D hydraulic model": {
+    "found": 1,
+    "top": []
+  },
+  "held-out 5: supervised land cover classification of Sentinel-2 with a random forest": {
+    "found": 0,
+    "top": [
+      "gdal.raster.reclassify"
+    ]
+  },
+  "held-out 5: take the lake polygons out of the basin polygon": {
+    "found": 0,
+    "first": 0,
+    "top": [
+      "gdal.raster.polygonize",
+      "gdal.raster.clip",
+      "gdal.raster.zonal-stats",
+      "raster.clipToPolygon",
+      "raster.zonalStats"
+    ]
+  },
+  "held-out 5: this CMIP6 file is 4 GB and I only want pr for 2050-2060 over the Missouri basin": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 5: throw out repeated records in the sample log": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "table.dedupe"
+    ]
+  },
+  "held-out 5: time series of 2 m air temperature at my farm's coordinates out of an ERA5-Land NetCDF": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 5: turn land use polygons into a grid with the LU code as the cell value": {
+    "found": 0,
+    "first": 0,
+    "top": []
+  },
+  "held-out 5: upslope area raster that I can threshold for channel heads": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.flowAccumulation",
+      "raster.streamExtract",
+      "table.head",
+      "raster.mask"
+    ]
+  },
+  "held-out: Kelvin to Celsius temperature grid": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.bandMath"
+    ]
+  },
+  "held-out: Strahler stream order": {
+    "found": 0,
+    "top": [
+      "raster.streamExtract"
+    ]
+  },
+  "held-out: Thiessen polygons around stations": {
+    "found": 0,
+    "top": [
+      "gdal.vector.convex-hull",
+      "vector.spatial-join",
+      "table.to-vector"
+    ]
+  },
+  "held-out: area within 500 m of a river": {
+    "found": 1,
+    "first": 0.333,
+    "top": [
+      "raster.streamExtract",
+      "raster.mask",
+      "vector.buffer",
+      "vector.clip-to-polygon",
+      "gdal.vector.clip"
+    ]
+  },
+  "held-out: areal mean rainfall over catchment": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.zonalStats",
+      "raster.watershed",
+      "gdal.raster.zonal-stats"
+    ]
+  },
+  "held-out: attach site metadata to flow records": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "table.join",
+      "raster.info",
+      "table.groupby-aggregate"
+    ]
+  },
+  "held-out: average elevation within a polygon": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.zonalStats",
+      "gdal.raster.zonal-stats"
+    ]
+  },
+  "held-out: basin boundary draining to an outlet": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.watershed",
+      "raster.clipToPolygon",
+      "gdal.raster.polygonize",
+      "gdal.vector.simplify-coverage"
+    ]
+  },
+  "held-out: centre point of each basin": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "vector.centroid",
+      "raster.watershed",
+      "vector.clip-to-polygon",
+      "vector.spatial-join"
+    ]
+  },
+  "held-out: cfs to cms in new column": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "table.derive"
+    ]
+  },
+  "held-out: convert shapefile to GeoJSON": {
+    "found": 1,
+    "top": []
+  },
+  "held-out: count observations in each year": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "table.groupby-aggregate"
+    ]
+  },
+  "held-out: crop rainfall grid to basin boundary": {
+    "found": 1,
+    "first": 0.5,
+    "top": [
+      "raster.watershed",
+      "raster.clipToPolygon"
+    ]
+  },
+  "held-out: cut GRIB to a bounding box": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.trim",
+      "vector.clip-to-bbox",
+      "raster.extractGrid",
+      "gdal.raster.clip",
+      "vector.clip-to-polygon"
+    ]
+  },
+  "held-out: delineate catchment above a gauge": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.watershed",
+      "vector.attribute-filter"
+    ]
+  },
+  "held-out: distance to nearest stream raster": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.raster.proximity",
+      "raster.streamExtract",
+      "vector.buffer",
+      "gdal.vector.grid.invdistnn",
+      "gdal.raster.reproject"
+    ]
+  },
+  "held-out: elevation band between 1000 and 2000 m": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.mask"
+    ]
+  },
+  "held-out: flow accumulation from DEM": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.flowAccumulation"
+    ]
+  },
+  "held-out: flow duration curve": {
+    "found": 1,
+    "top": []
+  },
+  "held-out: interpolate rain gauges to a grid": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.vector.grid.invdist",
+      "gdal.vector.grid.nearest",
+      "gdal.vector.grid.linear",
+      "gdal.vector.grid.average",
+      "gdal.vector.grid.count"
+    ]
+  },
+  "held-out: longest flow path length": {
+    "found": 1,
+    "top": []
+  },
+  "held-out: match rainfall grid to DEM resolution": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.reproject",
+      "gdal.raster.reproject"
+    ]
+  },
+  "held-out: melt wide table into long format": {
+    "found": 1,
+    "first": 0.5,
+    "top": [
+      "table.pivot",
+      "table.unpivot"
+    ]
+  },
+  "held-out: merge subbasins into one polygon": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "vector.dissolve",
+      "raster.zonalStats",
+      "gdal.raster.mosaic",
+      "gdal.mdim.mosaic",
+      "gdal.vector.concat"
+    ]
+  },
+  "held-out: merge two tables on station id": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "table.join",
+      "gdal.vector.make-point"
+    ]
+  },
+  "held-out: monthly average discharge by gauge": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "table.groupby-aggregate",
+      "gdal.vector.grid.average-distance",
+      "gdal.vector.grid.average-distance-points"
+    ]
+  },
+  "held-out: mosaic DEM tiles together": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.raster.mosaic"
+    ]
+  },
+  "held-out: north or south facing hillsides": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.aspect",
+      "gdal.raster.aspect"
+    ]
+  },
+  "held-out: polygonize": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.raster.polygonize"
+    ]
+  },
+  "held-out: rank flows from highest to lowest": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "table.sort"
+    ]
+  },
+  "held-out: remove pits from elevation model": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.fillSinks",
+      "raster.mask"
+    ]
+  },
+  "held-out: remove repeated records": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "table.dedupe"
+    ]
+  },
+  "held-out: reporject to UTM": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.reproject",
+      "vector.reproject",
+      "gdal.raster.reproject",
+      "gdal.vector.reproject"
+    ]
+  },
+  "held-out: river channels from elevation data": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.streamExtract",
+      "raster.mask"
+    ]
+  },
+  "held-out: rivers inside the watershed polygon": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "vector.clip-to-polygon",
+      "gdal.raster.polygonize",
+      "raster.streamExtract",
+      "raster.watershed",
+      "gdal.vector.clip"
+    ]
+  },
+  "held-out: rows where discharge exceeds a threshold": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "table.filter"
+    ]
+  },
+  "held-out: select polygons by attribute value": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "vector.attribute-filter",
+      "gdal.vector.sql",
+      "gdal.vector.filter",
+      "gdal.vector.select",
+      "gdal.raster.polygonize"
+    ]
+  },
+  "held-out: shaded relief": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.raster.hillshade",
+      "gdal.raster.color-map",
+      "gdal.raster.roughness"
+    ]
+  },
+  "held-out: spread stations into separate columns": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "table.pivot",
+      "table.to-vector",
+      "table.groupby-aggregate"
+    ]
+  },
+  "held-out: storm total grid from hourly NetCDF": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.aggregateGrid",
+      "raster.extractPoint",
+      "raster.extractGrid"
+    ]
+  },
+  "held-out: subtract one raster from another": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.algebra",
+      "raster.bandMath",
+      "gdal.mdim.mosaic",
+      "gdal.vector.concat",
+      "raster.reproject"
+    ]
+  },
+  "held-out: tag stations with their subbasin name": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "vector.spatial-join"
+    ]
+  },
+  "held-out: terrain ruggedness": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.raster.tri",
+      "gdal.raster.slope",
+      "gdal.raster.hillshade",
+      "gdal.raster.roughness"
+    ]
+  },
+  "held-out: terrain steepness": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.raster.slope",
+      "gdal.raster.hillshade",
+      "gdal.raster.tri",
+      "gdal.raster.roughness"
+    ]
+  },
+  "held-out: time series at lat lon from NetCDF": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.extractPoint",
+      "raster.extractGrid",
+      "gdal.mdim.convert",
+      "raster.info",
+      "raster.aggregateGrid"
+    ]
+  },
+  "held-out: view raster as image": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.render",
+      "gdal.raster.scale",
+      "gdal.raster.color-map"
+    ]
+  },
+  "held-out: watershd delineation": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.watershed",
+      "raster.clipToPolygon",
+      "raster.zonalStats",
+      "vector.clip-to-polygon",
+      "gdal.raster.clip"
+    ]
+  },
+  "held-out: what variables are in this NetCDF": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.info",
+      "raster.extractGrid",
+      "raster.trim",
+      "raster.extractPoint",
+      "raster.aggregateGrid"
+    ]
+  },
+  "held-out: which way water drains from each cell": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.flowDirection",
+      "raster.flowAccumulation",
+      "raster.streamExtract"
+    ]
+  },
+  "held-out: zonal statistcs": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.zonalStats",
+      "gdal.raster.zonal-stats",
+      "raster.extractGrid",
+      "table.groupby-aggregate",
+      "gdal.raster.info"
+    ]
+  },
+  "tuning: are two rasters identical": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.raster.compare",
+      "raster.algebra",
+      "gdal.raster.calc"
+    ]
+  },
+  "tuning: area": {
+    "found": 0,
+    "first": 0,
+    "top": [
+      "raster.reproject",
+      "raster.watershed",
+      "raster.flowAccumulation",
+      "vector.buffer",
+      "vector.clip-to-polygon"
+    ]
+  },
+  "tuning: area above 500 m as a polygon": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.mask",
+      "vector.attribute-filter"
+    ]
+  },
+  "tuning: area calculate polygon": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.vector.sql",
+      "vector.clip-to-polygon",
+      "gdal.raster.footprint",
+      "gdal.vector.clip",
+      "vector.attribute-filter"
+    ]
+  },
+  "tuning: area of polygon": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.vector.sql",
+      "vector.clip-to-polygon",
+      "gdal.raster.footprint",
+      "gdal.vector.clip",
+      "vector.attribute-filter"
+    ]
+  },
+  "tuning: attribute table of a layer": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "vector.to-table",
+      "table.to-vector",
+      "table.join",
+      "gdal.vector.layer-algebra",
+      "gdal.vector.sql"
+    ]
+  },
+  "tuning: basin average rainfall": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.zonalStats",
+      "gdal.raster.zonal-stats"
+    ]
+  },
+  "tuning: change a field from text to number": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.vector.set-field-type",
+      "gdal.raster.resize"
+    ]
+  },
+  "tuning: change projection": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.reproject",
+      "vector.reproject",
+      "gdal.raster.reproject",
+      "gdal.vector.reproject",
+      "raster.algebra"
+    ]
+  },
+  "tuning: clip raster to basin": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.clipToPolygon",
+      "gdal.raster.clip",
+      "vector.clip-to-polygon",
+      "gdal.vector.clip",
+      "raster.extractGrid"
+    ]
+  },
+  "tuning: combine features into a multipolygon": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.vector.combine",
+      "gdal.raster.as-features",
+      "vector.dissolve"
+    ]
+  },
+  "tuning: concave hull of points": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.vector.concave-hull",
+      "gdal.vector.convex-hull"
+    ]
+  },
+  "tuning: convert NetCDF to Zarr": {
+    "found": 1,
+    "first": 0.5,
+    "top": [
+      "raster.extractGrid",
+      "gdal.mdim.convert",
+      "raster.info",
+      "raster.extractPoint",
+      "raster.aggregateGrid"
+    ]
+  },
+  "tuning: convert a DEM from feet to metres": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.bandMath",
+      "gdal.raster.calc"
+    ]
+  },
+  "tuning: convert raster to integer": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.raster.set-type",
+      "raster.bandMath"
+    ]
+  },
+  "tuning: convex hull of gauges": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.vector.convex-hull",
+      "gdal.vector.concave-hull",
+      "gdal.vector.combine"
+    ]
+  },
+  "tuning: create vector layer from table lon lat points geometry": {
+    "found": 1,
+    "first": 0.333,
+    "top": [
+      "vector.to-table",
+      "gdal.vector.info",
+      "table.to-vector",
+      "vector.reproject",
+      "vector.clip-to-bbox"
+    ]
+  },
+  "tuning: crop": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.clipToPolygon",
+      "raster.clipToPixelWindow",
+      "gdal.raster.clip"
+    ]
+  },
+  "tuning: csv to vector convert geojson": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "table.to-vector",
+      "vector.to-table",
+      "vector.reproject"
+    ]
+  },
+  "tuning: cut rows and columns out of a raster": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.clipToPixelWindow",
+      "raster.clipToPolygon"
+    ]
+  },
+  "tuning: delineate a catchment": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.watershed",
+      "raster.clipToPolygon",
+      "raster.zonalStats"
+    ]
+  },
+  "tuning: densify a polygon boundary": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.vector.segmentize",
+      "raster.clipToPolygon",
+      "gdal.raster.polygonize",
+      "gdal.vector.simplify-coverage"
+    ]
+  },
+  "tuning: difference of two rasters": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.algebra",
+      "gdal.raster.compare",
+      "gdal.raster.calc",
+      "table.derive",
+      "gdal.vector.layer-algebra"
+    ]
+  },
+  "tuning: dimensions and arrays of a NetCDF file": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.mdim.info",
+      "gdal.mdim.convert",
+      "raster.info",
+      "raster.trim",
+      "gdal.mdim.mosaic"
+    ]
+  },
+  "tuning: distance": {
+    "found": 0,
+    "top": [
+      "vector.buffer",
+      "gdal.raster.proximity",
+      "gdal.vector.buffer",
+      "gdal.vector.grid.invdist",
+      "gdal.vector.grid.invdistnn"
+    ]
+  },
+  "tuning: distance to rain gauges grid": {
+    "found": 1,
+    "first": 0.2,
+    "top": [
+      "vector.buffer",
+      "gdal.raster.proximity",
+      "gdal.vector.grid.invdist",
+      "gdal.vector.grid.nearest",
+      "gdal.vector.grid.average-distance"
+    ]
+  },
+  "tuning: drainage basin": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.watershed",
+      "vector.attribute-filter",
+      "raster.flowDirection",
+      "raster.flowAccumulation",
+      "raster.streamExtract"
+    ]
+  },
+  "tuning: drop attribute fields": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.vector.select",
+      "gdal.vector.export-schema"
+    ]
+  },
+  "tuning: field names and types of a layer": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.vector.export-schema",
+      "gdal.vector.info",
+      "gdal.vector.set-field-type"
+    ]
+  },
+  "tuning: fill depressions": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.fillSinks",
+      "gdal.raster.fill-nodata",
+      "raster.watershed"
+    ]
+  },
+  "tuning: first rows of a table": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "table.head",
+      "table.sort",
+      "table.dedupe",
+      "table.to-vector",
+      "vector.to-table"
+    ]
+  },
+  "tuning: gauges inside the basin": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "vector.clip-to-polygon",
+      "raster.clipToPolygon",
+      "gdal.vector.clip",
+      "vector.clip-to-bbox",
+      "raster.watershed"
+    ]
+  },
+  "tuning: gauges within a lat lon box": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "vector.clip-to-bbox",
+      "raster.extractGrid",
+      "raster.reproject",
+      "raster.extractPoint",
+      "table.to-vector"
+    ]
+  },
+  "tuning: grib": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.extractGrid",
+      "raster.extractPoint",
+      "raster.aggregateGrid",
+      "raster.trim",
+      "gdal.mdim.info"
+    ]
+  },
+  "tuning: group by": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "table.groupby-aggregate",
+      "gdal.raster.reclassify",
+      "gdal.mdim.info",
+      "gdal.mdim.convert",
+      "gdal.vector.combine"
+    ]
+  },
+  "tuning: highest gauge value within a radius": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.vector.grid.maximum",
+      "gdal.vector.grid.minimum",
+      "gdal.vector.grid.range",
+      "gdal.vector.grid.count",
+      "gdal.vector.grid.average-distance"
+    ]
+  },
+  "tuning: hillshade": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.raster.hillshade"
+    ]
+  },
+  "tuning: join two tables": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "table.join",
+      "vector.to-table",
+      "gdal.raster.as-features",
+      "table.unpivot",
+      "gdal.vector.make-point"
+    ]
+  },
+  "tuning: keep only some columns": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "table.select",
+      "raster.trim",
+      "vector.dissolve",
+      "table.filter"
+    ]
+  },
+  "tuning: latitude and longitude swapped": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.vector.swap-xy",
+      "vector.clip-to-bbox",
+      "table.to-vector"
+    ]
+  },
+  "tuning: length of lines": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.vector.sql",
+      "gdal.vector.segmentize",
+      "vector.clip-to-polygon",
+      "table.to-vector",
+      "gdal.raster.contour"
+    ]
+  },
+  "tuning: lowest gauge value within a radius": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.vector.grid.minimum",
+      "gdal.vector.grid.maximum",
+      "gdal.vector.grid.range",
+      "gdal.vector.grid.count",
+      "gdal.vector.grid.average-distance"
+    ]
+  },
+  "tuning: map image": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.render",
+      "gdal.raster.color-map",
+      "gdal.raster.scale",
+      "gdal.raster.reclassify",
+      "gdal.raster.hillshade"
+    ]
+  },
+  "tuning: mean flow per site": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "table.groupby-aggregate",
+      "table.join",
+      "table.unpivot"
+    ]
+  },
+  "tuning: mean precipitation over a polygon": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.zonalStats",
+      "gdal.raster.zonal-stats",
+      "raster.aggregateGrid"
+    ]
+  },
+  "tuning: merge": {
+    "found": 1,
+    "first": 0.5,
+    "top": [
+      "gdal.raster.sieve",
+      "vector.dissolve",
+      "table.join",
+      "gdal.raster.mosaic",
+      "gdal.mdim.mosaic"
+    ]
+  },
+  "tuning: merge multipart features": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.vector.dissolve",
+      "gdal.vector.combine",
+      "gdal.raster.as-features",
+      "vector.dissolve"
+    ]
+  },
+  "tuning: nearest": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.vector.grid.nearest"
+    ]
+  },
+  "tuning: netcdf": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.extractGrid",
+      "raster.extractPoint",
+      "raster.trim",
+      "gdal.mdim.info",
+      "gdal.mdim.convert"
+    ]
+  },
+  "tuning: outline": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.raster.polygonize",
+      "gdal.raster.footprint",
+      "gdal.vector.concave-hull"
+    ]
+  },
+  "tuning: pick one band of a multiband raster": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.raster.select",
+      "gdal.raster.stack"
+    ]
+  },
+  "tuning: plot a raster": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.render",
+      "raster.info",
+      "raster.reproject",
+      "raster.clipToPolygon",
+      "raster.mask"
+    ]
+  },
+  "tuning: polygon area": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.vector.sql",
+      "vector.clip-to-polygon",
+      "gdal.raster.footprint",
+      "gdal.vector.clip",
+      "vector.attribute-filter"
+    ]
+  },
+  "tuning: polygon from raster": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.raster.polygonize",
+      "gdal.vector.rasterize",
+      "raster.clipToPolygon",
+      "gdal.raster.footprint",
+      "gdal.raster.clip"
+    ]
+  },
+  "tuning: polygons to multipolygons": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.vector.set-geom-type",
+      "gdal.vector.explode-collections",
+      "raster.clipToPolygon",
+      "raster.zonalStats",
+      "vector.clip-to-polygon"
+    ]
+  },
+  "tuning: range of gauge values within a radius": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.vector.grid.range",
+      "gdal.vector.grid.maximum",
+      "gdal.vector.grid.minimum",
+      "raster.extractPoint",
+      "raster.mask"
+    ]
+  },
+  "tuning: raster cells as points": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.raster.as-features",
+      "gdal.raster.pixel-info",
+      "gdal.vector.grid.count",
+      "raster.info",
+      "raster.reproject"
+    ]
+  },
+  "tuning: regrid": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.reproject",
+      "gdal.raster.reproject"
+    ]
+  },
+  "tuning: rename a column": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "table.rename",
+      "raster.clipToPixelWindow",
+      "table.to-vector",
+      "table.join",
+      "table.derive"
+    ]
+  },
+  "tuning: resample": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.reproject",
+      "gdal.raster.reproject",
+      "gdal.raster.resize"
+    ]
+  },
+  "tuning: rescale raster values to 0-255": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.raster.scale"
+    ]
+  },
+  "tuning: rivers": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.streamExtract",
+      "gdal.vector.simplify",
+      "vector.buffer",
+      "vector.clip-to-polygon",
+      "gdal.vector.clip"
+    ]
+  },
+  "tuning: slope": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.raster.slope"
+    ]
+  },
+  "tuning: sort by flow descending": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "table.sort"
+    ]
+  },
+  "tuning: spacing between gauges grid": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.vector.grid.average-distance-points",
+      "gdal.vector.grid.nearest",
+      "gdal.vector.grid.count",
+      "raster.extractPoint",
+      "gdal.vector.grid.invdist"
+    ]
+  },
+  "tuning: steepness": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.raster.slope"
+    ]
+  },
+  "tuning: stream network": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.streamExtract",
+      "gdal.vector.grid.average-distance",
+      "vector.clip-to-polygon",
+      "gdal.raster.proximity",
+      "gdal.vector.clip"
+    ]
+  },
+  "tuning: table to vector points from csv": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "table.to-vector",
+      "vector.to-table",
+      "gdal.vector.make-point",
+      "vector.clip-to-polygon",
+      "vector.clip-to-bbox"
+    ]
+  },
+  "tuning: total stream length in km": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.vector.sql",
+      "raster.streamExtract"
+    ]
+  },
+  "tuning: value of a raster at a point": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.raster.pixel-info",
+      "gdal.raster.as-features",
+      "raster.extractPoint",
+      "gdal.vector.grid.maximum",
+      "gdal.vector.grid.minimum"
+    ]
+  },
+  "tuning: watershed": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.watershed"
+    ]
+  },
+  "tuning: weather stations to points": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "table.to-vector",
+      "vector.spatial-join",
+      "gdal.vector.convex-hull",
+      "gdal.vector.make-point"
+    ]
+  },
+  "tuning: what is in a vector layer": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "gdal.vector.info",
+      "vector.buffer",
+      "vector.clip-to-polygon",
+      "vector.clip-to-bbox",
+      "vector.attribute-filter"
+    ]
+  },
+  "tuning: which basin is each gauge in": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "vector.spatial-join",
+      "raster.watershed",
+      "vector.clip-to-polygon",
+      "table.join",
+      "gdal.raster.pixel-info"
+    ]
+  },
+  "tuning: zonal statistics": {
+    "found": 1,
+    "first": 1,
+    "top": [
+      "raster.zonalStats",
+      "gdal.raster.zonal-stats",
+      "raster.bandMath",
+      "raster.algebra",
+      "gdal.raster.calc"
+    ]
+  }
+}

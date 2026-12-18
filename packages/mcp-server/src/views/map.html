@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Map</title>
+<!--
+  make_map's view: the layers on a Leaflet map, over a base map's tiles when the server
+  names a tile server (HYDRO_MAP_TILES), which the client loads straight from it. Each layer is
+  read by calling make_map with `part`: a raster as a Web Mercator picture and a small grid of its
+  values (for the value under the pointer), a vector as lon/lat GeoJSON. Leaflet and the MCP Apps
+  client are written in when the page is served: a page may load no script from outside.
+
+  Everything but the map sits on it, small: the legend (bottom left), the value under the pointer
+  (bottom right, while the pointer is on the map), and a Layers button (top right) whose panel
+  shows or hides each layer, sets a raster's opacity and picks the base map: light, dark or none.
+  The base map follows the host's theme until the user picks one.
+-->
+<style>/*__LEAFLET_CSS__*/</style>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans, system-ui, sans-serif);
+    font-size: var(--font-text-md-size, 14px);
+    line-height: var(--font-text-md-line-height, 1.45);
+    color: var(--color-text-primary, CanvasText);
+    background: transparent;
+  }
+  .wrap { display: grid; gap: 8px; padding: 10px 12px 12px; }
+  .top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .title { font-weight: var(--font-weight-semibold, 600); overflow-wrap: anywhere; }
+  #map {
+    height: 420px; border-radius: var(--border-radius-md, 6px); overflow: hidden;
+    border: var(--border-width-regular, 1px) solid var(--color-border-tertiary, color-mix(in srgb, CanvasText 15%, transparent));
+    background: var(--color-background-secondary, color-mix(in srgb, CanvasText 6%, Canvas));
+  }
+  body.full #map { height: calc(100vh - 70px); }
+  .notice { font-size: var(--font-text-sm-size, 13px); color: var(--color-text-warning, #a15c00); }
+  .notice.error { color: var(--color-text-danger, #c62828); }
+  button {
+    font: inherit; font-size: var(--font-text-sm-size, 13px); cursor: pointer; padding: 2px 10px;
+    border-radius: var(--border-radius-md, 6px);
+    border: var(--border-width-regular, 1px) solid var(--color-border-secondary, color-mix(in srgb, CanvasText 25%, transparent));
+    background: var(--color-background-primary, Canvas); color: var(--color-text-primary, CanvasText);
+  }
+
+  /* Leaflet's own controls in the host's colours, light or dark. */
+  .leaflet-container { font-family: inherit; font-size: 12px; background: transparent; }
+  .leaflet-bar { border: 1px solid var(--color-border-secondary, color-mix(in srgb, CanvasText 25%, transparent)) !important; box-shadow: none !important; }
+  .leaflet-bar a, .leaflet-bar a:hover { background: var(--color-background-primary, Canvas); color: var(--color-text-primary, CanvasText); border-bottom-color: var(--color-border-tertiary, color-mix(in srgb, CanvasText 15%, transparent)); }
+  .leaflet-control-attribution {
+    background: color-mix(in srgb, var(--color-background-primary, Canvas) 75%, transparent) !important;
+    color: var(--color-text-secondary, GrayText); font-size: 11px; padding: 0 5px; cursor: default;
+  }
+  .leaflet-control-attribution a { color: inherit; }
+  .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--color-background-primary, Canvas); color: var(--color-text-primary, CanvasText); }
+
+  /* The boxes on the map: legend, value, Layers. */
+  .box {
+    background: color-mix(in srgb, var(--color-background-primary, Canvas) 90%, transparent);
+    color: var(--color-text-primary, CanvasText);
+    border: 1px solid var(--color-border-tertiary, color-mix(in srgb, CanvasText 15%, transparent));
+    border-radius: var(--border-radius-md, 6px); padding: 6px 8px; font-size: 12px; line-height: 1.35;
+  }
+  .legend { max-width: 240px; overflow-y: auto; display: grid; gap: 8px; }
+  .legend:empty { display: none; }
+  .legend .name { font-weight: var(--font-weight-medium, 500); overflow-wrap: anywhere; margin-bottom: 3px; }
+  .legend .ramprow { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; color: var(--color-text-secondary, GrayText); }
+  .legend .ramp { height: 8px; min-width: 90px; border-radius: 2px; }
+  .legend .classes { display: grid; gap: 2px; }
+  .legend .cls { display: grid; grid-template-columns: 12px 1fr; align-items: center; gap: 6px; }
+  .legend .sw { width: 12px; height: 10px; border-radius: 2px; border: 1px solid color-mix(in srgb, CanvasText 25%, transparent); }
+  .legend .sw.line { height: 0; border-width: 2px 0 0; border-radius: 0; }
+  .legend .sw.dot { width: 9px; height: 9px; border-radius: 50%; }
+  .readout { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .readout[hidden] { display: none; }
+  .readout b { font-weight: var(--font-weight-medium, 500); }
+  .layersbtn { padding: 3px 9px; }
+  /* The panel floats under the button, so opening it moves nothing. */
+  .layerswrap { position: relative; display: flex; justify-content: flex-end; }
+  .panel { position: absolute; top: calc(100% + 6px); right: 0; display: grid; gap: 8px; width: 260px; }
+  .panel[hidden] { display: none; }
+  /* A layer on one line: its name (cut short, whole on hover) and its opacity, 0 hiding it. */
+  .panel .lyr { display: grid; grid-template-columns: minmax(0, 1fr) 84px; align-items: center; gap: 8px; }
+  .panel .lyr .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .panel label { display: flex; align-items: center; gap: 6px; }
+  .panel input[type="range"] { width: 84px; margin: 0; }
+  .panel input[type="checkbox"], .panel input[type="radio"] { margin: 0; }
+  .panel .base { display: flex; gap: 10px; flex-wrap: wrap; }
+  .panel h4 { margin: 0; font-size: 11px; font-weight: var(--font-weight-medium, 500); color: var(--color-text-secondary, GrayText); text-transform: uppercase; letter-spacing: 0.04em; }
+  /* A tile server with no dark version: its tiles darkened here. */
+  .dark-tiles .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.88); }
+  .props { border-collapse: collapse; font-size: 12px; }
+  .props th { text-align: left; padding-right: 8px; font-weight: 600; vertical-align: top; }
+  .props td { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div id="title" class="title"></div><button id="full" hidden>Full screen</button></div>
+  <div id="map" role="region" aria-label="Map"></div>
+  <div id="notice" class="notice" hidden></div>
+</div>
+<!-- Leaflet 1.9.4, written in when the page is served; it sets window.L. -->
+<script>/*__LEAFLET__*/</script>
+<!-- The MCP Apps client, written in when the page is served, in a script of its own. -->
+<script type="module">
+/*__EXT_APPS_BUNDLE__*/
+</script>
+<script type="module">
+const { App, applyDocumentTheme, applyHostStyleVariables, applyHostFonts } = globalThis.ExtApps;
+const L = globalThis.L;
+/** The base map: { url, attribution, short, dark, maxZoom, name }, or null for none. Written in when served. */
+const TILES = /*__TILES__*/null;
+
+const R = 6378137, MAX_LAT = 85.0511287798;
+const mercX = (lon) => (R * lon * Math.PI) / 180;
+const mercY = (lat) => R * Math.log(Math.tan(Math.PI / 4 + (Math.max(-MAX_LAT, Math.min(MAX_LAT, lat)) * Math.PI) / 360));
+const $ = (id) => document.getElementById(id);
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+function figure(v) {
+  if (!Number.isFinite(v)) return String(v);
+  if (v !== 0 && (Math.abs(v) >= 1e6 || Math.abs(v) < 1e-3)) return v.toExponential(2);
+  return String(Number(v.toPrecision(4)));
+}
+const degrees = (v, pos, neg) => `${Math.abs(v).toFixed(3)}°${v >= 0 ? pos : neg}`;
+const plain = (html) => { const d = document.createElement("div"); d.innerHTML = html; return d.textContent ?? ""; };
+const rgb = (c) => `rgb(${c.join(",")})`;
+
+const app = new App({ name: "HydroMCP map", version: "0.2.0" }, {}, { autoResize: true });
+let map = null;
+/** The layers drawn, in order: { info, layer (Leaflet), values?, shown, opacity }. */
+let drawn = [];
+let tileErrors = 0;
+/** The base map shown: light, dark or off; and whether the user picked it (else it follows the theme). */
+let baseMode = null;
+let basePicked = false;
+let hostTheme = "light";
+let baseLayers = [];
+let legendBox = null, readoutBox = null, panel = null;
+
+function notice(text, error = false) {
+  const n = $("notice");
+  n.textContent = text;
+  n.className = error ? "notice error" : "notice";
+  n.hidden = !text;
+}
+
+/** The base map: light, dark (the server's dark tiles, or the light ones darkened), or none. */
+function setBase(mode) {
+  baseMode = mode;
+  for (const b of baseLayers) b.remove();
+  baseLayers = [];
+  $("map").classList.toggle("dark-tiles", false);
+  if (!map || !TILES || mode === "off") return renderPanel();
+  const credit = `<span title="${plain(TILES.attribution).replace(/"/g, "&quot;")}">${TILES.short ?? TILES.attribution}</span>`;
+  const add = (url, opts = {}) => {
+    const t = L.tileLayer(url, { maxZoom: TILES.maxZoom, ...opts });
+    // A few tiles failing is a slow server; most failing is a client that keeps them out, or no network.
+    t.on("tileerror", () => {
+      if (++tileErrors === 4) notice(`The base map (${TILES.name}) could not be loaded: the client may be offline, or keep this view from loading it. The layers are drawn without it.`);
+    });
+    t.addTo(map);
+    t.bringToBack();
+    baseLayers.push(t);
+  };
+  if (mode === "dark" && TILES.dark) {
+    if (TILES.dark.labels) add(TILES.dark.labels, { pane: "overlayPane", zIndex: 650 });
+    add(TILES.dark.url, { attribution: credit });
+  } else {
+    add(TILES.url, { attribution: credit });
+    if (mode === "dark") $("map").classList.toggle("dark-tiles", true);
+  }
+  renderPanel();
+}
+
+function control(position, build) {
+  const C = L.Control.extend({
+    onAdd() {
+      const d = build();
+      L.DomEvent.disableClickPropagation(d);
+      L.DomEvent.disableScrollPropagation(d);
+      return d;
+    },
+  });
+  new C({ position }).addTo(map);
+}
+
+function ensureMap() {
+  if (map) return map;
+  map = L.map($("map"), { zoomSnap: 0.25, preferCanvas: true });
+  map.attributionControl.setPrefix(false);
+  if (!TILES) map.attributionControl.addAttribution("No base map");
+  control("bottomleft", () => (legendBox = el("div", "box legend")));
+  control("bottomright", () => {
+    readoutBox = el("div", "box readout");
+    readoutBox.hidden = true;
+    readoutBox.id = "readout";
+    return readoutBox;
+  });
+  control("topright", () => {
+    const wrapBox = el("div", "layerswrap");
+    const btn = el("button", "layersbtn", "Layers");
+    btn.setAttribute("aria-expanded", "false");
+    panel = el("div", "box panel");
+    panel.hidden = true;
+    btn.addEventListener("click", () => {
+      panel.hidden = !panel.hidden;
+      btn.setAttribute("aria-expanded", String(!panel.hidden));
+    });
+    wrapBox.append(btn, panel);
+    return wrapBox;
+  });
+  legendBox.id = "legend";
+  map.on("mousemove", (e) => readout(e.latlng));
+  map.on("mouseout", () => readout(null));
+  map.on("click", () => { if (panel) panel.hidden = true; });
+  map.on("resize", sizeLegend);
+  setBase(hostTheme === "dark" ? "dark" : "light");
+  return map;
+}
+
+/** The legend takes at most half the map's height, and scrolls past it. */
+function sizeLegend() {
+  if (legendBox && map) legendBox.style.maxHeight = `${Math.max(80, Math.floor(map.getSize().y * 0.5))}px`;
+}
+
+/** A raster's value at a point: its value grid's cell there, undefined off the raster. */
+function valueAt(d, { lat, lng }) {
+  const [w, s, e, n] = d.info.bounds;
+  if (lng < w || lng > e || lat < s || lat > n) return undefined;
+  const fx = (mercX(lng) - mercX(w)) / (mercX(e) - mercX(w));
+  const fy = (mercY(n) - mercY(lat)) / (mercY(n) - mercY(s));
+  const { width, height, data } = d.values;
+  const c = Math.min(width - 1, Math.max(0, Math.floor(fx * width)));
+  const r = Math.min(height - 1, Math.max(0, Math.floor(fy * height)));
+  return data[r * width + c];
+}
+
+/** The value of the topmost raster shown under the pointer (its class's name for classes), and where. */
+function readout(latlng) {
+  if (!readoutBox) return;
+  readoutBox.replaceChildren();
+  if (!latlng) { readoutBox.hidden = true; return; }
+  for (const d of [...drawn].reverse()) {
+    if (!d.values || !d.shown) continue;
+    const v = valueAt(d, latlng);
+    if (v === undefined) continue;
+    const cls = d.info.classes?.find((c) => c.value === v);
+    const said = !Number.isFinite(v) ? "no data" : cls ? (cls.label === String(cls.value) ? cls.label : `${cls.label} (${cls.value})`) : `${figure(v)}${d.info.units ? ` ${d.info.units}` : ""}`;
+    readoutBox.append(el("b", "", said), document.createTextNode(" · "));
+    break;
+  }
+  readoutBox.append(document.createTextNode(`${degrees(latlng.lat, "N", "S")}, ${degrees(latlng.lng, "E", "W")}`));
+  readoutBox.hidden = false;
+}
+
+function decodeFloats(base64) {
+  const bin = atob(base64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new Float32Array(bytes.buffer);
+}
+
+/** A feature's properties as a small table, its values as text. */
+function propertiesOf(props) {
+  const table = el("table", "props");
+  for (const [k, v] of Object.entries(props).slice(0, 40)) {
+    const tr = el("tr");
+    tr.append(el("th", "", k), el("td", "", v === null || v === undefined ? "" : typeof v === "object" ? JSON.stringify(v) : String(v)));
+    table.append(tr);
+  }
+  return table;
+}
+
+function leafletLayer(info) {
+  if (info.kind === "raster") {
+    const [w, s, e, n] = info.bounds;
+    return L.imageOverlay(`data:image/png;base64,${info.png}`, [[s, w], [n, e]], { opacity: 0.85 });
+  }
+  const color = info.color;
+  return L.geoJSON(info.geojson, {
+    style: () => ({ color, weight: 2, opacity: 0.95, fillColor: color, fillOpacity: 0.15 }),
+    pointToLayer: (_f, latlng) => L.circleMarker(latlng, { radius: 5, color: "#fff", weight: 1.5, fillColor: color, fillOpacity: 1 }),
+    onEachFeature: (f, layer) => {
+      if (f.properties && Object.keys(f.properties).length) layer.bindPopup(propertiesOf(f.properties), { maxWidth: 320 });
+    },
+  });
+}
+
+// Classes have no units: a class is a name, not an amount.
+/** A layer's opacity: a raster's picture, a vector's lines and fill (its fill kept faint). */
+function setOpacity(d, o) {
+  d.opacity = o;
+  d.shown = o > 0;
+  if (d.info.kind === "raster") d.layer.setOpacity(o);
+  else d.layer.setStyle((f) => (f?.geometry?.type?.includes("Point") ? { opacity: o, fillOpacity: o } : { opacity: 0.95 * o, fillOpacity: 0.15 * o }));
+}
+
+const nameOf = (info) => `${info.label}${info.units && !info.classes ? ` (${info.units})` : ""}`;
+
+/** The legend: for each layer shown, its colors, from the bottom layer up. */
+function renderLegend() {
+  if (!legendBox) return;
+  legendBox.replaceChildren();
+  for (const d of [...drawn].reverse()) {
+    if (!d.shown) continue;
+    const { info } = d;
+    const part = el("div");
+    part.append(el("div", "name", nameOf(info)));
+    if (info.kind === "raster" && info.classes) {
+      const list = el("div", "classes");
+      for (const c of info.classes) {
+        const row = el("div", "cls");
+        const sw = el("span", "sw");
+        sw.style.background = rgb(c.color);
+        row.append(sw, el("span", "", c.label === String(c.value) ? c.label : `${c.label} (${c.value})`));
+        list.append(row);
+      }
+      part.append(list);
+    } else if (info.kind === "raster") {
+      const row = el("div", "ramprow");
+      const ramp = el("div", "ramp");
+      ramp.style.background = `linear-gradient(to right, ${info.colours.map(rgb).join(", ")})`;
+      row.append(el("span", "", figure(info.vmin)), ramp, el("span", "", figure(info.vmax)));
+      part.append(row);
+    } else {
+      const kind = info.geometryTypes.every((t) => /Point/.test(t)) ? "dot" : info.geometryTypes.every((t) => /Line/.test(t)) ? "line" : "";
+      const row = el("div", "cls");
+      const sw = el("span", `sw ${kind}`);
+      sw.style.borderColor = info.color;
+      sw.style.background = kind === "line" ? "transparent" : kind === "dot" ? info.color : `color-mix(in srgb, ${info.color} 20%, transparent)`;
+      row.append(sw, el("span", "", `${info.features} feature${info.features === 1 ? "" : "s"}`));
+      part.append(row);
+    }
+    legendBox.append(part);
+  }
+  sizeLegend();
+}
+
+/** The Layers panel: each layer shown or hidden (when there are several), a raster's opacity, the base map. */
+function renderPanel() {
+  if (!panel) return;
+  panel.replaceChildren();
+  if (drawn.length) {
+    panel.append(el("h4", "", drawn.length > 1 ? "Layers" : "Layer"));
+    for (const d of [...drawn].reverse()) {
+      const lyr = el("div", "lyr");
+      const name = el("span", "nm", d.info.label);
+      name.title = d.info.label;
+      // Its opacity: 0 hides it, and takes it out of the legend and the value under the pointer.
+      const opacity = el("input");
+      opacity.type = "range";
+      opacity.min = "0"; opacity.max = "1"; opacity.step = "0.05"; opacity.value = String(d.opacity);
+      opacity.title = "Opacity";
+      opacity.setAttribute("aria-label", `Opacity of ${d.info.label}`);
+      opacity.addEventListener("input", () => {
+        const was = d.shown;
+        setOpacity(d, Number(opacity.value));
+        if (d.shown !== was) renderLegend();
+      });
+      lyr.append(name, opacity);
+      panel.append(lyr);
+    }
+  }
+  if (TILES) {
+    panel.append(el("h4", "", "Base map"));
+    const base = el("div", "base");
+    for (const [mode, text] of [["light", "Light"], ["dark", "Dark"], ["off", "None"]]) {
+      const label = el("label");
+      const radio = el("input");
+      radio.type = "radio";
+      radio.name = "base";
+      radio.value = mode;
+      radio.checked = baseMode === mode;
+      radio.addEventListener("change", () => { basePicked = true; setBase(mode); });
+      label.append(radio, el("span", "", text));
+      base.append(label);
+    }
+    panel.append(base);
+  }
+}
+
+async function draw(result) {
+  const sc = result?.structuredContent;
+  if (!sc?.layers?.length) {
+    const text = result?.content?.find((c) => c.type === "text")?.text;
+    notice(text || "Nothing to draw.", true);
+    return;
+  }
+  $("title").textContent = sc.title ?? "";
+  ensureMap();
+  for (const d of drawn) d.layer.remove();
+  drawn = [];
+  const [w, s, e, n] = sc.bounds;
+  map.fitBounds(w === e && s === n ? [[s - 0.01, w - 0.01], [n + 0.01, e + 0.01]] : [[s, w], [n, e]], { padding: [12, 12] });
+  const specs = sc.layers.map((l) => l.spec);
+  const failed = [];
+  for (let i = 0; i < specs.length; i++) {
+    let r;
+    try {
+      r = await app.callServerTool({ name: "make_map", arguments: { layers: specs, part: i } });
+    } catch (err) {
+      r = { isError: true, content: [{ type: "text", text: err?.message ?? String(err) }] };
+    }
+    const info = r?.structuredContent?.layer;
+    if (r?.isError || !info) {
+      failed.push(`${sc.layers[i].label}: ${r?.content?.find((c) => c.type === "text")?.text ?? "could not be read"}`);
+      continue;
+    }
+    const d = { info, layer: leafletLayer(info), shown: true, opacity: info.kind === "raster" ? 0.85 : 1, values: info.values ? { ...info.values, data: decodeFloats(info.values.data) } : null };
+    d.layer.addTo(map);
+    drawn.push(d);
+    renderLegend();
+    renderPanel();
+  }
+  if (failed.length) notice(failed.join(" "), true);
+}
+
+function applyHost(ctx) {
+  if (!ctx) return;
+  if (ctx.theme) {
+    applyDocumentTheme(ctx.theme);
+    hostTheme = ctx.theme;
+    // The base map follows the host's theme until the user picks one.
+    if (map && !basePicked && TILES) setBase(ctx.theme === "dark" ? "dark" : "light");
+  }
+  if (ctx.styles?.variables) applyHostStyleVariables(ctx.styles.variables);
+  if (ctx.styles?.css?.fonts) applyHostFonts(ctx.styles.css.fonts);
+  if (ctx.availableDisplayModes) $("full").hidden = !ctx.availableDisplayModes.includes("fullscreen");
+  if (ctx.displayMode) {
+    const full = ctx.displayMode === "fullscreen";
+    document.body.classList.toggle("full", full);
+    $("full").textContent = full ? "Inline" : "Full screen";
+    map?.invalidateSize();
+  }
+}
+
+$("full").addEventListener("click", () => {
+  const full = document.body.classList.contains("full");
+  app.requestDisplayMode?.({ mode: full ? "inline" : "fullscreen" }).then((r) => applyHost({ displayMode: r?.mode })).catch(() => {});
+});
+
+app.ontoolresult = (result) => { draw(result); };
+app.onhostcontextchanged = applyHost;
+app.connect().then(() => applyHost(app.getHostContext()));
+</script>
+</body>
+</html>

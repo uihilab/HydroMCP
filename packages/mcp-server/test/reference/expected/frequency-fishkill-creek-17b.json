@@ -1,0 +1,33 @@
+{
+  "input": "data/fishkill-creek-17b-example1.json",
+  "reference": {
+    "kind": "A",
+    "source": "Bulletin 17B (1982), Appendix 12, Example 1: eq. 12-1 to 12-3 (moments), Table 12-3 (K values for G = 0.7), Table 12-4 (0.05/0.95 confidence limits)",
+    "url": "https://pubs.usgs.gov/unnumbered/70275162/report.pdf"
+  },
+  "method": "log-Pearson III on log10 peaks, station skew. The bulletin goes on to weight the station skew (0.7300) with a generalized skew (0.6) to 0.7; the tool uses the station skew alone, so its quantiles are checked against the bulletin's confidence limits rather than its curve.",
+  "params": {
+    "mean_log10": { "value": 3.3684, "tolerance": 0.00005, "basis": "printed to 4 decimals (eq. 12-1)" },
+    "sd_log10": { "value": 0.2456, "tolerance": 0.00005, "basis": "printed to 4 decimals (p. 12-6)" },
+    "skew_log10": { "value": 0.7300, "tolerance": 0.00005, "basis": "printed to 4 decimals (eq. 12-3)" }
+  },
+  "frequencyFactors": {
+    "skew": 0.7,
+    "tolerance": 0.00001,
+    "basis": "Appendix 3 values as printed in Table 12-3, 5 decimals",
+    "byExceedanceProbability": {
+      "0.99": -1.80621, "0.90": -1.18347, "0.50": -0.11578, "0.10": 1.33294, "0.05": 1.81864,
+      "0.02": 2.40670, "0.01": 2.82359, "0.005": 3.22281, "0.002": 3.72957
+    }
+  },
+  "quantileRanges": {
+    "basis": "Table 12-4: 0.05 lower and 0.05 upper confidence limit curves (cfs) around the bulletin's curve",
+    "T2": [1790, 2650],
+    "T10": [3950, 6850],
+    "T20": [5010, 9680],
+    "T50": [6640, 14800],
+    "T100": [8080, 20100],
+    "T200": [9740, 26900],
+    "T500": [12300, 39100]
+  }
+}

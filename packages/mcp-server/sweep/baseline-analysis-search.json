@@ -1,0 +1,4509 @@
+{
+  "held-out: 100-year flood estimate": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:frequency.analysis",
+      "hydromcp:series.annualExtrema"
+    ]
+  },
+  "held-out: 2D inundation mapping": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "held-out: 7Q2 low flow statistic": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:frequency.analysis",
+      "hydromcp:series.annualExtrema"
+    ]
+  },
+  "held-out: Anderson Darling test": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.andersonDarling"
+    ]
+  },
+  "held-out: Bayesian MCMC parameter calibration": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "held-out: Breusch-Pagan test": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.breuschPaganTest"
+    ]
+  },
+  "held-out: Cooper-Jacob pumping test analysis": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "held-out: Darcy's law flow rate": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.darcysLaw",
+      "hydrolang:analyze.hydro.dimunithydro"
+    ]
+  },
+  "held-out: EI30 storm erosivity": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.rainfallErosivityIndex"
+    ]
+  },
+  "held-out: EOF principal components of rainfall fields": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "held-out: FAO-56 ET0": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.ETPenmanMontheith",
+      "hydrolang:analyze.hydro.ETHargreaves"
+    ]
+  },
+  "held-out: GEV fit annual maxima": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:frequency.analysis",
+      "hydromcp:series.annualExtrema",
+      "hydrolang:analyze.hydro.rainfallIntensityDurationFrequency"
+    ]
+  },
+  "held-out: Gash interception model": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.rainfallInterceptionModel"
+    ]
+  },
+  "held-out: Green-Ampt infiltration": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.InfGreenAmpt",
+      "hydrolang:analyze.hydro.InfHorton",
+      "hydrolang:analyze.hydro.InfPhilip",
+      "hydrolang:analyze.hydro.InfSmithParlange",
+      "hydrolang:analyze.hydro.InfKostiakov"
+    ]
+  },
+  "held-out: Grubbs test": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.MK",
+      "hydrolang:analyze.stats.tTest",
+      "hydrolang:analyze.stats.fTest",
+      "hydrolang:analyze.stats.mannWhitney",
+      "hydrolang:analyze.stats.andersonDarling"
+    ],
+    "told": true
+  },
+  "held-out: Grubbs-Beck low outlier test for flood series": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.interoutliers"
+    ],
+    "told": false
+  },
+  "held-out: Gumbel return period": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:frequency.analysis"
+    ]
+  },
+  "held-out: HEC-RAS water surface profile": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "held-out: Hargreaves PET": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.ETHargreaves",
+      "hydrolang:analyze.hydro.ETPenmanMontheith",
+      "hydrolang:analyze.hydro.ETThornthwaite",
+      "hydrolang:analyze.hydro.ETPriestelyTaylor"
+    ]
+  },
+  "held-out: Horton infiltration capacity": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.InfHorton",
+      "hydrolang:analyze.hydro.InfGreenAmpt",
+      "hydrolang:analyze.hydro.InfPhilip",
+      "hydrolang:analyze.hydro.InfSmithParlange",
+      "hydrolang:analyze.hydro.InfKostiakov"
+    ]
+  },
+  "held-out: KGE": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "held-out: Kirpich formula": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.syntheticalc",
+      "hydrolang:analyze.stats.kurtosis"
+    ]
+  },
+  "held-out: Kolmogorov-Smirnov goodness of fit": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.KS_computePValue",
+      "hydrolang:analyze.stats.efficiencies"
+    ]
+  },
+  "held-out: Kruskal Wallis": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "held-out: LSTM streamflow forecast": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:nn.train",
+      "hydromcp:nn.predict",
+      "hydromcp:model.noaaLstm"
+    ]
+  },
+  "held-out: Log-Pearson Type III fit to annual maximum series": {
+    "recall": 1,
+    "first": 0.5,
+    "violations": [],
+    "top": [
+      "hydromcp:series.annualExtrema",
+      "hydromcp:frequency.analysis",
+      "hydrolang:analyze.stats.max",
+      "hydrolang:analyze.stats.correlation"
+    ]
+  },
+  "held-out: Mann-Kendal trend test": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.MK",
+      "hydrolang:analyze.stats.mannWhitney"
+    ]
+  },
+  "held-out: Mann-Whitney U test": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.mannWhitney",
+      "hydrolang:analyze.stats.MK"
+    ]
+  },
+  "held-out: Manning's equation normal depth": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "held-out: Markov chain rainfall occurrence": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.runMarkovChainMonteCarlo"
+    ]
+  },
+  "held-out: Meyer-Peter Muller bedload transport": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "held-out: Muskingham routing": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.muskingumCunge",
+      "hydrolang:analyze.hydro.lagAndRoute",
+      "hydrolang:analyze.hydro.kinematicWaveRouting"
+    ]
+  },
+  "held-out: Muskingum-Cunge": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.muskingumCunge"
+    ]
+  },
+  "held-out: NDVI from satellite imagery": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "held-out: Nash Sutcliffe efficiency": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.efficiencies"
+    ]
+  },
+  "held-out: Penman-Monteith reference evapotranspiration": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.ETPenmanMontheith",
+      "hydrolang:analyze.hydro.ETHargreaves",
+      "hydrolang:analyze.hydro.ETThornthwaite",
+      "hydrolang:analyze.hydro.ETBlaneyCriddle",
+      "hydrolang:analyze.hydro.ETPriestelyTaylor"
+    ]
+  },
+  "held-out: Philip infiltration equation": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.InfPhilip",
+      "hydrolang:analyze.hydro.InfGreenAmpt",
+      "hydrolang:analyze.hydro.InfHorton",
+      "hydrolang:analyze.hydro.InfSmithParlange",
+      "hydrolang:analyze.hydro.InfKostiakov"
+    ]
+  },
+  "held-out: Poisson process storm arrivals": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.poissonProcess"
+    ]
+  },
+  "held-out: Priestley Taylor": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.ETPriestelyTaylor"
+    ]
+  },
+  "held-out: Q90 low flow percentile": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.quantile",
+      "hydromcp:frequency.analysis",
+      "hydromcp:series.annualExtrema"
+    ]
+  },
+  "held-out: RMSE between simulated and observed": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.efficiencies"
+    ]
+  },
+  "held-out: S-curve to change unit hydrograph duration": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.unithydrocons",
+      "hydrolang:analyze.hydro.floodhydro"
+    ],
+    "told": false
+  },
+  "held-out: SCS curve number runoff": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.floodhydro"
+    ]
+  },
+  "held-out: SCS dimensionless unit hydrograph": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.dimunithydro",
+      "hydrolang:analyze.hydro.unithydrocons",
+      "hydrolang:analyze.hydro.floodhydro"
+    ]
+  },
+  "held-out: SCS type II rainfall distribution": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "held-out: Sens slope estimator": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.MK"
+    ]
+  },
+  "held-out: Shapiro-Wilk normality test": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.andersonDarling"
+    ],
+    "told": false
+  },
+  "held-out: Snyder synthetic unit hydrograph": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.unithydrocons",
+      "hydrolang:analyze.hydro.dimunithydro",
+      "hydrolang:analyze.hydro.floodhydro"
+    ],
+    "told": false
+  },
+  "held-out: Streeter-Phelps dissolved oxygen sag": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "held-out: Theis equation drawdown": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "held-out: Thiem steady state well": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.staticGround1d"
+    ],
+    "told": true
+  },
+  "held-out: Thiessen polygon": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.thiessen"
+    ]
+  },
+  "held-out: Thornthwaite potential evapotranspiration from monthly temperature": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.ETThornthwaite",
+      "hydrolang:analyze.hydro.ETPriestelyTaylor",
+      "hydrolang:analyze.hydro.ETPenmanMontheith",
+      "hydrolang:analyze.hydro.ETHargreaves",
+      "hydrolang:analyze.hydro.ETBlaneyCriddle"
+    ]
+  },
+  "held-out: USLE R factor": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.rainfallErosivityIndex"
+    ]
+  },
+  "held-out: Wilcoxon signed rank test paired": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.wilcoxonSignedRank",
+      "hydrolang:analyze.stats.mannWhitney"
+    ]
+  },
+  "held-out: abcd water balance model": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.bucketmodel",
+      "hydrolang:analyze.hydro.rainfallInterceptionModel",
+      "hydromcp:model.noahmp",
+      "hydromcp:model.noaaLstm"
+    ],
+    "told": false
+  },
+  "held-out: advection dispersion pollutant travel time": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.syntheticalc"
+    ],
+    "told": false
+  },
+  "held-out: aggregate hourly rainfall to daily totals": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:series.resample",
+      "hydrolang:analyze.hydro.rainaggr",
+      "hydrolang:analyze.stats.sum"
+    ]
+  },
+  "held-out: alternating block method": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "held-out: annual minimum 30-day mean flow": {
+    "recall": 0.5,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:series.annualExtrema",
+      "hydrolang:analyze.stats.min",
+      "hydrolang:analyze.stats.mean",
+      "hydromcp:series.resample"
+    ]
+  },
+  "held-out: autocorrelation function": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.autoCorrelation",
+      "hydromcp:distribution.evaluate",
+      "hydrolang:analyze.stats.partialAutoCorrelation"
+    ]
+  },
+  "held-out: baseflow index": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.floodhydro",
+      "hydrolang:analyze.hydro.bucketmodel",
+      "hydrolang:analyze.stats.efficiencies",
+      "hydrolang:analyze.hydro.spiCompute",
+      "hydrolang:analyze.hydro.rainfallErosivityIndex"
+    ],
+    "told": true
+  },
+  "held-out: basin lag time": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.syntheticalc",
+      "hydrolang:analyze.hydro.analyzeEvent",
+      "hydrolang:analyze.hydro.timeAreaMethod"
+    ]
+  },
+  "held-out: bed shear stress": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "held-out: bootstrap confidence interval": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.bootstrap",
+      "hydromcp:frequency.analysis"
+    ]
+  },
+  "held-out: bridge pier scour depth": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "held-out: canopy interception loss": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.rainfallInterceptionModel"
+    ]
+  },
+  "held-out: catchment average rainfall from rain gauges": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.arithmetic",
+      "hydrolang:analyze.hydro.thiessen",
+      "hydrolang:analyze.hydro.stageDischarge",
+      "hydrolang:analyze.stats.mean"
+    ]
+  },
+  "held-out: check whether data is normally distributed": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.andersonDarling"
+    ]
+  },
+  "held-out: chi-square goodness of fit": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.efficiencies",
+      "hydrolang:analyze.stats.regression"
+    ],
+    "told": false
+  },
+  "held-out: coefficient of determination R2 of model": {
+    "recall": 0,
+    "first": 0,
+    "violations": [],
+    "top": []
+  },
+  "held-out: coefficient of variation": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.basicstats",
+      "hydrolang:analyze.hydro.lagAndRoute",
+      "hydrolang:analyze.stats.correlation",
+      "hydrolang:analyze.hydro.analyzeEvent"
+    ]
+  },
+  "held-out: compare pre and post dam flows": {
+    "recall": 0,
+    "first": 0,
+    "violations": [],
+    "top": []
+  },
+  "held-out: compute percentiles of a series": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.quantile"
+    ]
+  },
+  "held-out: convert water level to flow using rating": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.stageDischarge"
+    ]
+  },
+  "held-out: convolve excess rainfall with unit hydrograph": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.floodhydro",
+      "hydrolang:analyze.hydro.unithydrocons",
+      "hydrolang:analyze.hydro.timeAreaMethod"
+    ]
+  },
+  "held-out: copula joint probability rainfall and surge": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "held-out: correlation coefficient pearson spearman": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.correlation"
+    ]
+  },
+  "held-out: count missing timesteps": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.timegaps",
+      "hydrolang:analyze.stats.datagaps",
+      "hydrolang:analyze.stats.basicstats"
+    ]
+  },
+  "held-out: culvert sizing": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "held-out: cumulative rainfall": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydromcp:distribution.evaluate",
+      "hydromcp:nn.train",
+      "hydrolang:analyze.hydro.stochasticRainfallGeneration",
+      "hydrolang:analyze.hydro.arithmetic",
+      "hydrolang:analyze.hydro.thiessen"
+    ],
+    "told": true
+  },
+  "held-out: dam break flood wave": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "held-out: degree-day snowmelt model": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "held-out: descriptive statistics for streamflow record": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.basicstats",
+      "hydromcp:nn.train"
+    ]
+  },
+  "held-out: design storm hyetograph": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.hyetogen",
+      "hydrolang:analyze.hydro.rainfallIntensityDurationFrequency"
+    ]
+  },
+  "held-out: detect outliers": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.interoutliers",
+      "hydrolang:analyze.hydro.detectPrecipEvents",
+      "hydrolang:analyze.hydro.analyzeEvent"
+    ]
+  },
+  "held-out: difference a time series": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.differencing",
+      "hydrolang:analyze.stats.gapfiller"
+    ]
+  },
+  "held-out: disaggregate daily rainfall into hourly": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.rainaggr",
+      "hydromcp:series.resample",
+      "hydromcp:model.noaaLstm"
+    ]
+  },
+  "held-out: download USGS streamflow data": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydromcp:nn.train"
+    ],
+    "told": true
+  },
+  "held-out: drought severity and duration from flows below threshold": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.spiCompute"
+    ],
+    "told": false
+  },
+  "held-out: evaporation when only temperature data available": {
+    "recall": 0,
+    "first": 0,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.ETPriestelyTaylor"
+    ]
+  },
+  "held-out: event runoff ratio": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.analyzeEvent",
+      "hydrolang:analyze.hydro.analyzeCollectionofEvents"
+    ]
+  },
+  "held-out: exceedance probability of daily discharge": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydromcp:distribution.evaluate",
+      "hydromcp:frequency.analysis",
+      "hydrolang:analyze.stats.quantile"
+    ],
+    "told": false
+  },
+  "held-out: export results to shapefile": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "held-out: fill gaps in daily discharge": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.gapremoval",
+      "hydrolang:analyze.stats.gapfiller"
+    ]
+  },
+  "held-out: find missing data periods in record": {
+    "recall": 0,
+    "first": 0,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.gapremoval"
+    ]
+  },
+  "held-out: fit a power-law relationship between two variables": {
+    "recall": 0,
+    "first": 0,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.stageDischarge"
+    ]
+  },
+  "held-out: flag values outside physical range": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.outremove"
+    ]
+  },
+  "held-out: flood frequency analysis": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:frequency.analysis",
+      "hydrolang:analyze.stats.frequency",
+      "hydrolang:analyze.stats.fastFourier",
+      "hydromcp:series.annualExtrema"
+    ]
+  },
+  "held-out: flow duration curve": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.quantile",
+      "hydrolang:analyze.hydro.rainfallIntensityDurationFrequency"
+    ]
+  },
+  "held-out: frost penetration depth": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "held-out: gamma distribution pdf": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:distribution.evaluate",
+      "hydrolang:analyze.hydro.spiCompute"
+    ]
+  },
+  "held-out: generate random numbers from a Weibull distribution": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:distribution.sample",
+      "hydromcp:distribution.evaluate"
+    ]
+  },
+  "held-out: glacier mass balance": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "held-out: goodness of fit metrics model vs observations": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.efficiencies"
+    ]
+  },
+  "held-out: groundwater contaminant plume": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "held-out: heteroskedasticity check": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.whitesTest",
+      "hydrolang:analyze.stats.breuschPaganTest",
+      "hydrolang:analyze.stats.goldfeldQuandtTest",
+      "hydrolang:analyze.stats.outremove"
+    ]
+  },
+  "held-out: hydraulic head in a confined aquifer": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.staticGround1d",
+      "hydrolang:analyze.hydro.dynamicGround1D",
+      "hydrolang:analyze.hydro.darcysLaw"
+    ]
+  },
+  "held-out: hydrograph separation of quickflow": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "held-out: hydropower potential from head and flow": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "held-out: intensity duration frequency curves": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.rainfallIntensityDurationFrequency",
+      "hydrolang:analyze.stats.quantile"
+    ]
+  },
+  "held-out: interquartile range": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.quantile",
+      "hydrolang:analyze.stats.interoutliers",
+      "hydrolang:analyze.stats.outremove"
+    ]
+  },
+  "held-out: inverse cdf lognormal quantile": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:distribution.evaluate",
+      "hydrolang:analyze.stats.quantile"
+    ]
+  },
+  "held-out: inverse distance weighting rainfall": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.thiessen"
+    ],
+    "told": true
+  },
+  "held-out: is there a significant trend in annual peaks": {
+    "recall": 1,
+    "first": 0.333,
+    "violations": [],
+    "top": [
+      "hydromcp:frequency.analysis",
+      "hydromcp:series.annualExtrema",
+      "hydrolang:analyze.stats.MK"
+    ]
+  },
+  "held-out: isohyetal method mean basin rainfall": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.mean",
+      "hydrolang:analyze.hydro.arithmetic",
+      "hydrolang:analyze.hydro.thiessen"
+    ],
+    "told": false
+  },
+  "held-out: kriging variogram": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "held-out: lag between rainfall peak and flow peak": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.analyzeEvent",
+      "hydrolang:analyze.hydro.analyzeCollectionofEvents",
+      "hydrolang:analyze.hydro.syntheticalc",
+      "hydromcp:frequency.analysis",
+      "hydromcp:series.annualExtrema"
+    ]
+  },
+  "held-out: lag-1 serial correlation": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.autoCorrelation",
+      "hydrolang:analyze.stats.correlation",
+      "hydrolang:analyze.stats.partialAutoCorrelation"
+    ]
+  },
+  "held-out: level pool reservoir routing": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.muskingumCunge",
+      "hydrolang:analyze.hydro.lagAndRoute",
+      "hydrolang:analyze.hydro.kinematicWaveRouting"
+    ],
+    "told": false
+  },
+  "held-out: linear interpolation of missing values": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.gapremoval",
+      "hydrolang:analyze.stats.datagaps",
+      "hydrolang:analyze.stats.quantile"
+    ]
+  },
+  "held-out: linear regression": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.regression",
+      "hydrolang:analyze.stats.gapremoval",
+      "hydrolang:analyze.stats.quantile",
+      "hydrolang:analyze.stats.multiregression"
+    ]
+  },
+  "held-out: linear reservoir": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.gapremoval",
+      "hydrolang:analyze.stats.quantile",
+      "hydrolang:analyze.stats.regression"
+    ],
+    "told": true
+  },
+  "held-out: linear trend magnitude per decade": {
+    "recall": 0.5,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.MK"
+    ]
+  },
+  "held-out: maximum rainfall intensity for a 30 minute duration": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.rainfallIntensityDurationFrequency",
+      "hydrolang:analyze.stats.max",
+      "hydrolang:analyze.hydro.rainfallErosivityIndex"
+    ]
+  },
+  "held-out: mean median standard deviation of daily flows": {
+    "recall": 1,
+    "first": 0.25,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.stddev",
+      "hydrolang:analyze.stats.median",
+      "hydrolang:analyze.stats.mean",
+      "hydrolang:analyze.stats.basicstats"
+    ]
+  },
+  "held-out: monte carlo simulation": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:distribution.sample",
+      "hydrolang:analyze.stats.runMarkovChainMonteCarlo"
+    ]
+  },
+  "held-out: moving average smoothing": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.simpleMovingAverage",
+      "hydrolang:analyze.stats.mean",
+      "hydrolang:analyze.stats.exponentialMovingAverage",
+      "hydrolang:analyze.stats.seasonalDecompose"
+    ]
+  },
+  "held-out: multiple linear regression with several predictors": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.regression",
+      "hydrolang:analyze.stats.multiregression"
+    ]
+  },
+  "held-out: normal distribution cdf": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:distribution.evaluate",
+      "hydrolang:analyze.stats.kurtosis",
+      "hydrolang:analyze.hydro.stochasticRainfallGeneration",
+      "hydrolang:analyze.hydro.spiCompute"
+    ]
+  },
+  "held-out: nutrient load estimation LOADEST": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "held-out: one-way ANOVA comparing several gauges": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.anova",
+      "hydrolang:analyze.hydro.stageDischarge"
+    ]
+  },
+  "held-out: percent bias": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.efficiencies",
+      "hydrolang:analyze.stats.datagaps",
+      "hydrolang:analyze.stats.kurtosis",
+      "hydrolang:analyze.stats.bootstrap"
+    ],
+    "told": false
+  },
+  "held-out: periodogram": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.fastFourier"
+    ]
+  },
+  "held-out: plot hydrograph": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.dimunithydro",
+      "hydrolang:analyze.hydro.unithydrocons",
+      "hydrolang:analyze.hydro.floodhydro",
+      "hydrolang:analyze.hydro.timeAreaMethod"
+    ],
+    "told": true
+  },
+  "held-out: polynomial curve fitting": {
+    "recall": 0,
+    "first": 0,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.stageDischarge",
+      "hydrolang:analyze.hydro.rainfallIntensityDurationFrequency"
+    ]
+  },
+  "held-out: quantile mapping bias correction of climate model precipitation": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.efficiencies",
+      "hydrolang:analyze.stats.quantile"
+    ],
+    "told": false
+  },
+  "held-out: radar rainfall Z-R relationship": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "held-out: rainfall erosivity factor": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.rainfallErosivityIndex"
+    ]
+  },
+  "held-out: rainfall intercepted by forest canopy": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.rainfallInterceptionModel"
+    ]
+  },
+  "held-out: rating curve power law Q = a(h - h0)^b": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.stageDischarge"
+    ]
+  },
+  "held-out: rational method peak discharge": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydromcp:frequency.analysis"
+    ],
+    "told": true
+  },
+  "held-out: ratng curve": {
+    "recall": 1,
+    "first": 0.2,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.quantile",
+      "hydrolang:analyze.stats.outremove",
+      "hydrolang:analyze.hydro.rainfallIntensityDurationFrequency",
+      "hydrolang:analyze.hydro.floodhydro",
+      "hydrolang:analyze.hydro.stageDischarge"
+    ]
+  },
+  "held-out: resample precipitation to monthly sums": {
+    "recall": 1,
+    "first": 0.5,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.sum",
+      "hydromcp:series.resample",
+      "hydrolang:analyze.stats.bootstrap",
+      "hydrolang:analyze.hydro.rainaggr",
+      "hydrolang:analyze.hydro.spiCompute"
+    ]
+  },
+  "held-out: return period of an observed peak flow": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:frequency.analysis"
+    ]
+  },
+  "held-out: route hydrograph through a channel reach": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.muskingumCunge",
+      "hydrolang:analyze.hydro.lagAndRoute",
+      "hydrolang:analyze.hydro.kinematicWaveRouting"
+    ]
+  },
+  "held-out: runoff coefficient for a storm event": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.analyzeEvent",
+      "hydrolang:analyze.hydro.detectPrecipEvents",
+      "hydrolang:analyze.stats.poissonProcess",
+      "hydrolang:analyze.hydro.analyzeCollectionofEvents",
+      "hydrolang:analyze.hydro.floodhydro"
+    ]
+  },
+  "held-out: seasonal Kendall test": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.MK"
+    ],
+    "told": false
+  },
+  "held-out: seasonal decomposition of monthly flows": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.seasonalDecompose"
+    ]
+  },
+  "held-out: separate rainfall into storm events": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.detectPrecipEvents",
+      "hydrolang:analyze.hydro.analyzeEvent",
+      "hydrolang:analyze.stats.poissonProcess",
+      "hydrolang:analyze.hydro.rainfallInterceptionModel",
+      "hydrolang:analyze.hydro.rainfallIntensityDurationFrequency"
+    ]
+  },
+  "held-out: sequent peak reservoir storage yield": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "held-out: simple bucket model rainfall runoff": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.bucketmodel",
+      "hydromcp:nn.train",
+      "hydromcp:model.noaaLstm"
+    ]
+  },
+  "held-out: skewness and kurtosis of annual maxima": {
+    "recall": 1,
+    "first": 0.333,
+    "violations": [],
+    "top": [
+      "hydromcp:frequency.analysis",
+      "hydromcp:series.annualExtrema",
+      "hydrolang:analyze.stats.kurtosis",
+      "hydrolang:analyze.stats.basicstats"
+    ]
+  },
+  "held-out: snow water equivalent": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:model.noahmp"
+    ]
+  },
+  "held-out: soil moisture from SMAP": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydromcp:model.noahmp",
+      "hydrolang:analyze.hydro.bucketmodel"
+    ],
+    "told": true
+  },
+  "held-out: stage discharge rating curve fit": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.stageDischarge"
+    ]
+  },
+  "held-out: standardised precipitation index": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.spiCompute",
+      "hydrolang:analyze.stats.standardize"
+    ]
+  },
+  "held-out: stochastic rainfall generator": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.stochasticRainfallGeneration"
+    ]
+  },
+  "held-out: storm surge height": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "held-out: stream water temperature model": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydromcp:model.noaaLstm",
+      "hydrolang:analyze.hydro.bucketmodel",
+      "hydrolang:analyze.hydro.rainfallInterceptionModel",
+      "hydromcp:model.noahmp",
+      "hydromcp:nn.train"
+    ],
+    "told": true
+  },
+  "held-out: summarise a time series": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.basicstats",
+      "hydrolang:analyze.stats.gapfiller"
+    ]
+  },
+  "held-out: summary stats": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.basicstats",
+      "hydrolang:analyze.stats.gapfiller",
+      "hydrolang:analyze.stats.runMarkovChainMonteCarlo",
+      "hydrolang:analyze.hydro.staticGround1d"
+    ]
+  },
+  "held-out: suspended sediment load from turbidity": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "held-out: synthetic daily rainfall series": {
+    "recall": 1,
+    "first": 0.5,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.rainaggr",
+      "hydrolang:analyze.hydro.stochasticRainfallGeneration",
+      "hydrolang:analyze.hydro.hyetogen"
+    ]
+  },
+  "held-out: test residuals for heteroscedasity": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.whitesTest",
+      "hydrolang:analyze.stats.breuschPaganTest",
+      "hydrolang:analyze.stats.goldfeldQuandtTest"
+    ]
+  },
+  "held-out: time of concentration": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.syntheticalc",
+      "hydrolang:analyze.stats.timegaps",
+      "hydrolang:analyze.stats.gapfiller",
+      "hydromcp:series.resample",
+      "hydrolang:analyze.stats.poissonProcess"
+    ]
+  },
+  "held-out: two-sample t test": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.tTest",
+      "hydrolang:analyze.stats.mannWhitney",
+      "hydrolang:analyze.stats.KS_computePValue",
+      "hydrolang:analyze.stats.fTest",
+      "hydrolang:analyze.stats.wilcoxonSignedRank"
+    ]
+  },
+  "held-out: unit hydrograph": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.unithydrocons",
+      "hydrolang:analyze.hydro.syntheticalc",
+      "hydrolang:analyze.hydro.dimunithydro",
+      "hydrolang:analyze.hydro.floodhydro",
+      "hydrolang:analyze.hydro.timeAreaMethod"
+    ]
+  },
+  "held-out: water quality index": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "held-out: wavelet coherence": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "tuning-2: 100-year flood estimate": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:frequency.analysis",
+      "hydromcp:series.annualExtrema"
+    ]
+  },
+  "tuning-2: 2D flood inundation model": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "tuning-2: 7Q10 low flow": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:frequency.analysis",
+      "hydrolang:analyze.stats.simpleMovingAverage",
+      "hydromcp:series.annualExtrema"
+    ]
+  },
+  "tuning-2: Clark unit hydrograph": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.unithydrocons",
+      "hydrolang:analyze.hydro.dimunithydro",
+      "hydrolang:analyze.hydro.floodhydro"
+    ],
+    "told": false
+  },
+  "tuning-2: Cooper-Jacob pumping test": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "tuning-2: Darcy's law flow": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.darcysLaw"
+    ]
+  },
+  "tuning-2: Durbin-Watson residual autocorrelation": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.partialAutoCorrelation",
+      "hydrolang:analyze.stats.autoCorrelation"
+    ],
+    "told": false
+  },
+  "tuning-2: EI30": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.rainfallErosivityIndex"
+    ]
+  },
+  "tuning-2: ET0": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.ETPenmanMontheith",
+      "hydrolang:analyze.hydro.ETHargreaves"
+    ]
+  },
+  "tuning-2: F test equal variances Levene": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.fTest",
+      "hydrolang:analyze.stats.variance"
+    ]
+  },
+  "tuning-2: GR4J or HBV daily model": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "tuning-2: Gash interception model": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.rainfallInterceptionModel"
+    ]
+  },
+  "tuning-2: Green-Ampt infiltration": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.InfGreenAmpt",
+      "hydrolang:analyze.hydro.InfHorton",
+      "hydrolang:analyze.hydro.InfPhilip",
+      "hydrolang:analyze.hydro.InfSmithParlange",
+      "hydrolang:analyze.hydro.InfKostiakov"
+    ]
+  },
+  "tuning-2: Grubbs-Beck low outlier test": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.interoutliers"
+    ],
+    "told": false
+  },
+  "tuning-2: Gumbel EV1 fit to annual maxima": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:frequency.analysis",
+      "hydromcp:series.annualExtrema",
+      "hydrolang:analyze.hydro.rainfallIntensityDurationFrequency"
+    ]
+  },
+  "tuning-2: HEC-RAS unsteady hydraulic model": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "tuning-2: Hargreaves PET from temperature": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.ETHargreaves",
+      "hydrolang:analyze.hydro.ETPenmanMontheith",
+      "hydrolang:analyze.hydro.ETThornthwaite",
+      "hydrolang:analyze.hydro.ETPriestelyTaylor"
+    ]
+  },
+  "tuning-2: Horton infiltration curve": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.InfHorton",
+      "hydrolang:analyze.hydro.InfGreenAmpt",
+      "hydrolang:analyze.hydro.InfPhilip",
+      "hydrolang:analyze.hydro.InfSmithParlange",
+      "hydrolang:analyze.hydro.InfKostiakov"
+    ]
+  },
+  "tuning-2: IDF curves": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.rainfallIntensityDurationFrequency",
+      "hydrolang:analyze.stats.quantile",
+      "hydrolang:analyze.hydro.floodhydro",
+      "hydrolang:analyze.hydro.stageDischarge"
+    ]
+  },
+  "tuning-2: KGE": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "tuning-2: Kolmogorov-Smirnov goodness of fit": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.KS_computePValue",
+      "hydrolang:analyze.stats.efficiencies"
+    ]
+  },
+  "tuning-2: Kruskal-Wallis": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "tuning-2: Mann-Kendall trend test": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.MK",
+      "hydrolang:analyze.stats.mannWhitney"
+    ]
+  },
+  "tuning-2: Mann-Whitney U test": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.mannWhitney",
+      "hydrolang:analyze.stats.MK"
+    ]
+  },
+  "tuning-2: Markov chain wet dry days": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.runMarkovChainMonteCarlo"
+    ]
+  },
+  "tuning-2: Muskingum routing": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.muskingumCunge",
+      "hydrolang:analyze.hydro.lagAndRoute",
+      "hydrolang:analyze.hydro.kinematicWaveRouting"
+    ]
+  },
+  "tuning-2: Muskingum-Cunge": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.muskingumCunge"
+    ]
+  },
+  "tuning-2: Nash-Sutcliffe efficiency": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.efficiencies"
+    ]
+  },
+  "tuning-2: Noah-MP land surface model": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:model.noahmp"
+    ]
+  },
+  "tuning-2: PACF": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.partialAutoCorrelation"
+    ]
+  },
+  "tuning-2: Palmer drought severity index": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.spiCompute"
+    ],
+    "told": false
+  },
+  "tuning-2: Penman-Monteith reference evapotranspiration": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.ETPenmanMontheith",
+      "hydrolang:analyze.hydro.ETHargreaves",
+      "hydrolang:analyze.hydro.ETThornthwaite",
+      "hydrolang:analyze.hydro.ETBlaneyCriddle",
+      "hydrolang:analyze.hydro.ETPriestelyTaylor"
+    ]
+  },
+  "tuning-2: Philip infiltration model": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.InfPhilip",
+      "hydrolang:analyze.hydro.InfGreenAmpt",
+      "hydrolang:analyze.hydro.InfHorton",
+      "hydrolang:analyze.hydro.InfSmithParlange",
+      "hydrolang:analyze.hydro.InfKostiakov"
+    ]
+  },
+  "tuning-2: Poisson process storm arrival times": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.poissonProcess"
+    ]
+  },
+  "tuning-2: Priestley Taylor evaporation": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.ETPriestelyTaylor"
+    ]
+  },
+  "tuning-2: Q95 from flow duration curve": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.quantile",
+      "hydrolang:analyze.hydro.rainfallIntensityDurationFrequency"
+    ]
+  },
+  "tuning-2: QQ plot normal probability plot": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "tuning-2: RMSE and percent bias simulated vs observed": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.efficiencies"
+    ]
+  },
+  "tuning-2: S-curve change UH duration": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.unithydrocons"
+    ],
+    "told": false
+  },
+  "tuning-2: SCS curve number runoff": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.floodhydro"
+    ]
+  },
+  "tuning-2: SCS dimensionless unit hydrograph": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.dimunithydro",
+      "hydrolang:analyze.hydro.unithydrocons",
+      "hydrolang:analyze.hydro.floodhydro"
+    ]
+  },
+  "tuning-2: SCS type II rainfall distribution": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "tuning-2: SPEI": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "tuning-2: SPI standardized precipitation index": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.spiCompute",
+      "hydrolang:analyze.stats.standardize"
+    ]
+  },
+  "tuning-2: Sen's slope estimator": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.MK"
+    ]
+  },
+  "tuning-2: Shapiro-Wilk normality test": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.andersonDarling"
+    ]
+  },
+  "tuning-2: Snyder synthetic unit hydrograph": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.unithydrocons",
+      "hydrolang:analyze.hydro.dimunithydro",
+      "hydrolang:analyze.hydro.floodhydro"
+    ],
+    "told": false
+  },
+  "tuning-2: Tc calculation": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.syntheticalc"
+    ]
+  },
+  "tuning-2: Theis drawdown": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.MK"
+    ],
+    "told": true
+  },
+  "tuning-2: Thiem steady state well": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.staticGround1d"
+    ],
+    "told": true
+  },
+  "tuning-2: Thiessen polygons": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.thiessen"
+    ]
+  },
+  "tuning-2: Thornthwaite potential evapotranspiration": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.ETThornthwaite",
+      "hydrolang:analyze.hydro.ETPriestelyTaylor",
+      "hydrolang:analyze.hydro.ETPenmanMontheith",
+      "hydrolang:analyze.hydro.ETHargreaves",
+      "hydrolang:analyze.hydro.ETBlaneyCriddle"
+    ]
+  },
+  "tuning-2: USLE erosivity": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.rainfallErosivityIndex"
+    ]
+  },
+  "tuning-2: Weibull plotting position": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydromcp:distribution.evaluate"
+    ],
+    "told": false
+  },
+  "tuning-2: aggregate hourly rainfall to daily": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:series.resample",
+      "hydrolang:analyze.hydro.rainaggr",
+      "hydromcp:model.noaaLstm"
+    ]
+  },
+  "tuning-2: annual maximum rainfall by duration": {
+    "recall": 1,
+    "first": 0.333,
+    "violations": [],
+    "top": [
+      "hydromcp:series.annualExtrema",
+      "hydrolang:analyze.stats.max",
+      "hydrolang:analyze.hydro.rainfallIntensityDurationFrequency",
+      "hydromcp:series.resample",
+      "hydrolang:analyze.hydro.analyzeEvent"
+    ]
+  },
+  "tuning-2: annual minimum n-day flows": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:series.annualExtrema",
+      "hydrolang:analyze.stats.min",
+      "hydromcp:series.resample"
+    ]
+  },
+  "tuning-2: autocorrelation function": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.autoCorrelation",
+      "hydromcp:distribution.evaluate",
+      "hydrolang:analyze.stats.partialAutoCorrelation"
+    ]
+  },
+  "tuning-2: average rainfall over a basin from several gauges": {
+    "recall": 1,
+    "first": 0.333,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.stageDischarge",
+      "hydrolang:analyze.stats.mean",
+      "hydrolang:analyze.hydro.arithmetic",
+      "hydrolang:analyze.hydro.thiessen",
+      "hydromcp:model.noaaLstm"
+    ]
+  },
+  "tuning-2: baseflow index": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.floodhydro",
+      "hydrolang:analyze.hydro.bucketmodel",
+      "hydrolang:analyze.stats.efficiencies",
+      "hydrolang:analyze.hydro.spiCompute",
+      "hydrolang:analyze.hydro.rainfallErosivityIndex"
+    ],
+    "told": true
+  },
+  "tuning-2: baseflow separation": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.detectPrecipEvents",
+      "hydrolang:analyze.hydro.floodhydro",
+      "hydrolang:analyze.hydro.bucketmodel"
+    ],
+    "told": true
+  },
+  "tuning-2: basin lag time SCS": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.syntheticalc",
+      "hydrolang:analyze.hydro.analyzeEvent",
+      "hydrolang:analyze.hydro.unithydrocons",
+      "hydrolang:analyze.hydro.timeAreaMethod"
+    ]
+  },
+  "tuning-2: bootstrap confidence interval": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.bootstrap",
+      "hydromcp:frequency.analysis"
+    ]
+  },
+  "tuning-2: canopy interception": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.rainfallInterceptionModel",
+      "hydromcp:model.noahmp"
+    ]
+  },
+  "tuning-2: coefficient of variation and skewness": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.basicstats"
+    ]
+  },
+  "tuning-2: convert a PDF to text": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydromcp:distribution.evaluate"
+    ],
+    "told": false
+  },
+  "tuning-2: convert stage to discharge": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.stageDischarge"
+    ]
+  },
+  "tuning-2: convolve excess rainfall with unit hydrograph": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.floodhydro",
+      "hydrolang:analyze.hydro.unithydrocons",
+      "hydrolang:analyze.hydro.timeAreaMethod"
+    ]
+  },
+  "tuning-2: correlogram": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.autoCorrelation"
+    ]
+  },
+  "tuning-2: data completeness percent missing": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.datagaps",
+      "hydrolang:analyze.stats.gapfiller",
+      "hydrolang:analyze.stats.gapremoval"
+    ]
+  },
+  "tuning-2: derive unit hydrograph from observed storm": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.unithydrocons",
+      "hydrolang:analyze.hydro.floodhydro"
+    ]
+  },
+  "tuning-2: descriptive statistics": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.basicstats",
+      "hydrolang:analyze.stats.sum",
+      "hydrolang:analyze.stats.mean",
+      "hydrolang:analyze.stats.median",
+      "hydrolang:analyze.stats.stddev"
+    ]
+  },
+  "tuning-2: design flood for a 50 year return period using GEV": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:frequency.analysis"
+    ]
+  },
+  "tuning-2: design storm hyetograph alternating block": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.hyetogen"
+    ]
+  },
+  "tuning-2: difference a time series": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.differencing",
+      "hydrolang:analyze.stats.gapfiller"
+    ]
+  },
+  "tuning-2: disaggregate daily rainfall to hourly": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.rainaggr",
+      "hydromcp:series.resample",
+      "hydromcp:model.noaaLstm"
+    ]
+  },
+  "tuning-2: download USGS streamflow": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "tuning-2: drought index": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.spiCompute",
+      "hydrolang:analyze.stats.efficiencies",
+      "hydrolang:analyze.hydro.rainfallErosivityIndex"
+    ]
+  },
+  "tuning-2: energy and water balance of soil and snowpack from weather forcing": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:model.noahmp"
+    ]
+  },
+  "tuning-2: exceedance probability": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:distribution.evaluate",
+      "hydromcp:frequency.analysis",
+      "hydrolang:analyze.stats.quantile",
+      "hydromcp:distribution.sample",
+      "hydrolang:analyze.hydro.rainfallThresholdAnalysis"
+    ]
+  },
+  "tuning-2: exponential smoothing": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.exponentialMovingAverage",
+      "hydrolang:analyze.stats.simpleMovingAverage",
+      "hydromcp:distribution.evaluate"
+    ]
+  },
+  "tuning-2: fill missing values by linear interpolation": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.gapremoval",
+      "hydrolang:analyze.stats.datagaps"
+    ]
+  },
+  "tuning-2: find gaps in time series": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.timegaps",
+      "hydrolang:analyze.stats.gapfiller",
+      "hydrolang:analyze.hydro.detectPrecipEvents"
+    ]
+  },
+  "tuning-2: fit distribution parameters by method of moments": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:frequency.analysis"
+    ]
+  },
+  "tuning-2: fit power law Q = a(h-h0)^b": {
+    "recall": 0,
+    "first": 0,
+    "violations": [],
+    "top": []
+  },
+  "tuning-2: flood frequency analysis": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:frequency.analysis",
+      "hydrolang:analyze.stats.frequency",
+      "hydrolang:analyze.stats.fastFourier",
+      "hydromcp:series.annualExtrema"
+    ]
+  },
+  "tuning-2: flow duration curve": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.quantile",
+      "hydrolang:analyze.hydro.rainfallIntensityDurationFrequency"
+    ]
+  },
+  "tuning-2: fourier transform of flow data": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.fastFourier"
+    ]
+  },
+  "tuning-2: generate random numbers from weibull": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:distribution.sample",
+      "hydromcp:distribution.evaluate"
+    ]
+  },
+  "tuning-2: get NOAA rainfall data for a station": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydromcp:model.noaaLstm",
+      "hydromcp:nn.train"
+    ],
+    "told": true
+  },
+  "tuning-2: groundwater contaminant transport MODFLOW MT3D": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "tuning-2: groundwater head": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.staticGround1d",
+      "hydrolang:analyze.hydro.dynamicGround1D",
+      "hydrolang:analyze.hydro.darcysLaw"
+    ]
+  },
+  "tuning-2: how long does it take water to travel from the farthest point to the outlet": {
+    "recall": 0,
+    "first": 0,
+    "violations": [],
+    "top": []
+  },
+  "tuning-2: how well does my model fit observed streamflow": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.efficiencies",
+      "hydromcp:model.noaaLstm"
+    ]
+  },
+  "tuning-2: hydrograph peak, rising limb, recession analysis": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.analyzeEvent"
+    ]
+  },
+  "tuning-2: infill missing rainfall from nearby gauges": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.gapremoval",
+      "hydrolang:analyze.hydro.stageDischarge"
+    ],
+    "told": false
+  },
+  "tuning-2: infiltration rate of soil": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.InfGreenAmpt",
+      "hydrolang:analyze.hydro.InfHorton",
+      "hydrolang:analyze.hydro.InfPhilip",
+      "hydrolang:analyze.hydro.InfSmithParlange",
+      "hydrolang:analyze.hydro.InfKostiakov"
+    ]
+  },
+  "tuning-2: intensity duration frequency": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.rainfallIntensityDurationFrequency"
+    ]
+  },
+  "tuning-2: interquartile range": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.quantile",
+      "hydrolang:analyze.stats.interoutliers",
+      "hydrolang:analyze.stats.outremove"
+    ]
+  },
+  "tuning-2: inverse cdf quantile function gamma": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:distribution.evaluate",
+      "hydrolang:analyze.stats.quantile"
+    ]
+  },
+  "tuning-2: inverse distance weighting rainfall": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.thiessen"
+    ],
+    "told": true
+  },
+  "tuning-2: is annual rainfall increasing over time": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.MK",
+      "hydromcp:series.resample",
+      "hydrolang:analyze.hydro.rainfallIntensityDurationFrequency",
+      "hydrolang:analyze.hydro.hyetogen",
+      "hydrolang:analyze.hydro.detectPrecipEvents"
+    ]
+  },
+  "tuning-2: is my data normally distributed": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.andersonDarling"
+    ]
+  },
+  "tuning-2: isohyetal method": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.quantile",
+      "hydrolang:analyze.hydro.ETThornthwaite",
+      "hydrolang:analyze.hydro.unithydrocons",
+      "hydromcp:frequency.analysis",
+      "hydrolang:analyze.hydro.arithmetic"
+    ],
+    "told": true
+  },
+  "tuning-2: kinematic wave channel routing": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.kinematicWaveRouting",
+      "hydrolang:analyze.hydro.muskingumCunge",
+      "hydrolang:analyze.hydro.lagAndRoute"
+    ]
+  },
+  "tuning-2: kinetic energy of rainfall": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.rainfallErosivityIndex"
+    ]
+  },
+  "tuning-2: lag between rainfall centroid and peak flow": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.analyzeEvent",
+      "hydrolang:analyze.hydro.analyzeCollectionofEvents"
+    ]
+  },
+  "tuning-2: lag-1 serial correlation of streamflow": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.autoCorrelation",
+      "hydrolang:analyze.stats.correlation"
+    ]
+  },
+  "tuning-2: level pool reservoir routing": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.muskingumCunge",
+      "hydrolang:analyze.hydro.lagAndRoute",
+      "hydrolang:analyze.hydro.kinematicWaveRouting"
+    ],
+    "told": false
+  },
+  "tuning-2: linear regression": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.regression",
+      "hydrolang:analyze.stats.gapremoval",
+      "hydrolang:analyze.stats.quantile",
+      "hydrolang:analyze.stats.multiregression"
+    ]
+  },
+  "tuning-2: list available satellite imagery": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "tuning-2: log-Pearson type III annual peaks": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:frequency.analysis",
+      "hydromcp:series.annualExtrema",
+      "hydrolang:analyze.stats.correlation"
+    ]
+  },
+  "tuning-2: log-log regression sediment rating curve": {
+    "recall": 1,
+    "first": 0.5,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.stageDischarge",
+      "hydrolang:analyze.stats.regression"
+    ]
+  },
+  "tuning-2: low flow frequency analysis": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:frequency.analysis",
+      "hydromcp:series.annualExtrema",
+      "hydrolang:analyze.stats.frequency",
+      "hydrolang:analyze.stats.fastFourier"
+    ]
+  },
+  "tuning-2: mann kendal trend significance p-value": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.MK"
+    ]
+  },
+  "tuning-2: mean areal precipitation MAP": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.arithmetic",
+      "hydrolang:analyze.hydro.thiessen",
+      "hydrolang:analyze.stats.mean"
+    ]
+  },
+  "tuning-2: monte carlo simulation": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:distribution.sample",
+      "hydrolang:analyze.stats.runMarkovChainMonteCarlo"
+    ]
+  },
+  "tuning-2: monthly totals": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:series.resample",
+      "hydrolang:analyze.stats.sum",
+      "hydrolang:analyze.hydro.rainaggr",
+      "hydrolang:analyze.hydro.ETThornthwaite",
+      "hydrolang:analyze.hydro.ETBlaneyCriddle"
+    ]
+  },
+  "tuning-2: moving average smoothing": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.simpleMovingAverage",
+      "hydrolang:analyze.stats.mean",
+      "hydrolang:analyze.stats.exponentialMovingAverage",
+      "hydrolang:analyze.stats.seasonalDecompose"
+    ]
+  },
+  "tuning-2: multiple regression with residual analysis": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.regression",
+      "hydrolang:analyze.stats.multiregression"
+    ]
+  },
+  "tuning-2: nash sutcliff": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.efficiencies"
+    ]
+  },
+  "tuning-2: normal distribution cdf": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:distribution.evaluate",
+      "hydrolang:analyze.stats.kurtosis",
+      "hydrolang:analyze.hydro.stochasticRainfallGeneration",
+      "hydrolang:analyze.hydro.spiCompute"
+    ]
+  },
+  "tuning-2: one way ANOVA across stations": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.anova"
+    ]
+  },
+  "tuning-2: outlier detection": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.interoutliers",
+      "hydrolang:analyze.hydro.detectPrecipEvents"
+    ]
+  },
+  "tuning-2: percentiles of daily flow": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.quantile"
+    ]
+  },
+  "tuning-2: periodogram spectral analysis": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.fastFourier"
+    ]
+  },
+  "tuning-2: probability density function lognormal": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:distribution.evaluate"
+    ]
+  },
+  "tuning-2: probability of a 100 yr flood in 30 years": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydromcp:frequency.analysis"
+    ],
+    "told": true
+  },
+  "tuning-2: quality control range check spikes": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.outremove",
+      "hydrolang:analyze.stats.interoutliers"
+    ]
+  },
+  "tuning-2: r squared and slope of flow vs drainage area": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.regression",
+      "hydromcp:model.noaaLstm"
+    ]
+  },
+  "tuning-2: rainfall erosivity R factor": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.rainfallErosivityIndex"
+    ]
+  },
+  "tuning-2: rainfall intensity for 10 year 1 hour storm": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.rainfallIntensityDurationFrequency"
+    ]
+  },
+  "tuning-2: rainfall lost to leaves": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.rainfallInterceptionModel"
+    ]
+  },
+  "tuning-2: rainfall runoff model": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.bucketmodel",
+      "hydromcp:model.noaaLstm",
+      "hydromcp:nn.train",
+      "hydromcp:model.noahmp",
+      "hydrolang:analyze.hydro.rainfallInterceptionModel"
+    ]
+  },
+  "tuning-2: rating curve": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.stageDischarge",
+      "hydrolang:analyze.stats.quantile",
+      "hydrolang:analyze.hydro.rainfallIntensityDurationFrequency",
+      "hydrolang:analyze.hydro.floodhydro"
+    ]
+  },
+  "tuning-2: rational method peak flow": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydromcp:frequency.analysis",
+      "hydrolang:analyze.stats.quantile",
+      "hydromcp:series.annualExtrema",
+      "hydrolang:analyze.hydro.analyzeCollectionofEvents",
+      "hydrolang:analyze.hydro.analyzeEvent"
+    ],
+    "told": true
+  },
+  "tuning-2: remove negative flows and impossible values": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.outremove"
+    ]
+  },
+  "tuning-2: resample irregular data to regular hourly steps": {
+    "recall": 1,
+    "first": 0.333,
+    "violations": [],
+    "top": [
+      "hydromcp:series.resample",
+      "hydrolang:analyze.stats.bootstrap",
+      "hydrolang:analyze.stats.gapfiller",
+      "hydrolang:analyze.hydro.rainaggr"
+    ]
+  },
+  "tuning-2: return period": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:frequency.analysis",
+      "hydromcp:series.join",
+      "hydrolang:analyze.stats.fastFourier"
+    ]
+  },
+  "tuning-2: route flood hydrograph downstream": {
+    "recall": 1,
+    "first": 0.5,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.floodhydro",
+      "hydrolang:analyze.hydro.muskingumCunge",
+      "hydrolang:analyze.hydro.lagAndRoute",
+      "hydrolang:analyze.hydro.kinematicWaveRouting",
+      "hydrolang:analyze.hydro.unithydrocons"
+    ]
+  },
+  "tuning-2: run a land model with AORC forcing": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:model.noahmp"
+    ]
+  },
+  "tuning-2: runoff coefficient per event": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.analyzeEvent",
+      "hydrolang:analyze.hydro.analyzeCollectionofEvents"
+    ]
+  },
+  "tuning-2: seasonal decomposition STL": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.seasonalDecompose"
+    ]
+  },
+  "tuning-2: seasonal kendall": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.MK",
+      "hydrolang:analyze.stats.seasonalDecompose",
+      "hydrolang:analyze.stats.differencing"
+    ]
+  },
+  "tuning-2: send an email": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "tuning-2: separate rainfall into storm events": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.detectPrecipEvents",
+      "hydrolang:analyze.hydro.analyzeEvent",
+      "hydrolang:analyze.stats.poissonProcess",
+      "hydrolang:analyze.hydro.rainfallInterceptionModel",
+      "hydrolang:analyze.hydro.rainfallIntensityDurationFrequency"
+    ]
+  },
+  "tuning-2: snowmelt energy balance model": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydromcp:model.noahmp",
+      "hydrolang:analyze.hydro.rainfallInterceptionModel",
+      "hydrolang:analyze.hydro.bucketmodel"
+    ],
+    "told": false
+  },
+  "tuning-2: sort a list alphabetically": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.quantile"
+    ],
+    "told": true
+  },
+  "tuning-2: stage discharge relation": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.stageDischarge"
+    ]
+  },
+  "tuning-2: streamflow drought index SDI": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.spiCompute"
+    ],
+    "told": false
+  },
+  "tuning-2: summarize the discharge record min max mean": {
+    "recall": 1,
+    "first": 0.333,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.min",
+      "hydrolang:analyze.stats.max",
+      "hydrolang:analyze.stats.basicstats",
+      "hydrolang:analyze.stats.mean"
+    ]
+  },
+  "tuning-2: synthetic rainfall generator": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.stochasticRainfallGeneration",
+      "hydrolang:analyze.hydro.hyetogen"
+    ]
+  },
+  "tuning-2: throughfall and stemflow": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.rainfallInterceptionModel"
+    ]
+  },
+  "tuning-2: time of concentration Kirpich": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.syntheticalc"
+    ]
+  },
+  "tuning-2: translate text to Spanish": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "tuning-2: two sample t-test": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.tTest",
+      "hydrolang:analyze.stats.mannWhitney",
+      "hydrolang:analyze.stats.KS_computePValue",
+      "hydrolang:analyze.stats.fTest",
+      "hydrolang:analyze.stats.wilcoxonSignedRank"
+    ]
+  },
+  "tuning-2: water quality QUAL2K dissolved oxygen": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "tuning-2: weather forecast tomorrow": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "tuning-2: zscore outliers": {
+    "recall": 1,
+    "first": 0.5,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.interoutliers",
+      "hydrolang:analyze.stats.standardize"
+    ]
+  },
+  "tuning: 100-year flood": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:frequency.analysis",
+      "hydromcp:series.annualExtrema"
+    ]
+  },
+  "tuning: 2D flood inundation model": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "tuning: 7Q10": {
+    "recall": 1,
+    "first": 0.5,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.simpleMovingAverage",
+      "hydromcp:frequency.analysis",
+      "hydromcp:series.annualExtrema"
+    ]
+  },
+  "tuning: ANOVA": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.anova"
+    ]
+  },
+  "tuning: Anderson-Darling": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.andersonDarling"
+    ]
+  },
+  "tuning: Blaney-Criddle": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.ETBlaneyCriddle"
+    ]
+  },
+  "tuning: Breusch-Pagan": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.breuschPaganTest"
+    ]
+  },
+  "tuning: Bulletin 17B": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:frequency.analysis"
+    ]
+  },
+  "tuning: Darcy's law": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.darcysLaw",
+      "hydrolang:analyze.hydro.stageDischarge"
+    ]
+  },
+  "tuning: EI30": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.rainfallErosivityIndex"
+    ]
+  },
+  "tuning: ET0": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.ETPenmanMontheith",
+      "hydrolang:analyze.hydro.ETHargreaves"
+    ]
+  },
+  "tuning: F test for equal variances": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.fTest",
+      "hydrolang:analyze.stats.variance",
+      "hydrolang:analyze.stats.whitesTest",
+      "hydrolang:analyze.stats.goldfeldQuandtTest",
+      "hydrolang:analyze.stats.tTest"
+    ]
+  },
+  "tuning: FFT": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.fastFourier"
+    ]
+  },
+  "tuning: GEV": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:frequency.analysis",
+      "hydromcp:distribution.evaluate"
+    ]
+  },
+  "tuning: Gash interception model": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.rainfallInterceptionModel"
+    ]
+  },
+  "tuning: Goldfeld-Quandt": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.goldfeldQuandtTest"
+    ]
+  },
+  "tuning: Green-Ampt": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.InfGreenAmpt"
+    ]
+  },
+  "tuning: Gumbel": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:frequency.analysis",
+      "hydrolang:analyze.hydro.rainfallIntensityDurationFrequency",
+      "hydromcp:distribution.evaluate"
+    ]
+  },
+  "tuning: Hargreaves": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.ETHargreaves"
+    ]
+  },
+  "tuning: Horton infiltration": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.InfHorton",
+      "hydrolang:analyze.hydro.InfGreenAmpt",
+      "hydrolang:analyze.hydro.InfPhilip",
+      "hydrolang:analyze.hydro.InfSmithParlange",
+      "hydrolang:analyze.hydro.InfKostiakov"
+    ]
+  },
+  "tuning: IDF curve": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.rainfallIntensityDurationFrequency",
+      "hydrolang:analyze.stats.quantile",
+      "hydrolang:analyze.hydro.floodhydro",
+      "hydrolang:analyze.hydro.stageDischarge"
+    ]
+  },
+  "tuning: Kirpich": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.syntheticalc"
+    ]
+  },
+  "tuning: Kolmogorov-Smirnov": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.KS_computePValue"
+    ]
+  },
+  "tuning: Kostiakov": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.InfKostiakov"
+    ]
+  },
+  "tuning: Mann-Kendall": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.MK",
+      "hydrolang:analyze.stats.mannWhitney"
+    ]
+  },
+  "tuning: Mann-Whitney U": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.mannWhitney"
+    ]
+  },
+  "tuning: Markov chain": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.runMarkovChainMonteCarlo"
+    ]
+  },
+  "tuning: Monte Carlo sampling": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:distribution.sample",
+      "hydrolang:analyze.stats.runMarkovChainMonteCarlo"
+    ]
+  },
+  "tuning: Muskingum": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.muskingumCunge"
+    ]
+  },
+  "tuning: NSE": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.efficiencies"
+    ]
+  },
+  "tuning: Nash-Sutcliffe efficiency": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.efficiencies"
+    ]
+  },
+  "tuning: PACF": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.partialAutoCorrelation"
+    ]
+  },
+  "tuning: PET from temperature": {
+    "recall": 1,
+    "first": 0.5,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.ETPenmanMontheith",
+      "hydrolang:analyze.hydro.ETHargreaves",
+      "hydrolang:analyze.hydro.ETThornthwaite",
+      "hydrolang:analyze.hydro.ETPriestelyTaylor",
+      "hydromcp:model.noaaLstm"
+    ]
+  },
+  "tuning: Penman-Monteith": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.ETPenmanMontheith"
+    ]
+  },
+  "tuning: Philip infiltration": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.InfPhilip",
+      "hydrolang:analyze.hydro.InfGreenAmpt",
+      "hydrolang:analyze.hydro.InfHorton",
+      "hydrolang:analyze.hydro.InfSmithParlange",
+      "hydrolang:analyze.hydro.InfKostiakov"
+    ]
+  },
+  "tuning: Poisson process": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.poissonProcess",
+      "hydromcp:distribution.evaluate"
+    ]
+  },
+  "tuning: Priestley-Taylor": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.ETPriestelyTaylor"
+    ]
+  },
+  "tuning: RMSE": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.efficiencies"
+    ]
+  },
+  "tuning: Rutter model": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.rainfallInterceptionModel",
+      "hydromcp:nn.train",
+      "hydromcp:nn.predict",
+      "hydrolang:analyze.stats.efficiencies",
+      "hydrolang:analyze.hydro.InfSmithParlange"
+    ]
+  },
+  "tuning: SCS dimensionless unit hydrograph": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.dimunithydro",
+      "hydrolang:analyze.hydro.unithydrocons",
+      "hydrolang:analyze.hydro.floodhydro"
+    ]
+  },
+  "tuning: SPI": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.spiCompute"
+    ]
+  },
+  "tuning: Sen's slope": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.MK",
+      "hydromcp:model.noaaLstm",
+      "hydrolang:analyze.stats.regression"
+    ]
+  },
+  "tuning: Smith-Parlange": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.InfSmithParlange",
+      "hydrolang:analyze.hydro.rainfallErosivityIndex"
+    ]
+  },
+  "tuning: Thiessen polygons": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.thiessen"
+    ]
+  },
+  "tuning: Thornthwaite": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.ETThornthwaite"
+    ]
+  },
+  "tuning: White's test": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.whitesTest",
+      "hydrolang:analyze.stats.MK",
+      "hydrolang:analyze.stats.tTest",
+      "hydrolang:analyze.stats.fTest",
+      "hydrolang:analyze.stats.mannWhitney"
+    ]
+  },
+  "tuning: Wilcoxon signed rank": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.wilcoxonSignedRank",
+      "hydrolang:analyze.stats.mannWhitney"
+    ]
+  },
+  "tuning: aggregate hourly rainfall to daily": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:series.resample",
+      "hydrolang:analyze.hydro.rainaggr",
+      "hydromcp:model.noaaLstm"
+    ]
+  },
+  "tuning: annual maximum series": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:series.annualExtrema",
+      "hydrolang:analyze.stats.max",
+      "hydromcp:series.resample",
+      "hydrolang:analyze.hydro.rainfallIntensityDurationFrequency"
+    ]
+  },
+  "tuning: annual peaks from daily flows": {
+    "recall": 1,
+    "first": 0.5,
+    "violations": [],
+    "top": [
+      "hydromcp:frequency.analysis",
+      "hydromcp:series.annualExtrema",
+      "hydromcp:series.resample",
+      "hydrolang:analyze.hydro.analyzeCollectionofEvents",
+      "hydrolang:analyze.hydro.analyzeEvent"
+    ]
+  },
+  "tuning: areal rainfall": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.arithmetic",
+      "hydrolang:analyze.hydro.thiessen",
+      "hydromcp:nn.train",
+      "hydrolang:analyze.hydro.stochasticRainfallGeneration",
+      "hydrolang:analyze.hydro.rainfallIntensityDurationFrequency"
+    ]
+  },
+  "tuning: autocorrelation": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.autoCorrelation"
+    ]
+  },
+  "tuning: average of a series": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.mean",
+      "hydrolang:analyze.stats.gapfiller",
+      "hydromcp:series.join",
+      "hydromcp:series.annualExtrema",
+      "hydrolang:analyze.stats.simpleMovingAverage"
+    ]
+  },
+  "tuning: basin average precipitation": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.arithmetic",
+      "hydrolang:analyze.hydro.thiessen",
+      "hydrolang:analyze.stats.mean",
+      "hydromcp:model.noaaLstm"
+    ]
+  },
+  "tuning: basin lag time": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.syntheticalc",
+      "hydrolang:analyze.hydro.analyzeEvent",
+      "hydrolang:analyze.hydro.timeAreaMethod"
+    ]
+  },
+  "tuning: bootstrap confidence interval": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.bootstrap",
+      "hydromcp:frequency.analysis"
+    ]
+  },
+  "tuning: bucket model": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.bucketmodel",
+      "hydromcp:nn.train",
+      "hydromcp:nn.predict",
+      "hydrolang:analyze.stats.efficiencies",
+      "hydrolang:analyze.hydro.rainfallInterceptionModel"
+    ]
+  },
+  "tuning: canopy interception": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.rainfallInterceptionModel",
+      "hydromcp:model.noahmp"
+    ]
+  },
+  "tuning: compare simulated and observed flow": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.efficiencies"
+    ]
+  },
+  "tuning: convert a PDF to text": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydromcp:distribution.evaluate"
+    ],
+    "told": false
+  },
+  "tuning: correlation": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.correlation"
+    ]
+  },
+  "tuning: correlogram": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.autoCorrelation"
+    ]
+  },
+  "tuning: count distinct values": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.frequency",
+      "hydrolang:analyze.stats.datagaps"
+    ]
+  },
+  "tuning: count missing values": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.datagaps",
+      "hydrolang:analyze.stats.basicstats",
+      "hydrolang:analyze.stats.frequency",
+      "hydrolang:analyze.stats.gapremoval"
+    ]
+  },
+  "tuning: cumulative distribution function": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:distribution.evaluate"
+    ]
+  },
+  "tuning: curve number runoff": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.floodhydro"
+    ]
+  },
+  "tuning: derive a unit hydrograph from an observed flood": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.unithydrocons",
+      "hydrolang:analyze.hydro.floodhydro"
+    ]
+  },
+  "tuning: descriptive statistics": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.basicstats",
+      "hydrolang:analyze.stats.sum",
+      "hydrolang:analyze.stats.mean",
+      "hydrolang:analyze.stats.median",
+      "hydrolang:analyze.stats.stddev"
+    ]
+  },
+  "tuning: deseasonalize": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.seasonalDecompose"
+    ]
+  },
+  "tuning: design flood": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:frequency.analysis",
+      "hydrolang:analyze.hydro.rainfallIntensityDurationFrequency",
+      "hydrolang:analyze.hydro.hyetogen",
+      "hydrolang:analyze.hydro.floodhydro",
+      "hydrolang:analyze.hydro.muskingumCunge"
+    ]
+  },
+  "tuning: design storm": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.hyetogen",
+      "hydrolang:analyze.hydro.rainfallIntensityDurationFrequency",
+      "hydrolang:analyze.hydro.rainfallInterceptionModel",
+      "hydromcp:frequency.analysis",
+      "hydrolang:analyze.stats.poissonProcess"
+    ]
+  },
+  "tuning: detrend": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.seasonalDecompose",
+      "hydrolang:analyze.stats.differencing"
+    ]
+  },
+  "tuning: difference a series": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.differencing",
+      "hydrolang:analyze.stats.tTest",
+      "hydrolang:analyze.stats.wilcoxonSignedRank",
+      "hydrolang:analyze.stats.gapfiller",
+      "hydromcp:series.join"
+    ]
+  },
+  "tuning: disaggregate rainfall": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.rainaggr",
+      "hydromcp:nn.train",
+      "hydrolang:analyze.hydro.stochasticRainfallGeneration",
+      "hydrolang:analyze.hydro.arithmetic",
+      "hydrolang:analyze.hydro.thiessen"
+    ]
+  },
+  "tuning: download streamflow data": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydromcp:nn.train"
+    ],
+    "told": true
+  },
+  "tuning: drought index": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.spiCompute",
+      "hydrolang:analyze.stats.efficiencies",
+      "hydrolang:analyze.hydro.rainfallErosivityIndex"
+    ]
+  },
+  "tuning: dry spell length": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.rainfallThresholdAnalysis"
+    ],
+    "told": false
+  },
+  "tuning: evapotranspiration": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.ETPenmanMontheith",
+      "hydrolang:analyze.hydro.ETHargreaves",
+      "hydrolang:analyze.hydro.ETThornthwaite",
+      "hydrolang:analyze.hydro.ETBlaneyCriddle",
+      "hydrolang:analyze.hydro.ETPriestelyTaylor"
+    ]
+  },
+  "tuning: exceedance probability": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:distribution.evaluate",
+      "hydromcp:frequency.analysis",
+      "hydrolang:analyze.stats.quantile",
+      "hydromcp:distribution.sample",
+      "hydrolang:analyze.hydro.rainfallThresholdAnalysis"
+    ]
+  },
+  "tuning: exponential smoothing": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.exponentialMovingAverage",
+      "hydrolang:analyze.stats.simpleMovingAverage",
+      "hydromcp:distribution.evaluate"
+    ]
+  },
+  "tuning: fill missing values": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.gapremoval",
+      "hydrolang:analyze.stats.datagaps",
+      "hydrolang:analyze.stats.gapfiller"
+    ]
+  },
+  "tuning: find gaps in a time series": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.timegaps",
+      "hydrolang:analyze.stats.gapfiller",
+      "hydrolang:analyze.hydro.detectPrecipEvents"
+    ]
+  },
+  "tuning: flood frequency analysis": {
+    "recall": 1,
+    "first": 1,
+    "violations": [
+      "hydrolang:analyze.stats.frequency"
+    ],
+    "top": [
+      "hydromcp:frequency.analysis",
+      "hydrolang:analyze.stats.frequency",
+      "hydrolang:analyze.stats.fastFourier",
+      "hydromcp:series.annualExtrema"
+    ]
+  },
+  "tuning: flood hydrograph from rainfall": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.floodhydro",
+      "hydrolang:analyze.hydro.unithydrocons"
+    ]
+  },
+  "tuning: flood routing": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.muskingumCunge",
+      "hydrolang:analyze.hydro.lagAndRoute",
+      "hydrolang:analyze.hydro.kinematicWaveRouting",
+      "hydromcp:frequency.analysis",
+      "hydrolang:analyze.hydro.floodhydro"
+    ]
+  },
+  "tuning: flow duration curve": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.quantile",
+      "hydrolang:analyze.hydro.rainfallIntensityDurationFrequency"
+    ]
+  },
+  "tuning: goodness of fit": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.efficiencies",
+      "hydrolang:analyze.stats.regression",
+      "hydromcp:frequency.analysis",
+      "hydrolang:analyze.stats.frequency",
+      "hydrolang:analyze.hydro.spiCompute"
+    ]
+  },
+  "tuning: groundwater flow": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.darcysLaw",
+      "hydrolang:analyze.hydro.staticGround1d",
+      "hydrolang:analyze.hydro.dynamicGround1D",
+      "hydrolang:analyze.stats.outremove",
+      "hydrolang:analyze.stats.quantile"
+    ]
+  },
+  "tuning: groundwater heads": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.staticGround1d",
+      "hydrolang:analyze.hydro.dynamicGround1D",
+      "hydrolang:analyze.hydro.darcysLaw"
+    ]
+  },
+  "tuning: heteroscedasticity": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.whitesTest",
+      "hydrolang:analyze.stats.breuschPaganTest",
+      "hydrolang:analyze.stats.goldfeldQuandtTest"
+    ]
+  },
+  "tuning: histogram": {
+    "recall": 0,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.timeAreaMethod"
+    ],
+    "told": true
+  },
+  "tuning: hyetograph": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.hyetogen"
+    ]
+  },
+  "tuning: image classification": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "tuning: infiltration": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.InfGreenAmpt",
+      "hydrolang:analyze.hydro.InfHorton",
+      "hydrolang:analyze.hydro.InfPhilip",
+      "hydrolang:analyze.hydro.InfSmithParlange",
+      "hydrolang:analyze.hydro.InfKostiakov"
+    ]
+  },
+  "tuning: intensity duration frequency": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.rainfallIntensityDurationFrequency"
+    ]
+  },
+  "tuning: interpolate gaps": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.gapremoval",
+      "hydrolang:analyze.stats.datagaps",
+      "hydrolang:analyze.stats.timegaps",
+      "hydrolang:analyze.stats.gapfiller"
+    ]
+  },
+  "tuning: irregular time steps": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.timegaps",
+      "hydrolang:analyze.stats.gapfiller",
+      "hydromcp:series.resample",
+      "hydrolang:analyze.hydro.hyetogen"
+    ]
+  },
+  "tuning: kinematic wave": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.kinematicWaveRouting"
+    ]
+  },
+  "tuning: kurtosis": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.kurtosis"
+    ]
+  },
+  "tuning: lag and route": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.lagAndRoute",
+      "hydrolang:analyze.hydro.muskingumCunge",
+      "hydrolang:analyze.hydro.kinematicWaveRouting",
+      "hydrolang:analyze.stats.autoCorrelation",
+      "hydrolang:analyze.hydro.analyzeEvent"
+    ]
+  },
+  "tuning: lag between rainfall and peak flow": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.analyzeEvent",
+      "hydrolang:analyze.hydro.analyzeCollectionofEvents",
+      "hydrolang:analyze.hydro.syntheticalc",
+      "hydromcp:frequency.analysis",
+      "hydromcp:series.annualExtrema"
+    ]
+  },
+  "tuning: least squares fit": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.regression",
+      "hydrolang:analyze.stats.efficiencies",
+      "hydrolang:analyze.stats.multiregression"
+    ]
+  },
+  "tuning: linear regression": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.regression",
+      "hydrolang:analyze.stats.gapremoval",
+      "hydrolang:analyze.stats.quantile",
+      "hydrolang:analyze.stats.multiregression"
+    ]
+  },
+  "tuning: log-Pearson type III": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:frequency.analysis",
+      "hydrolang:analyze.stats.correlation",
+      "hydromcp:distribution.evaluate"
+    ]
+  },
+  "tuning: lognormal": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:distribution.evaluate"
+    ]
+  },
+  "tuning: low flow frequency": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:frequency.analysis",
+      "hydromcp:series.annualExtrema"
+    ]
+  },
+  "tuning: make a series regular": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.gapfiller"
+    ]
+  },
+  "tuning: mann kendal": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.MK",
+      "hydrolang:analyze.stats.mannWhitney"
+    ]
+  },
+  "tuning: maximum": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.max",
+      "hydromcp:series.resample",
+      "hydromcp:series.annualExtrema",
+      "hydrolang:analyze.stats.basicstats",
+      "hydrolang:analyze.hydro.rainfallIntensityDurationFrequency"
+    ]
+  },
+  "tuning: mean": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.mean"
+    ]
+  },
+  "tuning: mean areal precipitation": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.arithmetic",
+      "hydrolang:analyze.hydro.thiessen",
+      "hydrolang:analyze.stats.mean"
+    ]
+  },
+  "tuning: median": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.median"
+    ]
+  },
+  "tuning: minimum value": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.min",
+      "hydromcp:series.resample",
+      "hydromcp:series.annualExtrema",
+      "hydrolang:analyze.stats.basicstats",
+      "hydrolang:analyze.hydro.analyzeEvent"
+    ]
+  },
+  "tuning: model performance": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.efficiencies",
+      "hydromcp:nn.train",
+      "hydromcp:nn.predict",
+      "hydrolang:analyze.hydro.rainfallInterceptionModel",
+      "hydrolang:analyze.hydro.InfSmithParlange"
+    ]
+  },
+  "tuning: monotonic trend": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.MK",
+      "hydrolang:analyze.stats.seasonalDecompose"
+    ]
+  },
+  "tuning: moving average": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.simpleMovingAverage",
+      "hydrolang:analyze.stats.mean",
+      "hydrolang:analyze.stats.exponentialMovingAverage",
+      "hydrolang:analyze.stats.seasonalDecompose",
+      "hydrolang:analyze.hydro.arithmetic"
+    ]
+  },
+  "tuning: multinomial": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.multinomialDistribution"
+    ]
+  },
+  "tuning: multiple linear regression": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.regression",
+      "hydrolang:analyze.stats.multiregression"
+    ]
+  },
+  "tuning: nonparametric test": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.mannWhitney",
+      "hydrolang:analyze.stats.wilcoxonSignedRank",
+      "hydrolang:analyze.stats.MK",
+      "hydrolang:analyze.stats.tTest",
+      "hydrolang:analyze.stats.fTest"
+    ]
+  },
+  "tuning: normal distribution quantile": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:distribution.evaluate",
+      "hydrolang:analyze.stats.quantile",
+      "hydromcp:frequency.analysis",
+      "hydrolang:analyze.stats.kurtosis",
+      "hydrolang:analyze.hydro.stochasticRainfallGeneration"
+    ]
+  },
+  "tuning: normality test": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.andersonDarling",
+      "hydrolang:analyze.stats.MK",
+      "hydrolang:analyze.stats.tTest",
+      "hydrolang:analyze.stats.fTest",
+      "hydrolang:analyze.stats.mannWhitney"
+    ]
+  },
+  "tuning: outlier detection": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.interoutliers",
+      "hydrolang:analyze.hydro.detectPrecipEvents"
+    ]
+  },
+  "tuning: outliers": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.interoutliers",
+      "hydrolang:analyze.stats.datagaps",
+      "hydrolang:analyze.stats.gapremoval",
+      "hydrolang:analyze.stats.timegaps",
+      "hydrolang:analyze.stats.gapfiller"
+    ]
+  },
+  "tuning: pH calibration": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "tuning: paired t-test": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.tTest",
+      "hydrolang:analyze.stats.wilcoxonSignedRank"
+    ]
+  },
+  "tuning: partial autocorrelation": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.partialAutoCorrelation",
+      "hydrolang:analyze.stats.autoCorrelation"
+    ]
+  },
+  "tuning: pearson correlation coefficient": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.correlation"
+    ]
+  },
+  "tuning: percentile": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.quantile",
+      "hydrolang:analyze.stats.bootstrap"
+    ]
+  },
+  "tuning: periodogram": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.fastFourier"
+    ]
+  },
+  "tuning: physically impossible values": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.outremove"
+    ]
+  },
+  "tuning: probability density": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:distribution.evaluate",
+      "hydromcp:frequency.analysis",
+      "hydrolang:analyze.stats.quantile",
+      "hydromcp:distribution.sample"
+    ]
+  },
+  "tuning: quarterly earnings": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "tuning: rainfall erosivity": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.rainfallErosivityIndex",
+      "hydromcp:nn.train",
+      "hydrolang:analyze.hydro.stochasticRainfallGeneration",
+      "hydrolang:analyze.hydro.arithmetic",
+      "hydrolang:analyze.hydro.thiessen"
+    ]
+  },
+  "tuning: rainfall events": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.detectPrecipEvents",
+      "hydrolang:analyze.hydro.analyzeEvent",
+      "hydrolang:analyze.hydro.analyzeCollectionofEvents",
+      "hydrolang:analyze.stats.poissonProcess",
+      "hydromcp:nn.train"
+    ]
+  },
+  "tuning: rainfall-runoff model": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.bucketmodel",
+      "hydromcp:model.noaaLstm",
+      "hydromcp:nn.train",
+      "hydromcp:model.noahmp",
+      "hydrolang:analyze.hydro.rainfallInterceptionModel"
+    ]
+  },
+  "tuning: random event arrival times": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.poissonProcess",
+      "hydrolang:analyze.hydro.detectPrecipEvents",
+      "hydrolang:analyze.hydro.analyzeEvent"
+    ]
+  },
+  "tuning: random numbers from a distribution": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:distribution.sample",
+      "hydrolang:analyze.stats.multinomialDistribution"
+    ]
+  },
+  "tuning: rank sum test": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.mannWhitney",
+      "hydrolang:analyze.stats.sum",
+      "hydrolang:analyze.stats.wilcoxonSignedRank",
+      "hydrolang:analyze.stats.goldfeldQuandtTest"
+    ]
+  },
+  "tuning: rating curve": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.stageDischarge",
+      "hydrolang:analyze.stats.quantile",
+      "hydrolang:analyze.hydro.rainfallIntensityDurationFrequency",
+      "hydrolang:analyze.hydro.floodhydro"
+    ]
+  },
+  "tuning: reference evapotranspiration FAO-56": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.ETPenmanMontheith",
+      "hydrolang:analyze.hydro.ETHargreaves",
+      "hydrolang:analyze.hydro.ETThornthwaite",
+      "hydrolang:analyze.hydro.ETBlaneyCriddle",
+      "hydrolang:analyze.hydro.ETPriestelyTaylor"
+    ]
+  },
+  "tuning: regress several targets on the same predictors": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.multiregression"
+    ]
+  },
+  "tuning: remove negative flows": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.outremove"
+    ]
+  },
+  "tuning: resampling": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:series.resample",
+      "hydrolang:analyze.stats.bootstrap",
+      "hydrolang:analyze.stats.gapfiller",
+      "hydrolang:analyze.hydro.rainaggr"
+    ]
+  },
+  "tuning: return period": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:frequency.analysis",
+      "hydromcp:series.join",
+      "hydrolang:analyze.stats.fastFourier"
+    ]
+  },
+  "tuning: rolling mean": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.simpleMovingAverage",
+      "hydrolang:analyze.stats.mean",
+      "hydrolang:analyze.hydro.spiCompute",
+      "hydromcp:series.resample",
+      "hydrolang:analyze.stats.tTest"
+    ]
+  },
+  "tuning: runoff ratio": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.analyzeEvent",
+      "hydrolang:analyze.hydro.analyzeCollectionofEvents",
+      "hydrolang:analyze.stats.fTest",
+      "hydrolang:analyze.stats.goldfeldQuandtTest",
+      "hydrolang:analyze.hydro.dimunithydro"
+    ]
+  },
+  "tuning: seasonal decomposition": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.seasonalDecompose",
+      "hydrolang:analyze.stats.differencing"
+    ]
+  },
+  "tuning: send an email": {
+    "recall": 1,
+    "violations": [],
+    "top": []
+  },
+  "tuning: skewness": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.basicstats"
+    ]
+  },
+  "tuning: spectral analysis": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.fastFourier",
+      "hydrolang:analyze.stats.frequency",
+      "hydrolang:analyze.stats.anova",
+      "hydromcp:frequency.analysis",
+      "hydrolang:analyze.hydro.rainfallThresholdAnalysis"
+    ]
+  },
+  "tuning: stage discharge relationship": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.stageDischarge"
+    ]
+  },
+  "tuning: standard deviation": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.stddev",
+      "hydrolang:analyze.stats.standardize",
+      "hydrolang:analyze.stats.basicstats",
+      "hydrolang:analyze.hydro.stochasticRainfallGeneration",
+      "hydrolang:analyze.stats.bootstrap"
+    ]
+  },
+  "tuning: standardize a series": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.standardize",
+      "hydrolang:analyze.hydro.spiCompute",
+      "hydrolang:analyze.stats.gapfiller",
+      "hydromcp:series.join",
+      "hydromcp:series.annualExtrema"
+    ]
+  },
+  "tuning: standardized precipitation index": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.spiCompute",
+      "hydrolang:analyze.stats.standardize"
+    ]
+  },
+  "tuning: storm event separation": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.detectPrecipEvents",
+      "hydrolang:analyze.stats.poissonProcess",
+      "hydrolang:analyze.hydro.analyzeEvent"
+    ]
+  },
+  "tuning: sum of values": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.sum",
+      "hydromcp:series.resample",
+      "hydrolang:analyze.stats.mannWhitney",
+      "hydrolang:analyze.hydro.rainaggr",
+      "hydrolang:analyze.stats.basicstats"
+    ]
+  },
+  "tuning: summary statistics": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.basicstats",
+      "hydrolang:analyze.stats.KS_computePValue",
+      "hydrolang:analyze.stats.efficiencies",
+      "hydrolang:analyze.stats.bootstrap"
+    ]
+  },
+  "tuning: synthetic rainfall": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.stochasticRainfallGeneration",
+      "hydrolang:analyze.hydro.hyetogen",
+      "hydrolang:analyze.hydro.unithydrocons",
+      "hydromcp:nn.train",
+      "hydrolang:analyze.hydro.arithmetic"
+    ]
+  },
+  "tuning: t test": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.tTest",
+      "hydrolang:analyze.stats.MK",
+      "hydrolang:analyze.stats.fTest",
+      "hydrolang:analyze.stats.mannWhitney",
+      "hydrolang:analyze.stats.andersonDarling"
+    ]
+  },
+  "tuning: time of concentration": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.syntheticalc",
+      "hydrolang:analyze.stats.timegaps",
+      "hydrolang:analyze.stats.gapfiller",
+      "hydromcp:series.resample",
+      "hydrolang:analyze.stats.poissonProcess"
+    ]
+  },
+  "tuning: time-area method": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.timeAreaMethod"
+    ]
+  },
+  "tuning: total rainfall over the period": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.sum",
+      "hydrolang:analyze.hydro.rainaggr"
+    ]
+  },
+  "tuning: transient groundwater flow": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.dynamicGround1D",
+      "hydrolang:analyze.hydro.darcysLaw"
+    ]
+  },
+  "tuning: trend test": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.MK",
+      "hydrolang:analyze.stats.seasonalDecompose",
+      "hydrolang:analyze.stats.tTest",
+      "hydrolang:analyze.stats.fTest",
+      "hydrolang:analyze.stats.mannWhitney"
+    ]
+  },
+  "tuning: unit hydrograph": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.unithydrocons",
+      "hydrolang:analyze.hydro.syntheticalc",
+      "hydrolang:analyze.hydro.dimunithydro",
+      "hydrolang:analyze.hydro.floodhydro",
+      "hydrolang:analyze.hydro.timeAreaMethod"
+    ]
+  },
+  "tuning: variance": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.variance"
+    ]
+  },
+  "tuning: water year": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:series.annualExtrema",
+      "hydrolang:analyze.hydro.bucketmodel",
+      "hydromcp:series.join",
+      "hydromcp:frequency.analysis",
+      "hydrolang:analyze.hydro.rainfallInterceptionModel"
+    ]
+  },
+  "tuning: weibull": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydromcp:distribution.evaluate",
+      "hydrolang:analyze.hydro.dimunithydro"
+    ]
+  },
+  "tuning: wet spells": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.hydro.rainfallThresholdAnalysis",
+      "hydrolang:analyze.stats.runMarkovChainMonteCarlo",
+      "hydrolang:analyze.hydro.InfGreenAmpt"
+    ]
+  },
+  "tuning: z-score": {
+    "recall": 1,
+    "first": 1,
+    "violations": [],
+    "top": [
+      "hydrolang:analyze.stats.standardize",
+      "hydrolang:analyze.stats.efficiencies"
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "input": "data/iowa-river-05454500-daily-wy2020-gof.json",
+  "reference": {
+    "kind": "B",
+    "source": "R 4.4.2, hydroGOF 0.6.0.1",
+    "script": "generate/goodness-of-fit.R",
+    "run": "2026-10-02"
+  },
+  "n": 366,
+  "tolerance": "1e-6 relative",
+  "scores": {
+    "NSE": 0.936864852602524,
+    "R2": 0.960470711400479,
+    "RMSE": 590.259492717541,
+    "MAE": 403.090710382514,
+    "MAPE": 11.6926945467934,
+    "bias": -305.019672131148
+  },
+  "not_reported": {
+    "KGE_2009": 0.864369606646423,
+    "PBIAS": -8.7019680473
+  }
+}

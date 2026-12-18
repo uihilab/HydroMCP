@@ -1,0 +1,23 @@
+{
+  "name": "@hydromcp/geo-transform-container",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "HydroMCP transformation container: raster (gdal-async/geotiff) + vector (@turf/turf) + table (arquero) ops behind a POST /op service. Built and run in Docker; deliberately NOT part of the host npm workspace so the Windows host never builds gdal-async.",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@turf/turf": "^7.1.0",
+    "arquero": "^5.4.0",
+    "gdal-async": "^3.8.0",
+    "geotiff": "^2.1.0",
+    "h5wasm": "^0.7.7",
+    "hyparquet": "^1.10.0",
+    "jsfive": "^0.4.0",
+    "numcodecs": "^0.3.2",
+    "proj4": "^2.11.0",
+    "zarrita": "0.7.5"
+  }
+}

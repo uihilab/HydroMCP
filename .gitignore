@@ -1,0 +1,40 @@
+# === Dependencies ===
+node_modules/
+
+# === Secrets — never commit. See .env.example for the template. ===
+.env
+.env.local
+.env.*.local
+.venv
+.venv/*
+
+# === Runtime artifacts ===
+# workspace-store blob roots (the server's, and the geo smoke tests' scratch one)
+_blobs/
+_test_blobs/
+*.log
+*.pid
+
+# === Build output ===
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# === OS / editor cruft ===
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/*
+!.vscode/settings.json
+
+# === Datasource sweep reports (regenerated each run; baseline*.json is committed) ===
+packages/mcp-server/sweep/reports/
+
+# === Chart gallery output (regenerated each run) ===
+packages/mcp-server/chart-gallery/out/
+
+# Root test/ holds standalone CSV reports of an old test run (read by nothing); the
+# packages' own test/ folders are the test suites and stay tracked.
+/test/

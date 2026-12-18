@@ -1,0 +1,21 @@
+{
+  "name": "@hydromcp/hydrolang-core",
+  "version": "0.0.0-d8852888",
+  "private": true,
+  "type": "module",
+  "description": "Vendored HydroLang core (uihilab/HydroLang pinned at master d8852888), trimmed to the source HydroMCP actually loads. MIT — see LICENSE and NOTICE.md.",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./hydrolang/*": "./hydrolang/*"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "hydrolang/",
+    "LICENSE",
+    "NOTICE.md"
+  ]
+}

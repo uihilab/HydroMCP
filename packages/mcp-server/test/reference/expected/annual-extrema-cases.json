@@ -1,0 +1,22 @@
+{
+  "reference": {
+    "kind": "A",
+    "source": "USGS water year: October 1 through September 30, named for the calendar year it ends in (water year 2020 = 2019-10-01 to 2020-09-30). A reading belongs to the water year of its local date, the date USGS publishes it under."
+  },
+  "series": [
+    ["2019-09-30", 100],
+    ["2019-09-30T23:30:00-05:00", 95],
+    ["2019-10-01", 60],
+    ["2020-06-15", 80],
+    ["2020-09-30", 90],
+    ["2020-10-01", 70]
+  ],
+  "units": "ft3/s",
+  "standard_name": "discharge",
+  "cases": [
+    { "id": "water-year-max", "args": { "stat": "max", "waterYear": true }, "expected": { "2019": 100, "2020": 90, "2021": 70 } },
+    { "id": "water-year-min", "args": { "stat": "min", "waterYear": true }, "expected": { "2019": 95, "2020": 60, "2021": 70 } },
+    { "id": "calendar-year-max", "args": { "stat": "max", "waterYear": false }, "expected": { "2019": 100, "2020": 90 } },
+    { "id": "calendar-year-min", "args": { "stat": "min", "waterYear": false }, "expected": { "2019": 60, "2020": 70 } }
+  ]
+}

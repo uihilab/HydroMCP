@@ -1,0 +1,49 @@
+{
+  "name": "@hydromcp/mcp-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The HydroMCP server: an MCP server for retrieving, analyzing, mapping and charting hydrologic data, on top of the workspace-store handle contract.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "bin": {
+    "hydromcp": "./src/server.ts"
+  },
+  "scripts": {
+    "start": "node src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import ./scripts/setup-test-db.ts --test",
+    "smoke": "node scripts/smoke-client.ts",
+    "seed-catalog": "node scripts/seed-catalog.ts",
+    "gc": "node scripts/gc.ts",
+    "audit-hydrolang": "node scripts/audit-hydrolang.ts",
+    "gateway-rubric": "node scripts/gateway-rubric.ts",
+    "sweep": "node --import ./scripts/setup-test-db.ts --test --test-reporter=spec sweep/sweep.ts",
+    "test:geo-specs": "node --import ./scripts/setup-test-db.ts --test --test-reporter=spec geo-specs/geo-specs.ts",
+    "test:noahmp": "node --import ./scripts/setup-test-db.ts --test --test-reporter=spec geo-specs/noahmp.ts",
+    "test:nn": "node --import ./scripts/setup-test-db.ts --test --test-reporter=spec geo-specs/nn.ts",
+    "test:noaa-lstm": "node --import ./scripts/setup-test-db.ts --test --test-reporter=spec geo-specs/noaa-lstm.ts",
+    "chart-gallery": "node --import ./scripts/setup-test-db.ts chart-gallery/gallery.ts",
+    "geo-rubric": "node scripts/geo-rubric.ts"
+  },
+  "dependencies": {
+    "@hydromcp/hydrolang-core": "*",
+    "@hydromcp/workspace-store": "*",
+    "@modelcontextprotocol/ext-apps": "^1.7.5",
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "fuse.js": "^7.4.2",
+    "jsdom": "^25.0.0",
+    "leaflet": "1.9.4",
+    "vega": "^6.4.0",
+    "vega-lite": "^6.4.3",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^21.1.7",
+    "@types/node": "^22.0.0",
+    "geotiff": "^3.0.5",
+    "typescript": "^5.8.0"
+  }
+}
